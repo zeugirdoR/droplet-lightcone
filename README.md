@@ -1,0 +1,82 @@
+# Droplet Lightcone
+
+**The Unnormalized Droplet Lightcone: Epistemic Solvency, Relativistic Natural Gradients, and Ternary Causal Graphical Models**
+
+**Authors:** Carlos C. Rodríguez (University at Albany, SUNY — `carlos@math.albany.edu`, [https://omega0.xyz](https://omega0.xyz)) and Antigravity (Google DeepMind)
+
+Companion repository to [`zeugirdoR/TOI-droplet`](https://github.com/zeugirdoR/TOI-droplet) and [`zeugirdoR/epistemic-short-sequence`](https://github.com/zeugirdoR/epistemic-short-sequence). Contains:
+1. **Standalone Lean 4.36.0 Kernel Formalization** ([`lean/EmergentLightcone.lean`](lean/EmergentLightcone.lean) — `0` external imports beyond `Init`, `0` `sorry`).
+2. **Post-Red-Team Hardened Manuscript** ([`paper/The_Unnormalized_Droplet_Lightcone.pdf`](paper/The_Unnormalized_Droplet_Lightcone.pdf) and [`.tex`](paper/The_Unnormalized_Droplet_Lightcone.tex)).
+3. **Seven Self-Contained, Zero-Dependency (`numpy`-only) Verification Suites** in [`benchmarks/`](benchmarks/).
+
+---
+
+## Core Idea in Three Plain-English Pictures
+
+1. **The Epistemic Solvency Law (`(1, d)` Lightcone vs. Gibbs `c_0 = inf`):**
+   Normalization was always meant to be the *last* step of inference—performed only if and when final betting odds are required. Under Shannon–Gibbs inference ($\nu \to 0$), $-\ln(t\,N(\theta)) = -\ln t - \ln N(\theta)$ decouples the unnormalized plausibility mass $t > 0$ from parameters $\theta \in \mathbb{R}^d$, giving Riemannian signature $(d+1, 0)$ and infinite propagation speed ($c_0 = \infty$). Under **The Theory of Ignorance: The Droplet** ($0 < \nu < 1$), keeping $(t, \theta)$ unnormalized inside $F_\nu(t,\theta) = \nu(t\,N(\theta))^{1/\nu}$ couples mass and parameters multiplicatively: its Hessian splits universally into **Lorentzian signature `(1, d)`** with causal speed
+   $$c_\nu = \sqrt{\frac{1-\nu}{\nu}} \qquad \bigl(c_{1/2} = 1\text{ at self-dual }\nu = \tfrac{1}{2}\bigr).$$
+   Belief $\theta$ cannot move in **the Information Metric** $G(\theta)$ faster than surviving plausibility mass can pay for it: $\|\delta\theta\|_G \le c_\nu\bigl|\frac{\delta t}{t} + \frac{1}{1-\nu}\frac{dN}{N}\bigr|$.
+
+2. **The Laser in the Dark & Stephen Gull's Lighthouse in the Lake:**
+   On location-scale manifolds such as Gaussians $\mathcal{N}(\mu, \sigma^2)$ and Gull's (1988) Cauchy Lighthouse $p(x\mid\alpha,\beta) = \frac{\beta}{\pi[\beta^2 + (x-\alpha)^2]}$, **the Information Metric** is the Poincaré upper half-plane. Replacing Amari's Galilean quadratic penalty with the $(1, d)$ proper-time Lagrangian yields the **Droplet Lightcone Natural Gradient**:
+   $$\delta\theta_{\mathrm{Droplet}} = -\,\frac{\eta\,G(\theta)^{-1}\nabla\mathcal{L}(\theta)}{\sqrt{1 + \dfrac{\eta^2}{c_\nu^2}\,\nabla\mathcal{L}(\theta)^\top G(\theta)^{-1}\nabla\mathcal{L}(\theta)}}.$$
+   On Gaussians ($s = \ln\sigma$), an exact algebraic cancellation $2\,\nabla\mathcal{L}^\top G^{-1}\nabla\mathcal{L} = 2r^2 + (1 - r^2)^2 = r^4 + 1$ holds for every shock $r = (y-\mu)/\sigma$, automatically freezing horizontal mean guessing ($\delta\mu \propto 1/r \to 0$) while expanding $\ln\sigma$ at bounded speed $|\delta(\ln\sigma)| < \frac{1}{\sqrt{2}}$ along the Poincaré semicircle before recovering exact quadratic Newton convergence ($\gamma \to 1$) with $10^{-16}$ affine invariance.
+
+3. **The Hypothesis Fuel Tank & Ternary `BitNets` (`w in {-1, 0, +1}`):**
+   Normalizing ($t \equiv 1$) after every observation causes amnesia between an isolated $150\sigma$ flash crash and a genuine structural regime break. Keeping the **unnormalized mass clock $t_k$** provides exact zero weight ($w_\nu = 0$) on single-tick glitches while re-nucleating on coherent new regimes in ~`2.15` steps. Combined with Judea Pearl's causal conditioning, compact Droplet horizons emit packed `2-bit` ternary `BitNet` graphs (`{-1, 0, +1}`, `16x` smaller than `FP32`, `0` GEMM multiplications).
+
+---
+
+## Repository Layout
+
+```text
+droplet-lightcone/
+├── lean/
+│   └── EmergentLightcone.lean                 # Bare Lean 4.36.0 (`Init` only, `0` `sorry`): (1, d) cone, c_{1/2}=1, r^4+1, Anti-Kool-Aid
+├── paper/
+│   ├── The_Unnormalized_Droplet_Lightcone.tex # 14-page post-red-team hardened manuscript
+│   └── The_Unnormalized_Droplet_Lightcone.pdf
+├── benchmarks/
+│   ├── benchmark_lightcone_filter.py          # Heteroscedastic Linear, 2-Layer MLP (joint LM grid), 100-seed unprotected tracking
+│   ├── gull_lighthouse_and_market_stress.py   # Stephen Gull's Lighthouse + 15-asset GARCH & 40-window delayed-confounder stress test
+│   ├── causal_stock_bitnet_demo.py            # Static Pearl Horizon Pinching (100/100) + 8-sector zero-lookahead Ternary BitNet
+│   ├── bio_protein_bitnet.py                  # Synthetic 36-residue 3D protein MRF (2-bit 324B BitNet) + simplicial 2-cochain triad
+│   ├── qm9_molecular_bitnet.py                # Synthetic tight-binding organic conformers: uncertainty MLP + 1.58-bit vs FP32 trade-off
+│   ├── predmarket_and_pqc_sidechannel.py      # Prediction-market order-flow tracking + PQC mod-3329 control & CMOS side-channel recovery
+│   └── dyson_phi4_convergence.py              # Dyson (1952) phi^4 factorial divergence vs Droplet analytic convergence (R_nu = beta*nu/16)
+└── verify_all.sh                              # Single-command end-to-end verification
+```
+
+---
+
+## Quick Verification
+
+```bash
+chmod +x verify_all.sh
+./verify_all.sh
+```
+
+Or run individual checks directly:
+
+```bash
+lean lean/EmergentLightcone.lean
+python3 benchmarks/dyson_phi4_convergence.py
+python3 benchmarks/benchmark_lightcone_filter.py
+```
+
+---
+
+## Honest Scope Ledger: What Works vs. Where It Breaks
+
+All empirical scripts use self-contained synthetic generative stress tests with known ground-truth parameters so both successes and failure boundaries can be audited transparently:
+
+| Regime / Test | Outcome | Exact Mathematical Reason |
+| :--- | :--- | :--- |
+| **Poincaré Half-Plane $(\mu, \ln\sigma)$ & Gull's Lighthouse** | Held-out test NLL `0.749` (vs `14.04` joint-grid LM) & `6.4e-16` affine invariance; `0.644 km` shore RMSE (CRB `0.600 km`). | Geodesic completeness ($\int_0^1 d\sigma/\sigma = \infty$) + exact $2\|g\|_{G^{-1}}^2 = r^4 + 1$ cancellation. |
+| **Unbounded Gibbs Logits $\theta = \ln\frac{p}{1-p}$ at $\|\theta_0\| = 17$** | **Breaks** if tangent bound $\|\delta\theta\|_{G(\theta_0)} = 1$ is applied directly in logits. | Simplex has finite diameter $\pi$ while $G(\theta) = p(1-p) \to 0$; cured in $\nu = 1/2$ amplitude $\psi = 2\sqrt{p}$ ($G \equiv I$). |
+| **100-Seed Unprotected Online Regime Tracking** | `MSE = 1.16 +/- 0.51`, `2.15`-step lag (vs `2.29 / 11.9` Huber, `32.5` CUSUM-Huber, `219.1` normalized $t \equiv 1$). | Dynamic unnormalized mass $t_k$ + 3-of-4 pairwise Droplet consensus nucleation. |
+| **Delayed Hidden Confounder $i \xleftarrow{0} Z \xrightarrow{1} j$** | **Breaks** pure lagged VAR (`40/40` false edge); drops to `0/40` with local `do`-shocks (`47.5%` passive GARCH). | $j$ genuinely sits in $i$'s apparent future cone; requires local `do`-shock isolation or non-Gaussian Horizon Pinching. |
+| **Pure 3-Body XOR Protein Catalytic Triad ($s_a s_b s_c$)** | **Breaks** 1-layer pairwise `BitNet` ($C^1$ recall `0.000`). | Walsh grade-2 vs grade-3 orthogonality; cured to `1.000` by simplicial 2-cochains ($C^1 \oplus C^2$) given 3D pocket geometry. |
+| **Pure Modular `LWE` $(As+e)\bmod 3329$ vs. Analog CMOS Leak** | `0/20` keys on pure modular `LWE` (**unbroken**); `20/20` keys on physical CMOS trace leak (tying 2-stage Tukey IRLS). | Torus wrap-around $\bmod\,q$ destroys real Poincaré convexity; fixed-scale linear gains come from compact redescending support ($w=0$). |
+| **Single-Mode $\phi^4$ Perturbation Series vs. $N_{\mathrm{modes}} \to \infty$** | Analytic convergence inside $\|g\| < \frac{\beta\nu}{16}$ (`3.7e-12` error at $K=30$ vs `8.4e+12` Dyson blowup). | Horizon cuts off before false-vacuum cliff; as $N_{\mathrm{modes}} \to \infty$, flat $\pi_0 \equiv 1$ concentrates back to Gaussian unless paired with an MDL pre-prior $\pi_0[\phi] = 2^{-L[\phi]}$. |

@@ -1,0 +1,400 @@
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Info}{\mathrm{Info}}
+
+\setlength{\parskip}{0.35em}
+\linespread{1.06}
+
+\title{The Unnormalized Droplet Lightcone:\\[0.3em]
+\large Epistemic Solvency, Relativistic Natural Gradients, and\\
+Ternary Causal Graphical Models}
+
+\author{
+  Carlos C.\ Rodr\'iguez\thanks{Department of Mathematics and Statistics, University at Albany, SUNY (\texttt{carlos@math.albany.edu}, \url{https://omega0.xyz}).}
+  \and
+  Antigravity\thanks{Google DeepMind.}
+}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Normalization was always meant to be the last step of inference---performed only if and when a probability is required for a final bet. Yet classical Bayesian updating and Amari's Natural Gradient divide out total plausibility mass at every step ($t \equiv 1$) and operate in the Shannon--Gibbs limit ($\nu \to 0$), where exponential tails never vanish and parameter updates carry no intrinsic speed limit ($c_0 = \infty$). We show---and machine-certify in Lean~4's bare kernel with zero external imports and zero \texttt{sorry}---that whenever a finite measure $\mu = t\,\eta_\theta$ is kept \emph{unnormalized} under the bounded-surprise escort action of \emph{The Theory of Ignorance: The Droplet} ($0 < \nu < 1$), the Hessian of the partition functional $F_\nu(t,\theta) = \nu(t\,N(\theta))^{1/\nu}$ splits universally into Lorentzian Sylvester signature $(1, d)$ for any parameter dimension $d \in \N$: one positive timelike clock tracking surviving plausibility mass against $d$ negative spatial directions governed by \textbf{the Information Metric} $G(\theta)$, separated by a sharp causal lightcone of speed $c_\nu = \sqrt{(1-\nu)/\nu}$ ($c_{1/2} = 1$). By contrast, both Shannon--Gibbs ($\nu \to 0$) and separable power entropies remain strictly Riemannian $(d+1, 0)$, and freezing normalization ($\delta t = 0$) destroys the clock.
+
+We translate this geometry into three practical algorithms using elementary geometric intuition---a laser pointer in a dark room, Stephen Gull's lighthouse in a lake, and a stock-market hypothesis fuel tank:
+(1)~the \textbf{Droplet Lightcone Natural Gradient} ($\nu = 1/2 \implies c_{1/2} = 1$), which resolves variance explosion on the Poincar\'e upper half-plane via the exact identity $2\,\nabla\mathcal{L}^\top G^{-1}\nabla\mathcal{L} = r^4 + 1$ while preserving $10^{-16}$ affine coordinate invariance across $10{,}000:1$ feature anisotropy;
+(2)~the \textbf{Unnormalized Droplet Lightcone Filter}, whose dynamic mass clock $t_k$ combines exact zero contamination ($w_\nu = 0$) on $150\sigma$ flash crashes with $2.15$-step mean re-nucleation across $12\sigma$ structural regime breaks ($100$ unprotected Monte Carlo seeds); and
+(3)~\textbf{Ternary Droplet \texttt{BitNets}} ($w \in \{-1, 0, +1\}$, zero matrix-multiplication \texttt{GEMM} multiplications), evaluated on controlled synthetic generative stress tests spanning directed Pearl causal market graphs, undirected 3D protein epistatic Markov random fields, Extended-H\"uckel small organic conformers, prediction-market order flows, and CMOS side-channel leakage. Finally, we subject every mathematical and empirical claim to a two-agent adversarial red-team audit, documenting the exact geometric boundaries where our methods break alongside where they succeed.
+\end{abstract}
+
+\section{Introduction: Three Pictures for a Slow Morning}
+
+At the late-1980s and early-1990s Maximum Entropy workshops---including the MaxEnt meetings where Stephen Gull introduced his famous \emph{Lighthouse Problem}~\cite{gull1988lighthouse} and where \emph{Understanding Ignorance}~\cite{rodriguez1991ignorance} examined how easily hidden scale assumptions masquerade as harmless priors---a quiet habit of probabilistic practice went largely unquestioned. Every student is taught that a positive finite measure $\mu$ on a hypothesis space factors into a total mass $t = \mu(\Omega) > 0$ times a normalized probability distribution $p_\theta$ ($\int p_\theta = 1$). And in almost every sequential algorithm ever written, the first thing done after receiving a datum is to divide by the normalizing constant, resetting $t \leftarrow 1$ and throwing the old mass away.
+
+Why throw $t$ away before the problem is over? Normalization is only needed at the very end if one must quote betting odds that sum to one. During ongoing learning in an open, non-stationary, outlier-ridden world, the unnormalized mass $t$ is the only gauge telling the observer whether its entire family of models still retains surviving plausibility---or whether reality has walked out of the model's support altogether.
+
+Historically, every ingredient of the lightcone certified here was already brewing in the pre-Droplet formulation of the Geometric Theory of Ignorance~\cite{rodriguez2009beyond,rodriguez2010invariants}. In \emph{Beyond Bayes} (2009)~\cite{rodriguez2009beyond}, inference was explicitly posed over the \emph{cones of unnormalized distributions} $\tilde{\mathcal{P}}$ and $\tilde{M}$ as a joint $(\textsc{data},\textsc{theory})$ two-part code at the self-dual Hilbert exponent $\delta = 1/2$, introducing an extended $(d+1)$-dimensional pre-prior path space $\{(\beta, p_0(\beta))\}$ with ``fictitious time'' $\tau = 1/\beta$; a year later, \emph{Geometric and Topological Invariants of the Hypothesis Space} (MaxEnt 2010)~\cite{rodriguez2010invariants} exposed the catastrophic small-$\sigma$ overfitting of maximum likelihood on the Gaussian half-plane $(\mu,\sigma)$ ($(x, 10^{-10^{10}})$ for $n=1$), defined the joint support manifold $S = \{(x, p) : \mathrm{Prob}(x, p) > 0\} \subset \mathcal{X} \times \tilde{\mathcal{P}}$, and predicted that breaking the homogeneous product topology $S = \mathcal{X} \times M$ along an ``abstraction sequence'' $S_0 \to S_1 \to S_2 \to \cdots$ would bring Poincar\'e-style algebraic topology into inference. Yet one obstacle held that program back in 2009--2010: pairing $(1-\nu)$-divergence with a \emph{linear} expectation $\beta\langle I_\delta(p:t)\rangle_\eta$ yielded heavy-tailed Student-$t$ pre-priors $[1 + \beta\nu\,I_\delta(p:t)]^{-1/\nu}$ (diverging in variance at $\nu \ge 2/3$). Because $[1 + \beta\nu\,I_\delta]^{-1/\nu} > 0$ never vanishes, $S$ remained trapped in the product topology $\mathcal{X} \times M$, and fictitious time $\tau = 1/\beta$ obeyed the parabolic heat equation $(\partial_\tau + \Delta)\pi = 0$ with infinite propagation speed ($c_0 = \infty$).
+
+In \emph{The Theory of Ignorance: The Droplet} (\texttt{TOI})~\cite{rodriguez2026toi}, replacing that linear constraint with the homogeneous escort expectation $\frac{\beta}{1-\nu}\int I_\delta\,\eta^{1-\nu}$ flipped $+\beta\nu\,\Delta E$ in the denominator into $-\beta\nu\,\Delta E$ inside a rectified numerator, clipping high-surprise tails identically to zero against the positivity wall $\eta \ge 0$:
+\begin{equation}\label{eq:droplet-law}
+  \eta_\nu(x;\theta) \;=\; \bigl[\pi_0(x)^\nu - \beta\nu\,\Delta E(x;\theta)\bigr]_+^{1/\nu},
+  \qquad [u]_+ := \max(u, 0).
+\end{equation}
+Instead of filling the entire universe with exponentially thin tails like a Gibbs gas ($\nu \to 0$), viable belief condenses into a compact support $X_H$---\emph{the Droplet}---bounded by a sharp codimension-$1$ epistemic horizon $\partial X_H$. When we refuse to normalize prematurely and keep the positive cone coordinate $t > 0$ alongside $\theta \in \R^d$, something startling happens to the geometry of inference: the Hessian of the unnormalized Droplet partition functional acquires Lorentzian signature $(1, d)$ with an intrinsic causal speed $c_\nu = \sqrt{(1-\nu)/\nu}$ equal to $1$ at the self-dual exponent $\nu = 1/2$.
+
+Before writing a single theorem, let us Caution against drinking any metaphysical ``Kool-Aid.'' Because the Droplet applies just as well to stock-market ticks, weather stations, and protein sequences as to physics, this $(1, d)$ lightcone does \emph{not} explain why physical space has dimension $d = 3$. What it \emph{does} reveal is that causal lightcone structure is not exclusive to relativistic physics: \textbf{every bounded-surprise inference engine operating on unnormalized measures automatically possesses an internal epistemic clock and a universal causal speed limit.} And that structure lets us solve three concrete, notoriously painful problems that classical $\nu \to 0$, $t \equiv 1$ inference could not solve. Three everyday pictures make the entire mechanism transparent.
+
+\subsection*{Picture 1: The Epistemic Solvency Law (Why Gibbs Has $c_0 = \infty$ and the Droplet Has $c_{1/2} = 1$)}
+Why did classical Shannon--Gibbs geometry ($\nu \to 0$) never display a lightcone on $(t, \theta)$? Because the logarithm turns products into sums:
+\[
+  -\ln\bigl(t\,N(\theta)\bigr) \;=\; -\ln t \;-\; \ln N(\theta).
+\]
+In the Gibbs world, the mass scale $t$ and the parameter direction $\theta$ live in orthogonal, non-interacting rooms: their cross-derivative is zero, and the joint Hessian is strictly Riemannian $(d+1, 0)$. Sending $\nu \to 0$ sends the causal speed $c_\nu = \sqrt{(1-\nu)/\nu} \to +\infty$. Classical Bayes and Amari's Natural Gradient~\cite{amari1985} inhabit a \emph{Galilean} inference world with infinite speed of light: a single catastrophic surprise has unlimited credit to yank $\theta$ arbitrarily far in one step.
+
+In the Unnormalized Droplet ($0 < \nu < 1$), the canonical partition functional is $F_\nu(t, \theta) = \nu\bigl(t\,N(\theta)\bigr)^{1/\nu}$---at $\nu = 1/2$, simply $\frac{1}{2}M^2$ where $M = t\,N(\theta)$ is total surviving plausibility mass. Because $t$ and $N(\theta)$ remain \emph{multiplied}, moving along total surviving mass $M$ curves \emph{upward} ($\partial^2(\frac{1}{2}M^2)/\partial M^2 = +1 > 0$, one timelike direction), whereas moving $\theta$ sideways along a surface of constant surviving mass curves \emph{downward} along \textbf{the Information Metric} ($-t^2 G(\theta) < 0$, $d$ spacelike directions). In plain English, the null cone $d\tau^2 - c_\nu^{-2}ds_{\Info}^2 \ge 0$ is an \textbf{Epistemic Solvency Law}: \emph{you cannot move your belief $\theta$ in Information-Metric distance faster than your surviving plausibility mass can pay for it.}
+
+\subsection*{Picture 2: The Laser in the Dark and Gull's Lighthouse in the Lake}
+Imagine standing in a pitch-black room looking for keys dropped at $y = 10$ while pointing a narrow laser pointer at $\mu_0 = 0$ with beam width $\sigma_0 = 0.02$---five hundred beam-widths away from the target. Or recall Stephen Gull's lighthouse~\cite{gull1988lighthouse} sitting at $(\alpha_*, \beta_*)$ out in a dark lake, spinning randomly and flashing Cauchy-distributed gleams $p(x\mid\alpha,\beta) = \frac{\beta}{\pi[\beta^2 + (x-\alpha)^2]}$ onto a straight shoreline, when our initial guess $(\alpha_0, \beta_0 = 0.005)$ mistakenly hugs the beach.
+
+In both problems, \textbf{the Information Metric} on location and scale is the \textbf{Poincar\'e upper half-plane}:
+\begin{equation}\label{eq:intro-poincare}
+  ds_{\Info,\mathrm{Gauss}}^2 \;=\; \frac{d\mu^2 + 2\,d\sigma^2}{\sigma^2},
+  \qquad\qquad
+  ds_{\Info,\mathrm{Lighthouse}}^2 \;=\; \frac{d\alpha^2 + d\beta^2}{2\,\beta^2}.
+\end{equation}
+Look at the geometry of~\eqref{eq:intro-poincare} when $\sigma = 0.02$ is tiny: shifting the beam center $\mu$ horizontally by $1$ unit costs $\frac{1}{0.02} = 50$ units of Information distance, whereas doubling the beam width $\sigma$ ($\Delta\ln\sigma = \ln 2$) costs $\sqrt{2}\ln 2 \approx 0.98$ regardless of how small $\sigma$ is!
+\begin{itemize}[leftmargin=1.6em]
+  \item \textbf{Amari's Natural Gradient ($c_0 = \infty$)} computes $G(\theta)^{-1}\nabla\mathcal{L}$ on the Gaussian loss and sees a standardized residual $r = (y-\mu)/\sigma = 500$. Its step on $\ln\sigma$ is $\delta(\ln\sigma) = \frac{\eta}{2}(r^2 - 1) \approx +125{,}000\,\eta$, blasting $\sigma_1 = \sigma_0 e^{100{,}000}$ into \texttt{NaN} overflow on step~$1$. Tikhonov damping $(G + \lambda I)^{-1}$ cannot rescue it because the log-scale metric entry $G_{ss} = 2$ is already well-conditioned ($2 + \lambda \approx 2$), while $+\lambda I$ destroys coordinate invariance!
+  \item \textbf{Droplet Lightcone Natural Gradient ($\nu = 1/2 \implies c_{1/2} = 1$)} enforces the causal speed limit $\|\delta\theta\|_{\Info} < 1$. While $y = 10$ is $500\sigma$ away, the relativistic Lorentz factor $\gamma = \sqrt{1 + \eta^2\|\nabla\mathcal{L}\|_{G^{-1}}^2}$ automatically freezes horizontal guessing ($\delta\mu \propto 1/r \to 0$) and spends its entire $c = 1$ speed budget \emph{widening the laser beam} ($\sigma \leftarrow 2.03\,\sigma$ per step), climbing straight up the Poincar\'e hyperbolic semicircle! Six steps later, once the beam widens enough to see $y = 10$ inside its cone ($|r| \lesssim 1$), the relativistic brake releases ($\gamma \to 1$) and $\mu$ snaps onto $10$ at exact quadratic Newton speed---preserving $10^{-16}$ invariance under $10{,}000:1$ rescaling of units.
+\end{itemize}
+
+\subsection*{Picture 3: The Hypothesis Fuel Tank (Flash Crashes, Regime Breaks, and Causal BitNets)}
+Suppose an asset trades around $\$100 \pm \$1$. At noon, a single fat-finger order prints at $\$10$ and ticks right back to $\$100$ (a \emph{flash crash}). At 2:00~PM, an emergency central-bank announcement jumps the price to $\$112$, where it stays (a \emph{regime shift}).
+\begin{itemize}[leftmargin=1.6em]
+  \item Every \textbf{normalized} filter faces an impossible dilemma: Kalman and online Natural Gradient chase the $\$10$ spike and blow up; Huber M-estimators clip innovations to $\pm k\sigma$, surviving the spike only by dragging their feet for $12$--$30$ ticks after the real $\$112$ shift; and a \emph{normalized} Droplet ($t \equiv 1$ fixed) ignores the $\$10$ glitch via $w_\nu = 0$, \textbf{but when the price genuinely moves to $\$112$, every new tick falls outside its $\$100 \pm \$3$ horizon, gets weight $w_\nu = 0$, and leaves the filter marooned at $\$100$ forever!}
+  \item Keeping the \textbf{unnormalized mass $t_k$} gives the Droplet a \emph{fuel tank}. Ticks inside the horizon replenish $t_k \to 1$. Ticks outside get exact weight $w_\nu = 0$ (zero contamination on the $\$10$ flash crash!) while draining $t_k \leftarrow 0.32\,t_k$. On a $1$-tick glitch, the next tick at $\$100$ refills the tank. On a real move to $\$112$, three consecutive ticks miss the old bubble \emph{and} fall inside each other's Droplet horizon around $\$112$: the old tank hits empty (\emph{Horizon Extinction}), and a new Droplet re-nucleates at $\$112$ in $2$ steps.
+\end{itemize}
+Even better, across a network of sectors, proteins, or chemical groups, combining this lightcone with Judea Pearl's causal conditioning~\cite{pearl2009causality} separates simultaneous common-cause confounders ($i \leftarrow M_t \to j$, which are \emph{spacelike}: $\Delta\tau = 0 \implies \Delta s^2 < 0$) from genuine timelike causes ($i \to j$), directly emitting packed $2$-bit ternary \texttt{BitNet} graphs $W_{ji} \in \{-1, 0, +1\}$~\cite{ma2024bitnet} that execute via pure integer additions and subtractions.
+
+% ============================================================================
+\section{The Universal $(1, d)$ Lightcone of Unnormalized Inference}\label{sec:theory}
+
+Let $t > 0$ be an unnormalized plausibility scale, $\theta \in \R^d$ a model parameter, and $N(\theta) > 0$ a $C^2$ bulk survival scalar whose local concavity on the active Droplet is governed by $-\nabla^2_\theta N(\theta) = N(\theta)G(\theta)$ for symmetric positive-definite $G(\theta) \succ 0$. Two canonical realizations arise in \texttt{TOI}:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \textbf{Parameter-Space Epistemic Margin:} For flat prior $\pi_0$ and locally strictly convex surprise $\mathcal{L}(\theta)$ whose Hessian is \textbf{the Information Metric} $\nabla^2_\theta\mathcal{L}(\theta) = G_{\Info}(\theta) \succ 0$ (e.g.\ any regular exponential family), the parameter-space Droplet density $\mu_\nu(\theta) = [t\,m(\theta)]_+^{1/\nu}$ with survival margin $N(\theta) := m(\theta) = \pi_0^\nu - \beta\nu\,\mathcal{L}(\theta) > 0$ is $C^\infty$ up to $\partial\Theta_H$ for all $\nu \in (0, 1)$ and satisfies $-\nabla^2_\theta N(\theta) = \beta\nu\,G_{\Info}(\theta) \succ 0$ globally without boundary singularities or inflection skirts.
+  \item \textbf{Sample-Space Survival Integral:} For $N(\theta) = \int_{X_H(\theta)} [\pi_0(x)^\nu - \beta\nu\,\Delta E(x;\theta)]_+^{1/\nu}\,\mathrm{dvol}(x)$, Leibniz differentiation across the moving horizon $\partial X_H(\theta) = \{u = 0\}$ is unconditionally $C^2$ for $\nu \in (0, 1/2)$, requires continuous $\mathrm{dvol}$ and horizon transversality ($\nabla_x u \neq 0$ on $\partial X_H(\theta)$) for $\nu \in [1/2, 1)$, and satisfies $-\nabla^2_\theta N \succ 0$ whenever bulk energy convexity dominates score variance: $\beta\int_{X_H}\eta_\nu^{1-\nu}\nabla^2_\theta\Delta E \succ \beta^2(1-\nu)\int_{X_H}\eta_\nu^{1-2\nu}\nabla_\theta\Delta E\,\nabla_\theta\Delta E^\top$ (excluding flat location integrals where $N(\theta) \equiv \mathrm{const}$ and linear natural parameters $\nabla^2_\theta\Delta E \equiv 0$).
+\end{enumerate}
+
+Consider the homogeneous Droplet functional of degree $1/\nu > 1$:
+\begin{equation}\label{eq:F-nu}
+  F_\nu(t, \theta) \;:=\; \nu\,\bigl(t\,N(\theta)\bigr)^{1/\nu}, \qquad 0 < \nu < 1.
+\end{equation}
+
+\begin{theorem}[Universal $(1, d)$ Emergent Lightcone]\label{thm:lightcone}
+Let $\nu = p/q \in (0, 1)$ ($0 < p < q$ in $\Z$; extending to all real $\nu \in (0,1)$ upon dividing~\eqref{eq:hessian-split} by $q^2$), $t > 0$, $N(\theta) > 0$, $dN := \langle\nabla N(\theta), \delta\theta\rangle$, and $-\nabla^2_\theta N(\theta) = N(\theta)G(\theta)$ with $G(\theta) \succ 0$. Multiplying the joint Hessian quadratic form $\nabla^2_{t,\theta} F_\nu(t,\theta)[\delta t, \delta\theta]$ by the strictly positive scalar $p(q-p)(tN)^{2-q/p} > 0$:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+  \item \textbf{Exact Lorentzian Decomposition (\texttt{droplet\_hessian\_lorentzian\_decomposition}):} For every $(\delta t, \delta\theta) \in \R \times \R^d$ (including non-equilibrium $\nabla N(\theta) \neq 0$),
+  \begin{align}\label{eq:hessian-split}
+    \mathcal{H}_\nu(\delta t, \delta\theta)
+    &\;=\;
+    (q-p)\Bigl[(q-p)N^2\delta t^2 + 2qtN\,\delta t\,dN + (q-p)t^2 dN^2 - pt^2 N^2\,\delta\theta^\top G(\theta)\,\delta\theta\Bigr] \nonumber\\
+    &\;=\;
+    \underbrace{\bigl((q-p)N\,\delta t + qt\,dN\bigr)^2}_{\text{$1$ positive timelike clock square $\tau^2 \ge 0$}}
+    \;-\;
+    \underbrace{pt^2\Bigl((q-p)N^2\,\delta\theta^\top G(\theta)\,\delta\theta + (2q-p)\,dN^2\Bigr)}_{\text{$d$-dimensional strictly positive spatial form $S(\delta\theta)$}}.
+  \end{align}
+  \item \textbf{Universal $(1, d)$ Sylvester Signature (\texttt{droplet\_sylvester\_signature\_one\_d}):} $\mathcal{H}_\nu(1, 0) = (q-p)^2 N^2 > 0$, while on the entire $d$-dimensional simultaneous slice $\mathcal{S} = \{(\delta t, \delta\theta) : (q-p)N\,\delta t + qt\,dN = 0\}$, $\mathcal{H}_\nu(\delta t, \delta\theta) = -S(\delta\theta) < 0$ for every $\delta\theta \neq 0$.
+  \item \textbf{Dimensionless Causal Speed Bound and Self-Dual $c_{1/2} = 1$ (\texttt{droplet\_causal\_speed\_bound\_and\_regimes}):} Every causal perturbation ($\mathcal{H}_\nu(\delta t, \delta\theta) \ge 0$) obeys the scale-invariant logarithmic rate bound
+  \begin{equation}\label{eq:speed-of-light}
+    \delta\theta^\top G(\theta)\,\delta\theta
+    \;\le\;
+    c_\nu^2\,\biggl(\frac{\tau(\delta t, \delta\theta)}{(q-p)Nt}\biggr)^{\!2}
+    \;=\;
+    c_\nu^2\,\biggl(\frac{\delta t}{t} + \frac{1}{1-\nu}\frac{dN}{N}\biggr)^{\!2},
+    \qquad
+    c_\nu \;:=\; \sqrt{\frac{q-p}{p}} \;=\; \sqrt{\frac{1-\nu}{\nu}},
+  \end{equation}
+  giving $c_{1/2} = 1$ at self-dual $\nu = 1/2$, $c_\nu \to +\infty$ in the Galilean Shannon--Gibbs limit $\nu \to 0^+$, and $c_\nu \to 0$ as $\nu \to 1^-$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Differentiating $F_\nu(t,\theta) = \frac{p}{q}(tN)^{q/p}$ twice gives $\partial_{tt} F_\nu = \frac{q-p}{p}N^2(tN)^{\frac{q}{p}-2}$, $\partial_t\nabla_\theta F_\nu = \frac{q}{p}tN(tN)^{\frac{q}{p}-2}\nabla N$, and $\nabla^2_\theta F_\nu = (tN)^{\frac{q}{p}-2}\bigl[\frac{q-p}{p}t^2\nabla N\nabla N^\top + t^2 N\nabla^2_\theta N\bigr]$. Substituting $\nabla^2_\theta N = -N G(\theta)$ and scaling by $p(q-p)(tN)^{2-q/p} > 0$ yields the first line of~\eqref{eq:hessian-split}. Expanding $\tau^2 = (q-p)^2 N^2\delta t^2 + 2q(q-p)tN\,\delta t\,dN + q^2 t^2 dN^2$ and using $q^2 - (2q-p)p = (q-p)^2$ yields the second line, from which $\tau^2 \ge p(q-p)t^2 N^2\,\delta\theta^\top G\delta\theta$ divides cleanly by $(q-p)^2 N^2 t^2$ to give~\eqref{eq:speed-of-light}. \emph{Scope of Lean~4 certification:} \texttt{EmergentLightcone.lean} formalizes the denominator-cleared quadratic forms over $\Z$ (encoding $-\delta^2_\theta N = N\,\delta\theta^\top G\delta\theta$ as positive homogeneous \texttt{M.infoQ}) and verifies the polynomial Lorentzian split, simultaneous-slice negativity, and integer speed-regime inequalities in Lean~4's bare \texttt{Init} kernel without real-analysis imports.
+\end{proof}
+
+To prevent overclaiming, we simultaneously machine-certified three \textbf{Anti-Kool-Aid Theorems} in \texttt{EmergentLightcone.lean}:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \texttt{anti\_koolaid\_gibbs\_is\_strictly\_riemannian}: For $F_{\mathrm{Gibbs}}(t,\theta) = -\ln(t\,N(\theta))$, the joint Hessian quadratic form is $\frac{\delta t^2}{t^2} + \frac{dN^2}{N^2} + \delta\theta^\top G\,\delta\theta > 0$---strictly Riemannian $(d+1, 0)$ with zero coupling between $t$ and $\theta$.
+  \item \texttt{anti\_koolaid\_separable\_power\_is\_strictly\_riemannian}: For the negated separable Tsallis integral $-\int (t\eta)^{1-\nu}$ evaluated at $\nabla J(\theta) = 0$, the Hessian is strictly positive-definite $(d+1, 0)$ (while $+\int (t\eta)^{1-\nu}$ is negative-definite $(0, d+1)$); the non-separable outer power $(tN)^{1/\nu}$ is essential for a $(1, d)$ lightcone.
+  \item \texttt{anti\_koolaid\_normalized\_slice\_has\_no\_time}: If one normalizes prematurely ($\delta t = 0$ at $\nabla N = 0$), the timelike square vanishes identically and $\mathcal{H}_\nu(0, \delta\theta) < 0$ for all $\delta\theta \neq 0$.
+\end{enumerate}
+
+% ============================================================================
+\section{Algorithm I: The Droplet Lightcone Natural Gradient}\label{sec:natgrad}
+
+Amari's Natural Gradient~\cite{amari1985} selects the step $\delta\theta$ minimizing a linearized loss plus a \emph{Galilean} quadratic kinetic penalty:
+\[
+  \min_{\delta\theta \in \R^d}\;\Bigl\{\langle \nabla\mathcal{L}(\theta), \delta\theta\rangle + \frac{1}{2\eta}\,\delta\theta^\top G(\theta)\,\delta\theta\Bigr\}
+  \quad\Longrightarrow\quad
+  \delta\theta_{\mathrm{Amari}} \;=\; -\eta\,G(\theta)^{-1}\nabla\mathcal{L}(\theta).
+\]
+Replacing the Galilean quadratic penalty ($c_0 = \infty$) with the relativistic proper-time kinetic Lagrangian induced on a unit clock slice $\delta\hat{\tau} = 1$ of the $(1, d)$ Droplet cone~\eqref{eq:speed-of-light},
+\begin{equation}\label{eq:rel-action}
+  \min_{\|\delta\theta\|_{\Info} < c_\nu}\;\Biggl\{\langle \nabla\mathcal{L}(\theta), \delta\theta\rangle + \frac{c_\nu^2}{\eta}\biggl(1 - \sqrt{1 - \frac{\delta\theta^\top G(\theta)\,\delta\theta}{c_\nu^2}}\biggr)\Biggr\},
+\end{equation}
+has a unique closed-form minimizer---the \textbf{Droplet Lightcone Natural Gradient}:
+\begin{equation}\label{eq:lightcone-ng}
+  \delta\theta_{\mathrm{Droplet}}
+  \;=\;
+  -\,\frac{\eta\,G(\theta)^{-1}\nabla\mathcal{L}(\theta)}{\sqrt{1 + \dfrac{\eta^2}{c_\nu^2}\,\nabla\mathcal{L}(\theta)^\top G(\theta)^{-1}\nabla\mathcal{L}(\theta)}},
+  \qquad c_\nu = \sqrt{\frac{1-\nu}{\nu}} \quad (c_{1/2} = 1).
+\end{equation}
+Notice four immediate properties of~\eqref{eq:lightcone-ng}, certified in Part~V of \texttt{EmergentLightcone.lean}:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Zero Extra Hyperparameters at $\nu = 1/2$:} Setting $\nu = 1/2$ fixes $c_{1/2} = 1$ canonically.
+  \item \textbf{Unconditional Timelike Bound (\texttt{lightcone\_natgrad\_strict\_speed\_bound}):} For every $\eta > 0$ and every finite gradient, $\|\delta\theta_{\mathrm{Droplet}}\|_{\Info}^2 = \frac{\eta^2\|g\|_{G^{-1}}^2}{1 + (\eta^2/c_\nu^2)\|g\|_{G^{-1}}^2} < c_\nu^2$.
+  \item \textbf{Exact Coordinate Invariance vs.\ Tikhonov Failure:} Certified constructively as \texttt{anti\_\allowbreak koolaid\_\allowbreak tikhonov\_\allowbreak breaks\_\allowbreak scale\_\allowbreak invariance}: under any invertible reparameterization $\theta = A\tilde{\theta}$, the scalar $\nabla\mathcal{L}^\top G^{-1}\nabla\mathcal{L}$ is invariant and $\delta\tilde{\theta} = A^{-1}\delta\theta$, whereas Tikhonov damping $(G + \lambda I)^{-1}$ violates scale invariance. Moreover,~\eqref{eq:lightcone-ng} works in $O(P)$ time with any diagonal or block-diagonal Kronecker-factored (\texttt{K-FAC}) approximation $\tilde{G}(\theta) \succ 0$.
+  \item \textbf{The Poincar\'e $r^4 + 1$ Cancellation Theorem:} Why does~\eqref{eq:lightcone-ng} effortlessly solve heteroscedastic Gaussian estimation $\mathcal{N}(\mu, \sigma^2)$ ($s = \ln\sigma$, $G = \mathrm{diag}(e^{-2s}, 2)$) where Amari, Adam, and Tikhonov blow up?
+\end{enumerate}
+
+\begin{theorem}[Poincar\'e Half-Plane Cancellation \& Variance Bound]\label{thm:poincare}
+Certified in \texttt{EmergentLightcone.lean}. For a Gaussian observation $\mathcal{L}(\mu, s) = s + \frac{1}{2}(y-\mu)^2 e^{-2s}$ at standardized shock $r := (y-\mu)e^{-s}$, the squared inverse-\textbf{Information-Metric} gradient norm satisfies the exact cancellation
+\begin{equation}\label{eq:r4plus1}
+  2\,\nabla\mathcal{L}^\top G^{-1}\nabla\mathcal{L}
+  \;=\;
+  2r^2 + (1 - r^2)^2
+  \;=\;
+  r^4 + 1.
+\end{equation}
+Consequently, at $\nu = 1/2$ ($c_{1/2} = 1$), the Droplet Lightcone update takes the closed rational-radical form
+\begin{equation}\label{eq:poincare-step}
+  \delta\mu \;=\; \frac{\eta\,\sigma\,r}{\sqrt{1 + \tfrac{\eta^2}{2}(r^4 + 1)}},
+  \qquad
+  \delta(\ln\sigma) \;=\; \frac{\tfrac{\eta}{2}(r^2 - 1)}{\sqrt{1 + \tfrac{\eta^2}{2}(r^4 + 1)}}.
+\end{equation}
+As $|r| \to \infty$, $|\delta\mu| \sim \frac{\sqrt{2}\,\sigma}{|r|} \to 0$ (automatic redescending mean protection) and $|\delta(\ln\sigma)| < \frac{1}{\sqrt{2}}$ universally ($\sigma_{\mathrm{new}} < e^{1/\sqrt{2}}\sigma \approx 2.0281\,\sigma$), whereas $\delta(\ln\sigma)_{\mathrm{Amari}} = \frac{\eta}{2}(r^2 - 1) \to +\infty$.
+\end{theorem}
+
+\begin{remark}[Contrast with Stephen Gull's Cauchy Lighthouse]\label{rem:gull}
+In Gull's lighthouse model~\cite{gull1988lighthouse}, $p(x\mid\alpha,\beta) = \frac{\beta}{\pi[\beta^2 + (x-\alpha)^2]}$, substituting $x - \alpha = \beta\tan\vartheta$ yields the score $s(x) = \bigl(\frac{1}{\beta}\sin 2\vartheta,\,-\frac{1}{\beta}\cos 2\vartheta\bigr)$ and isotropic Poincar\'e metric $G(\alpha,\beta) = \frac{1}{2\beta^2}I_2$, satisfying the stereographic identity $s(x)^\top G(\alpha,\beta)^{-1}s(x) = 2(\sin^2 2\vartheta + \cos^2 2\vartheta) \equiv 2$ for every $x \in \R$. Because $G_{\beta\beta} = \frac{1}{2\beta^2}$ carries factor $\frac{1}{2}$ (unlike Gaussian $G_{\sigma\sigma} = \frac{2}{\sigma^2}$), in linear $(\alpha,\beta)$ coordinates $\|\delta\theta\|_G < 1$ bounds $|\delta\beta| < \sqrt{2}\,\beta$, so unconditional positivity $\beta_{\mathrm{new}} > 0$ from far-offshore initializations ($\beta_0 \gg \beta_*$) requires $\eta < 1/\sqrt{2} \approx 0.707$ (or log-scale $s = \ln\beta$). From shoreline initializations ($\beta_0 = 0.005 \ll \beta_*$), unclipped Amari at $\eta = 0.8$ overshoots and crashes across $\beta \le 0$, whereas~\eqref{eq:lightcone-ng} sails offshore along the analytic Poincar\'e semicircle ($0.77\%$ radial deviation) with $1.78\times 10^{-15}$ affine invariance between $(\mathrm{km},\mathrm{km})$ and mixed $(\mathrm{m},\mathrm{km})$ units.
+\end{remark}
+
+% ============================================================================
+\section{Algorithms II \& III: Unnormalized Mass-Clock Filtering and Pearl Causal Ternary \texttt{BitNets}}\label{sec:causal-bitnet}
+
+\subsection{The Unnormalized Droplet Lightcone Filter}
+Consider sequential tracking of a time-varying state $\theta_k \in \R^d$ from observations $y_k$ equipped with local observation \textbf{Information Metric} $G_y$ (normalized surprise $\Delta E_k := \frac{1}{2d}(y_k - \hat{\theta}_{k-1})^\top G_y (y_k - \hat{\theta}_{k-1})$). Maintaining $(\hat{\theta}_k, t_k) \in \R^d \times (0, 1]$ with Droplet horizon $H_0$ and $\nu = 1/2$ ($c_{1/2} = 1$):
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Inside the Droplet ($m_k := 1 - \frac{\nu}{H_0}\Delta E_k > 0$):} Set $w_k = m_k^{(1-\nu)/\nu}$, replenish the unnormalized mass clock $t_k = \min(1, \rho_{\mathrm{in}} t_{k-1} + \alpha_{\mathrm{in}})$, clear the horizon-miss buffer, and update $\hat{\theta}_k$ inside the $c_{1/2} = 1$ cone:
+  \[
+    \hat{\theta}_k \;=\; \hat{\theta}_{k-1} + \frac{\eta w_k\,(y_k - \hat{\theta}_{k-1})}{\sqrt{1 + \dfrac{(\eta w_k)^2}{c_\nu^2 d}\,(y_k - \hat{\theta}_{k-1})^\top G_y (y_k - \hat{\theta}_{k-1})}}.
+  \]
+  \item \textbf{Outside the Horizon ($m_k \le 0$):} Assign \textbf{exact zero weight} $w_k = 0$ (complete immunity to isolated $150\sigma$ glitches!) while contracting the unnormalized mass clock $t_k = \rho_{\mathrm{out}} t_{k-1}$ ($\rho_{\mathrm{out}} \approx 0.32$) and recording $y_k$ in a short buffer of length $K=3$.
+  \item \textbf{Coherent Droplet Re-Nucleation (Horizon Extinction $t_k < \varepsilon_{\mathrm{ext}}$):} A dead hypothesis must only re-nucleate when a \emph{new} Droplet has actually condensed---not when three independent Cauchy glitches fly off to opposite corners of $\R^d$. Whenever $t_k < \varepsilon_{\mathrm{ext}}$ \emph{and} consecutive buffered misses lie inside each other's pairwise Droplet horizon ($\frac{1}{2d}\|y_k - y_{k-1}\|_{G_y}^2 < \frac{2H_0}{\nu}$), set $\hat{\theta}_k = \frac{1}{3}(y_k + y_{k-1} + y_{k-2})$ and reset $t_k = 0.8$.
+\end{enumerate}
+
+\subsection{Relating the Lightcone to Judea Pearl's Causality and Ternary \texttt{BitNets} (\texorpdfstring{$w \in \{-1, 0, +1\}$}{w in \{-1, 0, +1\}})}
+In \emph{BitNet b1.58}~\cite{ma2024bitnet}, linear layers store packed $2$-bit ternary weights $W_{ji} \in \{-1, 0, +1\}$ ($16\times$ smaller than FP32, executing via pure integer additions and subtractions with zero multiplications). Viewed through Judea Pearl's Structural Causal Models (SCMs)~\cite{pearl2009causality}, a signed causal graphical model \emph{is} a ternary \texttt{BitNet}: $+1$ denotes a direct excitatory cause ($i \xrightarrow{+} j$), $-1$ a direct inhibitory or hedging cause ($i \xrightarrow{-} j$), and $0$ the absence of a direct causal link ($d$-separation). Standard Gaussian/Gibbs learners fail to recover such graphs for three well-known reasons, each directly addressed by the Droplet Lightcone:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Static Zero-Timestamp Asymmetry via \emph{Horizon Pinching}:} In a bivariate Gaussian SCM $Y = \alpha X + \varepsilon_{\mathrm{Gauss}}$ ($\nu \to 0$), $X \to Y$ and $Y \to X$ are Markov-equivalent: slicing a smooth ellipse along $X$ or along $Y$ yields constant conditional variance either way. Under a \emph{homoscedastic additive-noise} SCM $Y = f(X) + \varepsilon_Y$ ($|f'| \ge c > 0$, $\varepsilon_Y \perp\!\!\!\perp X$, causal sufficiency) where \emph{both} $X$ and $\varepsilon_Y$ have compact Droplet support ($\nu = 1/2$), the joint support of $(X, Y)$ forms a tilted tube with sharp corners on $\partial X_H$. Slicing along the true cause $\mathrm{do}(X = x)$ translates the $Y$-Droplet with \emph{constant horizon width} across $x$; slicing along the effect $Y = y$ hits the corners, \emph{pinching} the conditional horizon width of $X \mid Y = y$ toward zero! (Without compact $X$, homoscedastic additive noise, or prior removal of asymmetric-SNR latent confounders, Horizon Pinching is not identifiable; see Table~\ref{tab:limits}.)
+  \item \textbf{Simultaneous Confounder Forks ($i \leftarrow M_t \to j$):} In discrete-time dynamic graphs sampled faster than inter-node causal transmission, an unobserved macro factor $M_t$ perturbing $i$ and $j$ within the same tick ($\Delta\tau_{\mathrm{lag}} = 0$) acts analogously to a spacelike fork in Reichenbach's and Pearl's Common Cause Principle: restricting candidate directed parents to strictly past slices ($\tau - 1$) filters out instantaneous $M_t$ co-movements (whereas intra-bar causal links faster than the sampling clock require higher-frequency bars or residual Horizon Pinching). Similar common-mode filtering applies to phylogenetic clade factors in undirected protein Potts models (Section~\ref{subsec:exp-bio}).
+  \item \textbf{Past-Slice Conditioning and Ternary Quantization Without \texttt{STE} Oscillation:} Conditioning each node's Droplet Lightcone regression on the full past slice ($\tau - 1$, avoiding static collider bias) blocks $2$-hop indirect chains ($i \to k \to j$) while $w_\nu = 0$ clips large-residual outlier ticks cleanly, allowing hard horizon thresholding of the learned couplings into $\{-1, 0, +1\}$ without Straight-Through Estimator (\texttt{STE}) gradient oscillation.
+\end{enumerate}
+
+% ============================================================================
+\section{Controlled Synthetic Multi-Domain Stress Tests}\label{sec:experiments}
+
+All empirical experiments below use self-contained, reproducible \emph{synthetic generative stress tests} with known ground-truth parameters, graphs, and outlier laws so every failure mode can be audited transparently. Following our adversarial red-team audit, every baseline in Section~\ref{subsec:exp-opt} receives a full $10$-LR grid search (and $50$-point joint $(\eta,\lambda)$ grids for Tikhonov and scale-invariant Levenberg--Marquardt $G + \lambda\operatorname{diag}(G)$) tuned on independent validation data where applicable, while \textbf{Droplet Lightcone Natural Gradient} runs at fixed $\nu = 1/2 \implies c_{1/2} = 1$ with universal step size $\eta = 0.5$ (plus $\eta = 0.8$ in~(A),(C)).
+
+\subsection{Optimization on the Poincar\'e Half-Plane and Gull's Lighthouse}\label{subsec:exp-opt}
+
+Table~\ref{tab:opt} reports held-out test negative log-likelihoods across three ill-conditioned uncertainty problems:
+(A)~$d = 15$ ($30$-parameter) heteroscedastic Gaussian regression $\mathcal{N}(Xw_\mu, \exp(2Xw_s))$ under $10{,}000:1$ feature anisotropy ($\sigma_0 \approx 0.022$, $N_{\mathrm{train}} = 500$, unseen $N_{\mathrm{test}} = 2{,}000$, oracle test NLL $= 0.6874$);
+(B)~a $2$-layer nonlinear heteroscedastic neural network ($2 \to 12 \to 2$ $\tanh$ MLP, $62$ parameters, $10{,}000:1$ input scaling, $N_{\mathrm{train}} = 300$, validation $N_{\mathrm{val}} = 200$ for baseline grid tuning, unseen $N_{\mathrm{test}} = 1{,}000$, oracle test NLL $= -0.0672$); and
+(C)~Stephen Gull's Lighthouse~\cite{gull1988lighthouse} ($N = 200$ flashes from $(\alpha_*,\beta_*) = (25, 6)\,\mathrm{km}$, initialized at $(-15, 0.005)\,\mathrm{km}$ under $1{,}000:1$ mixed $(\mathrm{m}, \mathrm{km})$ units; across $200$ Monte Carlo seeds, the sample mean fails to converge with shore RMSE $= 72.16\,\mathrm{km}$ vs.\ $0.644\,\mathrm{km}$ for Droplet Lightcone, matching the Cram\'er--Rao \textbf{Information-Metric} bound of $0.600\,\mathrm{km}$).
+
+\begin{table}[ht!]
+\centering
+\caption{Synthetic uncertainty-estimation benchmarks under $10^3:1$ to $10^4:1$ anisotropy ($\sigma_0 \approx 0.022$). Baselines use $10$-LR or $50$-point joint $(\eta,\lambda)$ grid search; Droplet Lightcone uses fixed $\nu = 1/2$ ($c = 1$).}\label{tab:opt}
+\vspace{0.3em}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& \multicolumn{3}{c}{\textbf{(A) Heteroscedastic Linear ($d=15$)}} & \textbf{(B) Nonlinear MLP} & \multicolumn{2}{c}{\textbf{(C) Gull's Lighthouse}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-5}\cmidrule(lr){6-7}
+\textbf{Method} & \textbf{Config} & \textbf{Held-Out Test NLL} & \textbf{Coord Gap} & \textbf{Held-Out Test NLL} & \textbf{Mixed NLL} & \textbf{Unit Gap} \\
+\midrule
+\texttt{Euclidean\_GD} & all fail & \texttt{NaN} & $\infty$ & --- & $5.83805$ & $4.08\times 10^{-1}$ \\
+\texttt{Clipped\_GD} & $\eta = 3\times 10^{-4}$ & $2.32\times 10^5$ & $1.21$ & $1.0996$ & --- & --- \\
+\texttt{Adam} & $\eta = 10^{-2}$ & $4.63\times 10^4$ & $6.50$ & $9.4942$ & $7.07317$ & $4.09\times 10^{1}$ \\
+\texttt{BetaNLL\_Adam}~\cite{seitzer2022betanll} & $\eta = 10^{-2}$ & $1.92\times 10^4$ & $9.08$ & $1.1584$ & --- & --- \\
+\texttt{Amari\_NatGrad} ($c_0 = \infty$) & $\eta = 10^{-4}$ & $24.1627$ & $3.70\times 10^{-12}$ & $308.57$ & $4.60953^\dagger$ & $1.78\times 10^{-15}$ \\
+\texttt{Tikhonov\_JointGrid} ($G+\lambda I$) & $(10^{-4}, 1)$ & $17.6612$ & $2.99$ & $2.1967$ & --- & --- \\
+\texttt{LevenbergMarquardt\_JointGrid} & $(3\times 10^{-4}, 10)$ & $14.0402$ & $8.47\times 10^{-15}$ & $2.8178$ & --- & --- \\
+\textbf{Droplet Lightcone ($\nu=\tfrac{1}{2}, c=1$)} & $\mathbf{\eta=0.5,\,d_{\mathrm{rel}}=0^\ddagger}$ & $\mathbf{0.7492}$ & $\mathbf{6.43\times 10^{-16}}$ & $\mathbf{0.2144}$ & $\mathbf{4.60953}$ & $\mathbf{1.78\times 10^{-15}}$ \\
+\bottomrule
+\end{tabular}%
+}
+\par\smallskip
+{\scriptsize $^\dagger$On Gull's Lighthouse ($\eta=0.8$ for Droplet), \texttt{Amari\_NatGrad} crashes across $\beta \le 0$ at $\eta = 0.8$ but converges when grid-tuned to $\eta = 0.3$. $^\ddagger$MLP uses shared $d_{\mathrm{rel}} = 10^{-3}$.}
+\end{table}
+
+\subsection{Unprotected Online Regime Tracking and Synthetic Market Causal \texttt{BitNets}}\label{subsec:exp-market}
+
+In $10\text{D}$ anisotropic tracking across $100$ \emph{completely unprotected} Monte Carlo seeds ($T = 1{,}000$, pure i.i.d.\ $6\%$ $150\sigma$ Cauchy glitches everywhere including across jump ticks, $3$ instantaneous $12\sigma$ jumps, shared $3$-tick median initialization), Kalman fails on spikes (\textbf{Information-Metric} MSE $= 48.50 \pm 10.55$, lag $= 118.2$ steps), fast Huber incurs $11.91$-step lag (MSE $= 2.29 \pm 2.46$), a \texttt{CUSUM-Reset Huber} baseline suffers false resets onto nearby glitch clusters (MSE $= 32.54 \pm 53.69$, lag $= 2.21$ steps), and the \emph{Normalized} Droplet ablation ($t \equiv 1$) gets marooned in Regime~$1$ (MSE $= 219.12 \pm 124.94$, lag $= 150$ steps). Combining the \textbf{unnormalized mass clock $t_k$} with $3$-of-$4$ pairwise Droplet consensus nucleation achieves MSE $= \mathbf{1.16 \pm 0.51}$ and $\mathbf{2.15}$-step mean lag ($95$th percentile $= 2.3$ steps).
+
+In static zero-timestamp Pearl arrow discovery ($100$ unit-standardized additive-noise trials), \emph{Horizon Pinching} recovers $\mathbf{100/100}$ ($100\%$) causal arrows under $\nu = 1/2$ Droplet noise vs.\ $47/100$ under $\nu \to 0$ Gaussians. On our $8$-sector synthetic market ($20$ seeds, zero future lookahead, sample MAD scaling, $8\%$ asymmetric $-80\sigma$ crashes, simultaneous confounder $M_t$, and $2$-hop chains), intrinsic joint-$(X_{t-1},Y_t)$ Droplet Lightcone \texttt{BitNet} achieves Signed $\mathrm{F1} = \mathbf{0.927 \pm 0.017}$ ($0.95/56$ Hamming error) vs.\ $0.158$ for raw Granger OLS and $0.308$ for Huber-clipped VAR(1) (note transparently that if linear Granger OLS is instead supplied pre-scrubbed inputs with $>9\sigma$ crashes zeroed, OLS also recovers the graph cleanly). On a $15$-asset GARCH(1,1) stress test with an adversarial differentially delayed hidden confounder ($\text{Asset }12 \xleftarrow{0} Z_{\mathrm{delay}} \xrightarrow{1} \text{Asset }13$), offline per-regime batch discovery shows pure lagged Droplet VAR(1) is fooled $40/40$ times on $12 \to 13$, whereas combining localized $\mathrm{do}$-shock re-nucleation with residual Horizon Pinching reduces false positives to $\mathbf{0/40}$ ($\mathrm{F1} = 1.000$).
+
+\subsection{Synthetic 3D Protein Epistasis (Undirected MRF) and Ternary \texttt{BitNets}}\label{subsec:exp-bio}
+
+On a synthetic generative $36$-residue $\alpha/\beta$ mini-protein Gaussian Markov random field ($3.80\,\text{\AA}$ idealized $C_\alpha$ backbone, $36/528$ active symmetric non-local $|i-j|\ge 4$ ternary couplings: $+28$ contacts $<7.5\,\text{\AA}$ and $-8$ antagonistic pairs; $M = 1{,}200$ continuous clade-confounded samples with $6\%$ $-40\sigma$ assay dropouts, Table~\ref{tab:bio}):
+\begin{itemize}[leftmargin=1.6em]
+  \item Unsupervised \textbf{0-Label Droplet Lightcone \texttt{BitNet}} ($\nu = 1/2, c = 1$) achieves $10$-seed Signed $\mathrm{F1} = \mathbf{0.956 \pm 0.032}$ and Top-$L = \mathbf{0.961 \pm 0.018}$ ($8/528$ primary-seed Hamming error, unseen mutant $R^2 = 0.741$), outperforming Mutual Information ($0.423$), \texttt{APC}~\cite{dunn2008apc} ($0.571$), unclipped $L_2$-Ridge ($0.131$), \emph{winsorized} $L_2$-Ridge ($0.868 \pm 0.035$), and Huber+\texttt{STE} \texttt{BitNet} ($0.792$); tuning a single scalar threshold on $80$ calibration mutants raises $2$-bit ($324\,\text{B} = 16\times$ compressed, $0$ \texttt{GEMM} muls) mutant $R^2$ to $\mathbf{0.897}$ ($3/528$ Hamming error).
+  \item \textbf{Honest $3$-Body Failure Mode \& Known-Structure Simplicial Remedy:} On a pure $3$-body XOR triad ($s_a s_b s_c$), $1$-layer pairwise \texttt{BitNet} ($C^1$) scores $\mathrm{Recall} = 0.000$ ($R^2 = -0.033$, Walsh orthogonality) and sequence-only $2$-layer \texttt{STE} stalls ($R^2 = -0.597$). Given known 3D pocket coordinates ($<8.5\,\text{\AA}$, $19$ Vietoris--Rips triangles), simplicial $2$-cochains ($C^1\oplus C^2$, $+5\,\text{B}$) restore $\mathrm{Recall} = 1.000$ ($R^2 = 1.000$).
+\end{itemize}
+
+\begin{table}[ht!]
+\centering
+\caption{Synthetic non-local ($|i-j|\ge 4$) undirected protein coupling recovery ($L=36$, $528$ pairs, $6\%$ $-40\sigma$ dropouts) and $2$-bit ternary mutant fitness prediction.}\label{tab:bio}
+\vspace{0.3em}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Method} & \textbf{10-Seed Signed F1} & \textbf{10-Seed Top-$L$} & \textbf{Seed-0 Hamming} & \textbf{Mutant $R^2$} & \textbf{Weights} & \textbf{GEMM Muls} \\
+\midrule
+\texttt{Raw Covariance / MI} & $0.423 \pm 0.079$ & $0.381 \pm 0.082$ & $107/528$ & $0.211$ & $5{,}184\,\text{B}$ & $1{,}296$ \\
+\texttt{APC Covariance}~\cite{dunn2008apc} & $0.571 \pm 0.052$ & $0.514 \pm 0.060$ & $34/528$ & $0.401$ & $5{,}184\,\text{B}$ & $1{,}296$ \\
+\texttt{L2-Ridge (Unclipped / Winsorized)} & $0.131$ / $0.868$ & $0.081$ / $0.836$ & $60/528$ & $-0.084$ & $5{,}184\,\text{B}$ & $1{,}296$ \\
+\texttt{Huber + STE BitNet} & $0.792 \pm 0.040$ & $0.747 \pm 0.038$ & $12/528$ & $0.627$ & $324\,\text{B}$ & $0$ \\
+\textbf{Droplet BitNet (0-Label)} & $\mathbf{0.956 \pm 0.032}$ & $\mathbf{0.961 \pm 0.018}$ & $\mathbf{8/528}$ & $\mathbf{0.741}$ & $\mathbf{324\,\text{\textbf{B}}}$ & $\mathbf{0}$ \\
+\textbf{Droplet BitNet (Cal-Threshold)} & --- & --- & $\mathbf{3/528}$ & $\mathbf{0.897}$ & $\mathbf{324\,\text{\textbf{B}}}$ & $\mathbf{0}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Synthetic Tight-Binding Organic Conformers (\texttt{QM9}-Style Supervised MLPs)}\label{subsec:exp-qm9}
+
+Across $1{,}000$ procedurally generated 3D organic scaffolds ($\mathrm{C, H, O, N, F}$ up to $9$ heavy atoms; $24$ Coulomb and Extended-H\"uckel tight-binding descriptors with $26{,}877:1$ scale anisotropy; $N_{\mathrm{train}} = 600$ with $6\%$ steric-clashed conformers up to $+156.7\,\mathrm{eV}$, $N_{\mathrm{test}} = 400$ clean geometries):
+\begin{itemize}[leftmargin=1.6em]
+  \item \textbf{Heteroscedastic Quantum Uncertainty ($458$-parameter MLP, $\sigma_0 = 0.03\,\mathrm{eV}$):} Fixed-step \textbf{Droplet Lightcone Natural Gradient} ($\nu = 1/2, c = 1, \eta = 0.5$) achieves clean test $\mathrm{NLL} = \mathbf{1.0367}$, binding-energy $\mathrm{MAE} = \mathbf{0.506\,\mathrm{eV}}$, and calibrated $1\sigma/2\sigma$ coverage $\mathbf{70.2\% / 93.2\%}$, beating $10$-LR grid-searched \texttt{Clipped\_GD} ($2.516, 5.49\,\mathrm{eV}$), \texttt{BetaNLL\_Adam} ($3.600, 3.59\,\mathrm{eV}$), \texttt{Adam} ($13.56$), \texttt{Tikhonov} ($208.5$), and \texttt{Amari} ($428.8$).
+  \item \textbf{Supervised $1.58$-Bit Ternary Molecular \texttt{BitNet} ($832\,\text{B}$ vs.\ $13{,}312\,\text{B}$ \texttt{FP32} $= 16.0\times$ smaller, $0$ \texttt{GEMM} muls):} Combining winsorized scaling, Droplet Lightcone optimization, and weighted-OLS readout calibration yields $\mathrm{MAE} = \mathbf{2.650\,\mathrm{eV}}$ ($R^2 = 0.960$, $43.4\%$ zero weights) vs.\ $5.072\,\mathrm{eV}$ for \texttt{Adam+STE}. \emph{Honest precision ceiling:} equilibrated \texttt{FP32+Huber Adam} ($1.989\,\mathrm{eV}$), \texttt{FP32+Droplet Lightcone} ($1.876\,\mathrm{eV}$), and clean-data \texttt{FP32} ($0.702\,\mathrm{eV}$) retain a clear sub-eV continuous-precision advantage ($0.66$--$1.95\,\mathrm{eV}$ lower MAE) at $16\times$ larger weight memory.
+\end{itemize}
+
+\subsection{Prediction-Market Order-Flow Tracking and CMOS Side-Channel Analysis}\label{subsec:exp-pred-pqc}
+
+\paragraph{Read-Only Prediction-Market Probability Filtering vs.\ Executable \texttt{LMSR}.}
+In an executable two-sided Automated Market Maker, quoting exact $\$0.00$ before formal settlement would create a free-option arbitrage if an upset occurs; there, Hanson's Gibbs \texttt{LMSR}~\cite{hanson2003lmsr} ($p = \operatorname{softmax}(q/b)$) enforces a positive price floor by design. For \emph{read-only epistemic probability tracking} under $7\%$ valid on-simplex whale wash-trade volume shocks ($12\times$ normal block volume) and $2$ breaking-news shifts ($K=6$, $T=800$, $100$ unprotected seeds), stateful \texttt{LMSR} inventory gets distorted by whale volume ($\mathrm{Brier} = 0.5643 \pm 0.0704$), impulse-clipped \texttt{LMSR} lags breaking news by $97.3$ blocks ($\mathrm{Brier} = 0.1791 \pm 0.0186$), and the normalized Droplet ($t \equiv 1$) gets marooned ($\mathrm{Brier} = 1.0183$, lag $= 100$ blocks), whereas the \textbf{Unnormalized Droplet Cone} ($\nu = 1/2$) achieves $\mathrm{Brier} = \mathbf{0.0095 \pm 0.0021}$ and $\mathbf{2.21}$-block breaking-news recovery.
+
+\paragraph{Cryptographic Side-Channel Analysis of Ternary Secrets ($s \in \{-1, 0, +1\}^{64}$).}
+First, as an \textbf{Anti-Kool-Aid Control}, real-valued Droplet regression on pure algebraic modular \texttt{LWE} samples $b = (As + e) \bmod 3329$ with \emph{zero} physical leakage recovers $0/20$ keys ($62.5\%$ vs.\ $50.0\%$ zero-guess baseline): torus wrap-around $\bmod\,3329$ destroys real Poincar\'e convexity, leaving mathematical \texttt{ML-KEM}/\texttt{LWE} completely unbroken. Second, on synthetic trace-starved CMOS analog leakage ($y = \langle a, s\rangle + \varepsilon_{\mathrm{thermal}} + I_{DD,\mathrm{burst}}$, $m = 110$ traces for $n = 64$ trits, $15\%$ unipolar $+25..+65$ bursts across $20$ seeds), centered Pearson \texttt{CPA} ($40.8\%$, $0/20$ keys), $L_2$ Ridge+intercept ($36.3\%$, $0/20$), \texttt{STE} \texttt{BitNet} ($67.9\%$, $0/20$), and $(\lambda,k)$-grid-tuned \texttt{Huber IRLS}+intercept ($93.4\%$, $6/20$ keys) fall short due to residual outlier pull at aspect ratio $n/m = 0.58$, whereas \textbf{both} $2$-stage redescending \texttt{Tukey Biweight IRLS} ($[1-u^2]_+^2$, the fixed-scale $\nu = 1/3$ cousin of the Droplet!) and $2$-stage \textbf{Droplet Lightcone} ($\nu = 1/2$) recover $\mathbf{20/20}$ ($\mathbf{100.0\%}$) exact keys---confirming that on fixed-scale linear models the gain comes from compact redescending support ($w = 0$), while the $(1,d)$ Lightcone and $t_k$ are specifically required when scale $\sigma$ is unknown (Table~\ref{tab:opt}) or regimes jump online.
+
+% ============================================================================
+\section{Adversarial Red-Team Audit: Where Our Methods Break}\label{sec:redteam}
+
+To guard against confirmation bias, Table~\ref{tab:limits} catalogues every genuine failure mode exposed during testing alongside its exact mathematical cause.
+
+\begin{table}[ht!]
+\centering
+\caption{Unfiltered summary of failure modes and scope boundaries.}\label{tab:limits}
+\vspace{0.3em}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}p{0.26\textwidth}p{0.35\textwidth}p{0.33\textwidth}@{}}
+\toprule
+\textbf{Regime / Stress Test} & \textbf{Observed Failure Mode} & \textbf{Exact Geometric / Causal Reason} \\
+\midrule
+Unbounded Gibbs logits $\theta = \ln\frac{p}{1-p}$ at $|\theta_0| = 17$ & Naive tangent step $\|\delta\theta\|_{G(\theta_0)} = 1$ overshoots $\theta = 0$ by $10^4\times$. & Simplex has finite diameter $\pi$ while $G(\theta) = p(1-p) \to 0$; cured in $\nu = 1/2$ amplitude $\psi = 2\sqrt{p}$ ($G \equiv I$). \\
+\addlinespace[0.25em]
+Differentially delayed hidden confounder $i \xleftarrow{0} Z \xrightarrow{1} j$ & Pure time-lagged Lightcone VAR flags false edge $i \to j$ ($40/40$ windows; drops to $0/40$ with local $\mathrm{do}$-shocks, $47.5\%$ passive GARCH). & $j$ genuinely lies inside $i$'s apparent future lightcone; breaking symmetry requires local $\mathrm{do}(X_i)$ re-nucleation or non-Gaussian Horizon Pinching. \\
+\addlinespace[0.25em]
+Pure $3$-body XOR protein catalytic triad ($s_a s_b s_c$) & $1$-layer pairwise \texttt{BitNet} ($C^1$) scores $\mathrm{Recall} = 0.000$ ($R^2 = -0.033$). & Exact Walsh grade-$2$ vs.\ grade-$3$ orthogonality; cured by $2$-layer pocket \texttt{BitNet} or simplicial $2$-cochains ($C^2$). \\
+\addlinespace[0.25em]
+Static Horizon Pinching under infinite-tail $X$ or heteroscedastic noise &Infinite-tail $X$ gives zero pinching; narrowing $Y\mid X$ at extreme $X$ reverses arrow. & Identifiability requires compact $X$ and $\varepsilon_Y$, homoscedastic additive noise, and causal sufficiency. \\
+\addlinespace[0.25em]
+Pure modular \texttt{LWE} $(As+e)\bmod 3329$ (no physical leak) & Real-valued Droplet solver recovers $0/20$ keys. & Torus wrap-around $\bmod\,q$ destroys real geodesic convexity; lattice hardness stands intact. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Epilogue for Slow Readers: Cruising Hypothesis Space with \texttt{Simmy}}\label{sec:epilogue}
+
+Step back for one quiet philosophical moment---with both feet still bolted to Lean~4's kernel so the sirens in the Kool-Aid pool cannot pull us overboard. Are we literally cruising a curved space of scientific hypotheses inside a $(1, d)$ causal cone?
+
+Look again at the Droplet law~\eqref{eq:droplet-law} when a hypothesis $h$ is a formal mathematical or physical law certified in Lean~4 and compressed by an algorithmic description-length optimizer (\texttt{Simmy}~\cite{rodriguez2026toi}) to minimal \emph{prefix-free} binary description length $L_{\mathrm{Lean}}(h)$ (in bits, so Kraft's inequality $\sum_h 2^{-L_{\mathrm{Lean}}(h)} \le 1$ guarantees a finite prior measure) under the Solomonoff--Ignorance prior $\pi_0(h) = 2^{-L_{\mathrm{Lean}}(h)}$:
+\begin{equation}\label{eq:simmy-horizon}
+  \eta_\nu(h) \;=\; \Bigl[\,2^{-\nu L_{\mathrm{Lean}}(h)} - \beta\nu\,\Delta E(h)\,\Bigr]_+^{1/\nu}
+  \quad\Longrightarrow\quad
+  \Delta E_{\max}(h) \;=\; \frac{2^{-\nu L_{\mathrm{Lean}}(h)}}{\beta\nu}.
+\end{equation}
+Equation~\eqref{eq:simmy-horizon} separates exact algebra from controlled physical analogy:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Compression Expands the Empirical Horizon ($\Delta E > 0$):} On noisy empirical data ($\Delta E(h) > 0$), a bloated patchwork hypothesis ($L_{\mathrm{Lean}}(h) \gg 1$) possesses an exponentially tiny survival budget $2^{-\nu L_{\mathrm{Lean}}(h)}$ and evaporates at the first surprising experiment, whereas compressing $L_{\mathrm{Lean}}(h)$ exponentially widens $\Delta E_{\max}(h)$.
+  \item \textbf{Deductive Zero-Loss Mountain-Pass Rewriting ($\Delta E \equiv 0$):} On pure deductive syntax graphs---as in our companion TACC Vista \texttt{GH200} runs certifying $48/48$ $4\text{D}$ Spacetime Algebra identities across $1{,}620.7\times$ ($19{,}968$-monomial) polynomial swells---exact equational steps preserve $\Delta E \equiv 0$ identically, avoiding empirical Horizon Extinction during the intermediate swell until kernel normalization (`rfl`) collapses the proof back to a compact $12$-node lemma that permanently shortens $L_{\mathrm{Lean}}$ for subsequent empirical theories.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+
+\bibitem{gull1988lighthouse}
+S.~F.~Gull, ``Bayesian inductive inference and maximum entropy,'' in \emph{Maximum-Entropy and Bayesian Methods in Science and Engineering}, Vol.~1, ed.\ G.~J.~Erickson and C.~R.~Smith, pp.~53--74, Kluwer Academic Publishers, Dordrecht, 1988.
+
+\bibitem{rodriguez1991ignorance}
+C.~C.~Rodr\'iguez, ``Understanding ignorance,'' in \emph{Maximum Entropy and Bayesian Methods (Seattle, 1991)}, ed.\ C.~R.~Smith, G.~J.~Erickson, and P.~O.~Neudorfer, Fundamental Theories of Physics, Vol.~50, Kluwer Academic Publishers, Dordrecht, 1992.
+
+\bibitem{rodriguez2009beyond}
+C.~C.~Rodr\'iguez, ``Beyond Bayes,'' Technical Monograph, University at Albany, SUNY, \url{https://omega0.xyz/omega8008/me09/me09X.pdf}, June 2009.
+
+\bibitem{rodriguez2010invariants}
+C.~C.~Rodr\'iguez, ``Geometric and topological invariants of the hypothesis space,'' in \emph{Bayesian Inference and Maximum Entropy Methods in Science and Engineering (MaxEnt 2010, Chamonix)}, AIP Conference Proceedings, Vol.~1305, pp.~306--315, \url{https://omega0.xyz/omega8008/me010/me010.pdf}, 2010.
+
+\bibitem{rodriguez2026toi}
+C.~C.~Rodr\'iguez, \emph{Robust Sequential Tracking via Bounded Information Geometry and Non-Parametric Field Actions} (\emph{The Theory of Ignorance: The Droplet}), \texttt{arXiv:2603.13613}, \url{https://github.com/zeugirdoR/TOI-droplet}, 2026.
+
+\bibitem{amari1985}
+S.~Amari, \emph{Differential-Geometrical Methods in Statistics}, Lecture Notes in Statistics, Vol.~28, Springer-Verlag, Berlin, 1985.
+
+\bibitem{pearl2009causality}
+J.~Pearl, \emph{Causality: Models, Reasoning, and Inference}, 2nd~ed., Cambridge University Press, Cambridge, 2009.
+
+\bibitem{ma2024bitnet}
+S.~Ma \emph{et al.}, ``The era of 1-bit LLMs: All large language models are in 1.58 bits,'' \texttt{arXiv:2402.17764}, 2024.
+
+\bibitem{seitzer2022betanll}
+M.~Seitzer, A.~Tavakoli, D.~Antic, and G.~Martius, ``On the pitfalls of heteroscedastic uncertainty estimation with probabilistic neural networks,'' in \emph{International Conference on Learning Representations (ICLR)}, 2022.
+
+\bibitem{dunn2008apc}
+S.~D.~Dunn, L.~M.~Wahl, and G.~B.~Gloor, ``Mutual information without the influence of phylogeny or entropy dramatically improves residue contact prediction,'' \emph{Bioinformatics}, \textbf{24}(3), 333--340, 2008.
+
+\bibitem{hanson2003lmsr}
+R.~Hanson, ``Combinatorial information market design,'' \emph{Information Systems Frontiers}, \textbf{5}(1), 107--119, 2003.
+
+\end{thebibliography}
+
+\end{document}
