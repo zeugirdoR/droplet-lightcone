@@ -1,0 +1,383 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  urlcolor=blue!65!black,
+  citecolor=blue!60!black
+}
+
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\textbf{The Information Geometry of Ternary BitNets}\\[4pt]
+\large Global Cube Orthogonalization, Radical-Free Volumes, Warping Curvature Quantization,\\and \texttt{Simmy}-fied Canonical Forms for $\{-1, 0, +1\}$ Causal Networks}
+\author{Carlos C.\ Rodr\'iguez\\
+Department of Mathematics and Statistics\\
+University at Albany, SUNY\\
+\texttt{carlos@albany.edu} $\cdot$ \href{https://omega0.xyz}{https://omega0.xyz}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We upgrade the information geometry of binary ($\{0, 1\}$) Bayesian networks (``bitnets'') established in \cite{rodriguez2004,rodriguez2026} to ternary ($\{-1, 0, +1\}$) directed acyclic graphical models, directly modeling three-state epistemic systems (\emph{Sell / Stay-Put / Buy}, \emph{Inhibit / Off / Excite}, and $1.58$-bit ternary architectures) while resolving Open Questions~1 and~4 of \cite{rodriguez2026}. First, although raw simplex coordinates $(\theta_-, \theta_+)$ induce non-diagonal $2\times 2$ blocks in the Information Metric, introducing the physically canonical \emph{Activity--Polarity} coordinates $\alpha = P(X \neq 0) \in (0, 1)$ and $\eta = P(X = +1 \mid X \neq 0) \in (0, 1)$ maps any ternary DAG bijectively onto the open $d$-cube $(0, 1)^d$ ($d = 2\sum_{i\in V} 3^{|\mathrm{pa}(i)|}$) and \emph{globally diagonalizes} the Information Metric. More generally, nested stick-breaking coordinates globally diagonalize any $k$-ary DAG, and the $(k-1)$-simplex $\Delta_{k-1}$ has constant Ricci scalar $R_k = (k-1)(k-2)/4 \in \tfrac{1}{2}\mathbb{Z}_{\ge 0}$ ($R_2 = 0$, $R_3 = \tfrac{1}{2}$). Second, because each ternary conditional block carries two orthogonal parameters scaled by the parent marginal $\pi_{i, s}(\theta)$, the square root in $\sqrt{\det g}$ cancels identically ($\sqrt{\pi_{i, s}^2} = \pi_{i, s}^1$). Every ternary bitnet volume is therefore an exact rational multiple of $\pi^{d/2}$, making even the $n$-node ternary directed line $\tilde{L}_n^{(3)}$ solvable in exact closed form for all $n$. Third, via an exact O'Neill multi-warped product master formula, we derive closed-form volumes, pointwise Ricci scalars $R(\theta)$, and volume-averaged Ricci scalars $\langle R \rangle$ for complete DAGs $\tilde{K}_n^{(3)}$, exploding stars $\tilde{E}_{n+1}^{(3)}$, directed lines $\tilde{L}_n^{(3)}$, collapsing stars $\tilde{C}_{n+1}^{(3)}$ (exhibiting a sharp capacity horizon at $n_c^{\mathrm{vol}}(3) = \log_3(2\pi) \approx 1.673$ parents and a multiplicative multi-parent collider curvature), and the 40-dimensional double-collider loop $D_4^{(3)}$. Fourth, we discover a \emph{Universal Warping Quantization Theorem}: decomposing $R = R_{\mathrm{warp}} + R_{\mathrm{fibers}}$ separates extrinsic DAG warping from the intrinsic $S^2$ curvature ($R_3 = \tfrac{1}{2}$) of child simplices; $\langle R_{\mathrm{warp}} \rangle \in \tfrac{1}{2}\mathbb{Z}_+$ holds universally for all arities $k \ge 2$ on all depth-1 networks, while the $(k - 2)$ intrinsic sphere term generates exact rational shifts such as $+3/(2n - 1)$ on $\tilde{E}_{n+1}^{(3)}$. Finally, applying \texttt{Simmy} ($\nu = \tfrac{1}{2}$ Droplet algebraic compression) reduces every formula to minimal-operation canonical form, and lifting normalized simplices to the unnormalized Droplet cone ($\nu = \tfrac{1}{2}$) flattens the boundary curvature singularities ($R_{\mathrm{cone}} \equiv 0$). All algebraic and curvature identities are machine-verified in SymPy and certified with zero \texttt{sorry} in Lean~4.36.0.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}
+A binary bitnet \cite{rodriguez2004,rodriguez2026} is a directed acyclic graph (DAG) $G = (V, E)$ over binary variables $X_i \in \{0, 1\}$ endowed with \textbf{the Information Metric}
+\begin{equation}
+  g_{ab}(\theta) \;=\; \mathbb{E}_\theta\!\left[\frac{\partial \log p_\theta(X_V)}{\partial \theta_a}\,\frac{\partial \log p_\theta(X_V)}{\partial \theta_b}\right].
+  \label{eq:info-metric-def}
+\end{equation}
+Modern quantized inference, causal decision theory, and $1.58$-bit neural architectures (\texttt{BitNet b1.58}) operate natively over the symmetric \textbf{ternary alphabet} $\{-1, 0, +1\}$, where state $0$ represents epistemic abstention (\emph{Stay-Put / Off}) and $\{-1, +1\}$ represent signed actions (\emph{Sell / Buy} or \emph{Inhibit / Excite}).
+
+Upgrading the geometry of bitnets from $\{0, 1\}$ ($k = 2$) to $\{-1, 0, +1\}$ ($k = 3$) reveals three structural surprises that have no counterpart in binary networks:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Intrinsic Curvature of a Single Ternary Node ($R_3 = \tfrac{1}{2}$ vs.\ $R_2 = 0$):} A single binary node is an open 1-simplex isometric to a semicircle of radius $2$, which is intrinsically flat ($R_2 = 0$, $\mathrm{Vol} = \pi$). A single ternary node is an open 2-simplex isometric to the positive octant $S^2_{++}(2)$ of a 2-sphere of radius $2$, possessing volume $\mathrm{Vol}(\tilde{K}_1^{(3)}) = 2\pi$ and \emph{strictly positive intrinsic Ricci curvature} $R_3 = \tfrac{1}{2}$.
+  \item \textbf{Vanishing of the Square Root in the Volume Element:} In binary bitnets, each parent configuration contributes $\sqrt{\pi_{i, s}(\theta)}$ to $\sqrt{\det g}$, producing elliptic/hyperelliptic integrals on chains $\tilde{L}_n^{(2)}$ ($n \ge 4$). In ternary bitnets, each conditional row has $k - 1 = 2$ orthogonal parameters both weighted by $\pi_{i, s}(\theta)$, so $\sqrt{\det G_{i, s}} \propto \sqrt{\pi_{i, s}(\theta)^2} = \pi_{i, s}(\theta)^1$. Every ternary bitnet volume integral is a pure polynomial moment over $\mathrm{Dir}(\tfrac{1}{2}, \tfrac{1}{2}, \tfrac{1}{2})$ simplices!
+  \item \textbf{Resolution of Curvature Quantization for $k \ge 3$:} In \cite{rodriguez2026}, half-integer quantization $\langle R \rangle \in \tfrac{1}{2}\mathbb{Z}_+$ was established for binary trees and complete DAGs, and Open Question~4 asked for the extension to $k > 2$. We prove that complete ternary DAGs satisfy $R(\tilde{K}_n^{(3)}) = (3^n - 1)(3^n - 2)/4 \in \tfrac{1}{2}\mathbb{Z}_+$ (alternating between strict half-integers for odd $n$ and integers for even $n$), whereas on ternary trees with $\ge 3$ children or $\ge 2$ converging parents, the non-zero intrinsic sphere curvature $R_3 = \tfrac{1}{2}$ introduces a rational shift proportional to $(k - 2)$. Subtracting the intrinsic fiber curvature $R_{\mathrm{fibers}}$ restores universal half-integer quantization $\langle R_{\mathrm{warp}} \rangle \in \tfrac{1}{2}\mathbb{Z}_+$ across \emph{all} arities $k \ge 2$.
+\end{enumerate}
+
+\section{Global Cube Orthogonalization via Activity--Polarity Coordinates}
+
+Let $G = (V, E)$ be a DAG on $|V| = n$ ternary variables $X_1, \dots, X_n \in \{-1, 0, +1\}$ with joint factorization
+\begin{equation}
+  p_\theta(x_V) \;=\; \prod_{i \in V} p_\theta(x_i \mid x_{\mathrm{pa}(i)}).
+\end{equation}
+Each node $i \in V$ with $m_i = |\mathrm{pa}(i)|$ parents has $3^{m_i}$ parent configurations $s \in \{-1, 0, +1\}^{m_i}$, and each configuration specifies an interior point $(\theta_{i, s, -}, \theta_{i, s, 0}, \theta_{i, s, +}) \in \Delta_2^\circ$ requiring $2$ independent parameters. Hence the parameter dimension of a ternary bitnet is
+\begin{equation}
+  d \;=\; 2 \sum_{i \in V} 3^{|\mathrm{pa}(i)|}.
+  \label{eq:ternary-dim}
+\end{equation}
+For the four 3-node topologies of \cite[Fig.~1]{rodriguez2004}, the dimensions upgrade from binary $(7, 5, 5, 6)$ to ternary:
+\[
+  \dim(\tilde{K}_3^{(3)}) = 2(1 + 3 + 9) = 26, \quad \dim(\tilde{L}_3^{(3)}) = \dim(\tilde{E}_3^{(3)}) = 2(1 + 3 + 3) = 14, \quad \dim(\tilde{C}_3^{(3)}) = 2(1 + 1 + 9) = 22.
+\]
+
+\subsection{Why Raw Simplex Coordinates Fail to Diagonalize}
+On a single ternary simplex $\Delta_2^\circ = \{(\theta_-, \theta_0, \theta_+) \in (0, 1)^3 : \theta_- + \theta_0 + \theta_+ = 1\}$, using $(\theta_-, \theta_+)$ on the triangle $\{\theta_- + \theta_+ < 1\}$ yields the non-diagonal $2\times 2$ Information Metric
+\[
+  ds_{\Delta_2}^2 \;=\; \left(\frac{1}{\theta_-} + \frac{1}{\theta_0}\right) d\theta_-^2 \;+\; \frac{2}{\theta_0}\,d\theta_-\,d\theta_+ \;+\; \left(\frac{1}{\theta_+} + \frac{1}{\theta_0}\right) d\theta_+^2,
+\]
+losing both the unit-cube domain $(0, 1)^d$ and the global metric diagonality of binary bitnets.
+
+\subsection{The Activity--Polarity Coordinate Theorem}
+\begin{theorem}[Global Cube Orthogonalization of Ternary BitNets]\label{thm:diag}
+For each node $i \in V$ and parent state $s \in \{-1, 0, +1\}^{|\mathrm{pa}(i)|}$, define the \emph{Activity} $\alpha_{i, s} \in (0, 1)$ and \emph{Polarity} $\eta_{i, s} \in (0, 1)$ by
+\begin{equation}
+  \alpha_{i, s} \;:=\; P_\theta(X_i \neq 0 \mid X_{\mathrm{pa}(i)} = s) = \theta_{i,s,+} + \theta_{i,s,-}, \qquad
+  \eta_{i, s} \;:=\; P_\theta(X_i = +1 \mid X_i \neq 0,\, X_{\mathrm{pa}(i)} = s) = \frac{\theta_{i,s,+}}{\theta_{i,s,+} + \theta_{i,s,-}},
+  \label{eq:activity-polarity}
+\end{equation}
+with inverse map $\theta_{i,s,0} = 1 - \alpha_{i,s}$, $\theta_{i,s,+} = \alpha_{i,s}\eta_{i,s}$, $\theta_{i,s,-} = \alpha_{i,s}(1 - \eta_{i,s})$. Then $(\alpha, \eta)$ is a diffeomorphism from the ternary bitnet manifold onto the open $d$-cube $(0, 1)^d$, under which \textbf{the Information Metric is globally diagonal}:
+\begin{equation}
+  ds^2 \;=\; \sum_{i \in V} \sum_{s \in \{-1,0,+1\}^{|\mathrm{pa}(i)|}} \pi_{i, s}(\theta)\left[\frac{d\alpha_{i, s}^2}{\alpha_{i, s}(1 - \alpha_{i, s})} \;+\; \frac{\alpha_{i, s}\,d\eta_{i, s}^2}{\eta_{i, s}(1 - \eta_{i, s})}\right],
+  \label{eq:ternary-metric}
+\end{equation}
+where $\pi_{i, s}(\theta) = P_\theta(X_{\mathrm{pa}(i)} = s)$ is the marginal probability of parent configuration $s$.
+\end{theorem}
+\begin{proof}
+Across distinct nodes or distinct parent configurations $(i, s) \neq (j, r)$, score products have zero expectation by conditional independence exactly as in \cite[Eq.~(9)]{rodriguez2004}. Within a single block $(i, s)$ (dropping subscripts), $\log p_\theta(X)$ takes values $\log(1 - \alpha)$ on $X = 0$, $\log\alpha + \log\eta$ on $X = +1$, and $\log\alpha + \log(1 - \eta)$ on $X = -1$. Hence
+\[
+  g_{\alpha\eta} \;=\; \pi\left[\alpha(1 - \eta)\left(\frac{1}{\alpha}\right)\left(\frac{-1}{1 - \eta}\right) + (1 - \alpha)(0) + \alpha\eta\left(\frac{1}{\alpha}\right)\left(\frac{1}{\eta}\right)\right] \;=\; \pi(-1 + 0 + 1) \;=\; 0,
+\]
+while $g_{\alpha\alpha} = \pi\bigl[\frac{\alpha(1-\eta) + \alpha\eta}{\alpha^2} + \frac{1-\alpha}{(1-\alpha)^2}\bigr] = \frac{\pi}{\alpha(1-\alpha)}$ and $g_{\eta\eta} = \pi\bigl[\frac{\alpha(1-\eta)}{(1-\eta)^2} + \frac{\alpha\eta}{\eta^2}\bigr] = \frac{\pi\alpha}{\eta(1-\eta)}$.
+\end{proof}
+
+\subsection{General $k$-ary Simplex Curvature (Open Question 4 of \cite{rodriguez2026})}
+\begin{proposition}[General $k$-ary Stick-Breaking \& Simplex Ricci Scalar]\label{prop:k-simplex}
+For any $k \ge 2$, nested stick-breaking coordinates $(\alpha_1, \dots, \alpha_{k-1}) \in (0, 1)^{k-1}$ defined by $p_r = (\prod_{j < r} \alpha_j)(1 - \alpha_r)$ ($1 \le r \le k-1$) and $p_k = \prod_{j=1}^{k-1}\alpha_j$ globally diagonalize the Information Metric of any $k$-ary DAG on $(0, 1)^d$ ($d = (k-1)\sum_{i\in V} k^{|\mathrm{pa}(i)|}$):
+\[
+  ds_{\Delta_{k-1}}^2 \;=\; \sum_{r=1}^{k-1} \left(\prod_{j=1}^{r-1} \alpha_j\right) \frac{d\alpha_r^2}{\alpha_r(1 - \alpha_r)}.
+\]
+Via $x_r = \sqrt{p_r}$, $(\Delta_{k-1}^\circ, ds_{\Delta_{k-1}}^2)$ is isometric to the positive orthant $S^{k-1}_{++}(2)$ of the $(k-1)$-sphere of radius $2$ (constant sectional curvature $K = \tfrac{1}{4}$), with Information Volume and constant Ricci scalar
+\begin{equation}
+  \mathrm{Vol}(\Delta_{k-1}) \;=\; \frac{\pi^{k/2}}{\Gamma(k/2)}, \qquad
+  R_k \;=\; \frac{(k - 1)(k - 2)}{4} \;\in\; \frac{1}{2}\mathbb{Z}_{\ge 0}.
+  \label{eq:rk-simplex}
+\end{equation}
+In particular, $R_2 = 0$, $R_3 = \tfrac{1}{2}$, $R_4 = \tfrac{3}{2}$, $R_5 = 3$, and $R_6 = 5$.
+\end{proposition}
+
+\section{Radical-Free Volume Element and General Ternary DAG Bounds}
+
+\begin{theorem}[Radical-Free Volume Formula \& Rationality of Ternary Volumes]\label{thm:vol}
+For any ternary bitnet $G = (V, E)$ of dimension $d = 2\sum_{i\in V} 3^{|\mathrm{pa}(i)|}$, the $2\times 2$ metric block determinant of $(i, s)$ in~\eqref{eq:ternary-metric} satisfies exact $\alpha_{i, s}$-cancellation:
+\begin{equation}
+  \det G_{i, s}(\theta) \;=\; \frac{\pi_{i, s}(\theta)}{\alpha_{i, s}(1 - \alpha_{i, s})} \cdot \frac{\pi_{i, s}(\theta)\,\alpha_{i, s}}{\eta_{i, s}(1 - \eta_{i, s})} \;=\; \frac{\pi_{i, s}(\theta)^2}{(1 - \alpha_{i, s})\,\eta_{i, s}(1 - \eta_{i, s})}.
+\end{equation}
+Consequently, the Information Volume of $G$ is
+\begin{equation}
+  \mathrm{Vol}(G) \;=\; \int_{(0, 1)^d} \prod_{i \in V} \prod_{s \in \{-1,0,+1\}^{|\mathrm{pa}(i)|}} \frac{\pi_{i, s}(\theta)}{\sqrt{(1 - \alpha_{i, s})\,\eta_{i, s}(1 - \eta_{i, s})}}\,d\alpha_{i, s}\,d\eta_{i, s}
+  \;\le\; (2\pi)^{d/2},
+  \label{eq:vol-ternary}
+\end{equation}
+with equality $\mathrm{Vol}(G) = (2\pi)^{d/2}$ if and only if $G$ has no edges ($E = \emptyset$, $d = 2n$). Moreover, because $\prod_{i, s} \pi_{i, s}(\theta)$ is a polynomial with integer coefficients in the conditional probabilities and $\frac{d\alpha\,d\eta}{2\pi\sqrt{(1-\alpha)\eta(1-\eta)}}$ is the $\mathrm{Dir}(\tfrac{1}{2}, \tfrac{1}{2}, \tfrac{1}{2})$ probability measure on $\Delta_2$, \textbf{for every ternary bitnet $G$, $\mathrm{Vol}(G) / \pi^{d/2} \in \mathbb{Q}_+$ is an exact positive rational number.}
+\end{theorem}
+
+\subsection{General Lower, Upper, and AM--GM Sharpened Bounds}
+Define the ternary symmetric Dirichlet function (upgrading $B(r)$ of \cite[Eq.~(25)]{rodriguez2004}):
+\begin{equation}
+  B^{(3)}(r) \;:=\; \int_{\Delta_2} (\theta_-\theta_0\theta_+)^r \, d\mu_{\Delta_2}(\theta) \;=\; \frac{\Gamma(r + \tfrac{1}{2})^3}{\Gamma(3r + \tfrac{3}{2})}, \qquad B^{(3)}(0) = 2\pi,\quad B^{(3)}(1) = \frac{2\pi}{105}.
+\end{equation}
+\begin{proposition}[General Ternary DAG Volume Bounds]\label{prop:bounds}
+For any ternary bitnet $G = (V, E)$, let
+\[
+  a_i \;=\; \sum_{j \in \mathrm{ch}(i)} 3^{|\mathrm{pa}(j)| - |\mathrm{pa}(i)| - 1}, \qquad
+  b_i \;=\; \sum_{\substack{j \in \mathrm{ch}(i)\\ \mathrm{pa}(i) \subseteq \mathrm{pa}(j)}} 3^{|\mathrm{pa}(j)| - |\mathrm{pa}(i)| - 1}.
+\]
+Then the exact Information Volume satisfies $L^{(3)}(G) \le \mathrm{Vol}(G) \le U_{\mathrm{AM\text{-}GM}}^{(3)}(G) \le U^{(3)}(G)$, where
+\begin{equation}
+  L^{(3)}(G) \;=\; \prod_{i \in V} \bigl[B^{(3)}(a_i)\bigr]^{3^{|\mathrm{pa}(i)|}}, \qquad
+  U^{(3)}(G) \;=\; \prod_{i \in V} \bigl[B^{(3)}(b_i)\bigr]^{3^{|\mathrm{pa}(i)|}},
+\end{equation}
+and $U_{\mathrm{AM\text{-}GM}}^{(3)}(G)$ multiplies $U^{(3)}(G)$ by the pointwise simplex AM--GM bound $\prod_{s}\pi_{j, s} \le 3^{-|\mathrm{pa}(j)| 3^{|\mathrm{pa}(j)|}}$ for every child node $j$ whose parent marginal is dropped in $b_i$. Both bounds are \textbf{exact} ($L^{(3)} = U^{(3)} = \mathrm{Vol}(G)$) whenever $G$ is complete or has depth $\le 1$ (no grandparents).
+\end{proposition}
+
+\section{Exact Volumes and Curvatures of Canonical Ternary Topologies}
+
+\subsection{O'Neill's Multi-Warped Product Master Equation}
+Every leaf CPT block $(r)$ of a $k$-ary DAG is a fiber $(F_r, ds_{F_r}^2) \cong \Delta_{k-1}$ of dimension $d_r = k - 1$ and constant Ricci scalar $R_{F_r} = \tfrac{(k-1)(k-2)}{4}$, warped over the upstream base $(B, ds_B^2)$ by $f_r = \sqrt{\pi_r}$. Summing Lam\'e's sectional curvature equations across base--base, fiber--fiber, and base--fiber planes yields:
+\begin{lemma}[Multi-Warped DAG Ricci Master Equation]\label{lem:oneill}
+For $ds_M^2 = ds_B^2 + \sum_{r=1}^S \pi_r(x)\,ds_{F_r}^2$ on smooth positive weights $\pi_r : B \to (0, \infty)$,
+\begin{equation}
+  R_M \;=\; R_B \;+\; \sum_{r=1}^S \frac{R_{F_r}}{\pi_r} \;-\; \sum_{r=1}^S d_r \frac{\Delta_B \pi_r}{\pi_r} \;+\; \sum_{r=1}^S \frac{d_r(3 - d_r)}{4}\frac{\|\nabla_B \pi_r\|_B^2}{\pi_r^2} \;-\; \frac{1}{2}\sum_{1 \le r < s \le S} d_r d_s \frac{\langle \nabla_B \pi_r, \nabla_B \pi_s \rangle_B}{\pi_r \pi_s}.
+  \label{eq:oneill-master}
+\end{equation}
+\end{lemma}
+
+\subsection{Complete Ternary DAGs $\tilde{K}_n^{(3)}$}
+The complete ternary bitnet $\tilde{K}_n^{(3)}$ has $d = 2(1 + 3 + \dots + 3^{n-1}) = 3^n - 1 = 2m_n$ ($m_n = \frac{3^n - 1}{2} \in \mathbb{Z}_+$) parameters and represents the general $(3^n - 1)$-simplex over $3^n$ ternary sequences.
+\begin{theorem}[Complete Ternary DAGs]\label{thm:complete}
+For every $n \ge 1$, letting $m = (3^n - 1)/2$,
+\begin{equation}
+  \mathrm{Vol}(\tilde{K}_n^{(3)}) \;=\; \frac{\pi^{3^n / 2}}{\Gamma(3^n / 2)} \;=\; \frac{(2\pi)^m}{(2m - 1)!!}, \qquad
+  R(\tilde{K}_n^{(3)}) \;=\; \frac{(3^n - 1)(3^n - 2)}{4} \;=\; m\!\left(m - \frac{1}{2}\right) \;\in\; \frac{1}{2}\mathbb{Z}_+.
+\end{equation}
+Specifically, $\mathrm{Vol}(\tilde{K}_1^{(3)}, \tilde{K}_2^{(3)}, \tilde{K}_3^{(3)}) = 2\pi,\, \frac{16\pi^4}{105},\, \frac{8192\,\pi^{13}}{25!!}$ ($6.283,\, 14.843,\, 3.047\times 10^{-3}$), and $R(\tilde{K}_n^{(3)})$ satisfies an exact $\mathbb{Z}_2$ parity law: because $8 \mid (3^{2r} - 1)$ while $3^{2r+1} - 1 \equiv 2 \pmod{4}$, $R(\tilde{K}_n^{(3)})$ is a \textbf{strict half-integer} for odd $n$ ($\tfrac{1}{2}, \tfrac{325}{2}, \tfrac{29281}{2}, \dots$) and an \textbf{exact integer} for even $n$ ($14, 1580, 131720, \dots$).
+\end{theorem}
+
+\subsection{Ternary Exploding Stars (Na\"ive Bayes) $\tilde{E}_{n+1}^{(3)}$}
+Consider $1$ ternary root $X_0$ with marginal $(p_-, p_0, p_+)$ and $n \ge 1$ conditionally independent ternary children ($N = n + 1$ nodes, $d = 2 + 6n$). Let $S_0 := p_-^{-1} + p_0^{-1} + p_+^{-1}$.
+\begin{theorem}[Ternary Exploding Stars]\label{thm:exploding}
+Grouping the $n$ children into three fibers $\mathcal{F}_u = (\Delta_2)^n$ ($D = 2n$, $R_{\mathcal{F}_u} = \frac{n}{2}$) in Lemma~\ref{lem:oneill} gives:
+\begin{align}
+  \mathrm{Vol}(\tilde{E}_{n+1}^{(3)}) &\;=\; (2\pi)^{3n}\,B^{(3)}(n) \;=\; (2\pi)^{3n}\frac{\Gamma(n + \tfrac{1}{2})^3}{\Gamma(3n + \tfrac{3}{2})} \;\sim\; \frac{2\pi}{\sqrt{3}\,n}\left(\frac{8\pi^3}{27}\right)^n, \\
+  R(\tilde{E}_{n+1}^{(3)}) &\;=\; \frac{(6n + 1)(3n + 1)}{2} \;-\; n(n - 1)\left(\frac{1}{p_-} + \frac{1}{p_0} + \frac{1}{p_+}\right), \label{eq:R-En-point}\\
+  \langle R \rangle(\tilde{E}_{n+1}^{(3)}) &\;=\; \frac{(6n + 1)(5n - 1)}{2(2n - 1)} \;=\; \frac{15n + 7}{2} + \frac{3}{2n - 1}. \label{eq:R-En-avg}
+\end{align}
+Selected exact values for $n = 0, 1, 2, 3, 4, 5$ children are $\langle R \rangle = \tfrac{1}{2},\, 14,\, \tfrac{39}{2},\, \tfrac{133}{5},\, \tfrac{475}{14},\, \tfrac{124}{3}$.
+\end{theorem}
+\begin{remark}[Reconciling Binary $\tilde{E}_{n+1}^{(2)}$ and $\tilde{L}_3^{(2)}$ across \cite{rodriguez2004,rodriguez2026}]
+Applying Lemma~\ref{lem:oneill} at $k = 2$ ($D = n$, $R_{\mathcal{F}} = 0$) gives the exact binary exploding-star curvature $R(\tilde{E}_{n+1}^{(2)}) = \frac{n(2n + 1)}{2} - \frac{n(n - 1)}{4\rho}$ (refining the denominator coefficient $\frac{n-1}{2}$ printed in \cite[Eq.~(28)]{rodriguez2004}, which agrees at $n = 1, 2$). Integrating against $\rho^{(n-1)/2}\,d\theta_0$ yields $\langle R \rangle(\tilde{E}_2^{(2)}) = \tfrac{3}{2}$ at $n = 1$ (since $n - 1 = 0$ vanishes prior to integration) and $\langle R \rangle(\tilde{E}_{n+1}^{(2)}) = \frac{n(2n+1)}{2} - \frac{n(n-1)}{4}\cdot\frac{4n}{n-1} = \frac{n}{2}$ for all $n \ge 2$ ($\langle R \rangle(\tilde{E}_3^{(2)}) = 1$, $\langle R \rangle(\tilde{E}_4^{(2)}) = \tfrac{3}{2}$, $\dots$), vindicating \cite[Eq.~(29)]{rodriguez2004} for all $n \ge 2$! Likewise, by Theorem~\ref{thm:star-line-3} below, $\mathrm{Vol}(\tilde{L}_3^{(2)}) = \mathrm{Vol}(\tilde{E}_3^{(2)}) = \pi^5/8$ and $\langle R \rangle(\tilde{L}_3^{(2)}) = \langle R \rangle(\tilde{E}_3^{(2)}) = 1 \in \tfrac{1}{2}\mathbb{Z}_+$.
+\end{remark}
+
+\subsection{Ternary Directed Lines $\tilde{L}_n^{(3)}$ and the 3-Node Star--Line Theorem}
+Consider the chain $X_1 \to X_2 \to \dots \to X_n$ ($d = 6n - 4$). Let $m_{j} = (m_{j,-}, m_{j,0}, m_{j,+})$ denote the marginal distribution of $X_j$, evolving by $m_{j, u} = \sum_{s} m_{j-1, s}\,q_{j, s, u}$.
+\begin{theorem}[Universal $k$-ary 3-Node Star--Line Isovolume \& Isocurvature]\label{thm:star-line-3}
+For every arity $k \ge 2$, the 3-node directed line $\tilde{L}_3^{(k)}$ and 3-node exploding star $\tilde{E}_3^{(k)}$ ($1$ parent, $2$ children) have \textbf{identical Information Volumes and identical curvature distributions} ($\langle R^q \rangle(\tilde{L}_3^{(k)}) = \langle R^q \rangle(\tilde{E}_3^{(k)})$ for all $q \ge 1$). In particular, for ternary ($k = 3$):
+\begin{equation}
+  \mathrm{Vol}(\tilde{L}_3^{(3)}) \;=\; \mathrm{Vol}(\tilde{E}_3^{(3)}) \;=\; \frac{128\,\pi^7}{5005}, \qquad
+  R(\tilde{L}_3^{(3)}) \;=\; \frac{91}{2} - 2\sum_{u \in \{-,0,+\}} \frac{1}{m_{2, u}}, \qquad
+  \langle R \rangle(\tilde{L}_3^{(3)}) \;=\; \frac{39}{2}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+In $\tilde{L}_3^{(k)}$, the upstream pair $(X_1, X_2)$ forms the complete 2-node DAG $\tilde{K}_2^{(k)} \cong \Delta_{k^2 - 1}$, whose normalized Information Volume measure on the $k\times k$ joint table $\{P_{r, u}\}$ is $\mathrm{Dir}(\tfrac{1}{2}, \dots, \tfrac{1}{2})$. By Dirichlet aggregation across the $k$ rows of each column $u$, the marginal $m_2 = (\sum_r P_{r, u})_{u=1}^k$ follows $\mathrm{Dir}(\tfrac{k}{2}, \dots, \tfrac{k}{2})$---identical to the root marginal $p_1$ in $\tilde{E}_3^{(k)}$ after integrating out Child~1! Moreover, on $\Delta_{k^2 - 1}$, $\|\nabla m_{2, u}\|^2 = m_{2, u}(1 - m_{2, u})$, $\langle \nabla m_{2, u}, \nabla m_{2, v}\rangle = -m_{2, u}m_{2, v}$, and $\Delta m_{2, u} = \frac{k(1 - k m_{2, u})}{2}$; substituting into Lemma~\ref{lem:oneill} yields the exact same functional $R = \frac{(k-1)(4k^3 - 5k - 2)}{4} - \frac{(k-1)^2}{2}\sum_{u=1}^k m_{2, u}^{-1}$ as $\tilde{E}_3^{(k)}$.
+\end{proof}
+
+At $n \ge 4$ nodes, $(X_1, X_2, X_3)$ in $\tilde{L}_4^{(3)}$ is no longer complete, breaking Dirichlet aggregation so $\tilde{L}_n^{(3)}$ and $\tilde{E}_n^{(3)}$ split apart---yet radical-free polynomiality yields \textbf{exact closed forms} for both!
+\begin{theorem}[Exact Closed-Form Volumes \& 20D Curvature of Ternary Chains $\tilde{L}_n^{(3)}$]\label{thm:line}
+By induction along $B_{\le j} = \tilde{L}_j^{(k)}$, the marginal gradient Gram matrix remains simplex-invariant for all $j \ge 1$: $\|\nabla_{B_{\le j}} m_{j, u}\|^2 = m_{j, u}(1 - m_{j, u})$ and $\langle \nabla_{B_{\le j}} m_{j, u}, \nabla_{B_{\le j}} m_{j, v}\rangle = -m_{j, u} m_{j, v}$ ($u \neq v$). Consequently, for $\tilde{L}_4^{(3)}$ ($d = 20$),
+\begin{equation}
+  R(\tilde{L}_4^{(3)}) \;=\; 95 \;-\; 2\sum_{s \in \{-,0,+\}} \frac{1}{m_{2, s}} \;-\; 2\sum_{u \in \{-,0,+\}} \frac{1 + \sum_{s} q_{3, s, u}}{m_{3, u}}, \qquad
+  \langle R \rangle(\tilde{L}_4^{(3)}) \;=\; \frac{24{,}377}{961} \;\approx\; 25.3663,
+\end{equation}
+with reversible Markov symmetry $\langle S(m_2) \rangle = \langle S(m_3) \rangle = \frac{12{,}141}{961}$, compared to $\langle R \rangle(\tilde{E}_4^{(3)}) = \frac{133}{5} = 26.6$. More generally, every pole in $R(\tilde{L}_n^{(3)})$ is first-order in $m_{j, u}$ and clears against $\prod_{j=1}^{n-1}(m_{j,-}m_{j,0}m_{j,+})$, proving $\langle R \rangle(\tilde{L}_n^{(3)}) \in \mathbb{Q}$ for \textbf{all} $n \ge 1$. Exact volumes for $n = 1, \dots, 6$ are recorded in Table~\ref{tab:line-vs-star}.
+\end{theorem}
+
+\begin{table}[h!]
+\centering
+\small
+\caption{\textbf{Exact Closed-Form Volumes of Ternary Directed Lines $\tilde{L}_n^{(3)}$ vs.\ Exploding Stars $\tilde{E}_n^{(3)}$ ($d = 6n - 4$).}}
+\vspace{3pt}
+\begin{tabular}{@{}ccrrcc@{}}
+\toprule
+$n$ nodes & $d$ & Exact $\mathrm{Vol}(\tilde{L}_n^{(3)})$ & Exact $\mathrm{Vol}(\tilde{E}_n^{(3)})$ & Exact Ratio $\mathrm{Vol}(\tilde{L}_n^{(3)}) / \mathrm{Vol}(\tilde{E}_n^{(3)})$ & $\langle R \rangle(\tilde{L}_n^{(3)})$ vs.\ $\langle R \rangle(\tilde{E}_n^{(3)})$ \\
+\midrule
+$1$ & $2$  & $2\pi \approx 6.283$ & $2\pi \approx 6.283$ & $1$ ($1.0000$) & $\tfrac{1}{2}$ vs.\ $\tfrac{1}{2}$ \\
+$2$ & $8$  & $\frac{16\pi^4}{105} \approx 14.843$ & $\frac{16\pi^4}{105} \approx 14.843$ & $1$ ($1.0000$) & $14$ vs.\ $14$ \\
+$3$ & $14$ & $\frac{128\pi^7}{5005} \approx 77.242$ & $\frac{128\pi^7}{5005} \approx 77.242$ & $1$ ($1.0000$) & $\tfrac{39}{2}$ vs.\ $\tfrac{39}{2}$ \\
+$4$ & $20$ & $\frac{984{,}064\,\pi^{10}}{218{,}243{,}025} \approx 422.26$ & $\frac{5120\,\pi^{10}}{969{,}969} \approx 494.32$ & $\frac{961}{1125}$ ($0.8542$) & $\frac{24{,}377}{961}$ vs.\ $\frac{133}{5}$ \\
+$5$ & $26$ & $\frac{26{,}557{,}915{,}136\,\pi^{13}}{33{,}204{,}585{,}038{,}625} \approx 2322.4$ & $\frac{57{,}344\,\pi^{13}}{47{,}805{,}615} \approx 3483.0$ & $\frac{3{,}241{,}933}{4{,}862{,}025}$ ($0.6668$) & $\in \mathbb{Q}_+$ vs.\ $\frac{475}{14}$ \\
+$6$ & $32$ & $\frac{100{,}140{,}748{,}223{,}217{,}664\,\pi^{16}}{705{,}228{,}031{,}062{,}226{,}546{,}875} \approx 12{,}784$ & $\frac{1{,}376{,}256\,\pi^{16}}{4{,}775{,}249{,}765} \approx 25{,}948$ & $\frac{1{,}528{,}026{,}553{,}699}{3{,}101{,}364{,}196{,}875}$ ($0.4927$) & $\in \mathbb{Q}_+$ vs.\ $\frac{124}{3}$ \\
+\bottomrule
+\end{tabular}
+\label{tab:line-vs-star}
+\end{table}
+
+\subsection{Ternary Collapsing Stars $\tilde{C}_{n+1}^{(3)}$ and the Capacity Horizon $n_c^{\mathrm{vol}}(3) = \log_3(2\pi)$}
+Let $n$ independent ternary parents $X_1, \dots, X_n$ converge onto a single ternary child $X_{n+1}$ ($d = 2n + 2\cdot 3^n$), and write $S_i := p_{i,-}^{-1} + p_{i,0}^{-1} + p_{i,+}^{-1}$.
+\begin{theorem}[Ternary Collapsing Stars \& Multiplicative Collider Curvature]\label{thm:collapsing}
+For every $n \ge 1$:
+\begin{align}
+  \mathrm{Vol}(\tilde{C}_{n+1}^{(3)}) &\;=\; (2\pi)^{3^n}\,\bigl[B^{(3)}(3^{n-1})\bigr]^n \;=\; (2\pi)^{3^n}\left[\frac{\Gamma(3^{n-1} + \tfrac{1}{2})^3}{\Gamma(3^n + \tfrac{3}{2})}\right]^n, \\
+  R(\tilde{C}_{n+1}^{(3)}) &\;=\; \frac{n(2\cdot 3^{2n} + 3^{n+1} + 1)}{2} \;-\; \frac{3^{n-1}(2\cdot 3^{n-1} - 1)}{2}\sum_{i=1}^n S_i \;+\; \frac{1}{2}\prod_{i=1}^n S_i, \label{eq:R-Cn-point}\\
+  \langle R \rangle(\tilde{C}_{n+1}^{(3)}) &\;=\; \frac{n(2\cdot 3^n + 1)}{2} \;+\; \frac{1}{2}\left[\frac{3(2\cdot 3^n + 1)}{2\cdot 3^{n-1} - 1}\right]^n. \label{eq:R-Cn-avg}
+\end{align}
+\end{theorem}
+\begin{remark}[Universal $k$-ary Capacity Horizon \& Pointwise Boundary Sign Inversion]
+For general $k$-ary collapsing stars $\tilde{C}_{n+1}^{(k)}$, Stirling's expansion gives $\frac{1}{k^n}\log\mathrm{Vol}(\tilde{C}_{n+1}^{(k)}) = \log\mathrm{Vol}(\Delta_{k-1}) - n\frac{k-1}{2}\log k + O(n k^{-n})$, yielding the universal volume turnaround threshold
+\begin{equation}
+  k^{n_c^{\mathrm{vol}}(k)} \;=\; \bigl[\mathrm{Vol}(\Delta_{k-1})\bigr]^{\frac{2}{k - 1}} \quad\Longrightarrow\quad
+  n_c^{\mathrm{vol}}(2) = \log_2(\pi^2) \approx 3.303, \qquad
+  n_c^{\mathrm{vol}}(3) = \log_3(2\pi) \approx 1.673.
+\end{equation}
+Thus ternary fan-in saturates after \emph{a single parent} ($\mathrm{Vol}(\tilde{C}_2^{(3)}) = 14.84 \to \mathrm{Vol}(\tilde{C}_3^{(3)}) = 0.0160 \to \mathrm{Vol}(\tilde{C}_4^{(3)}) = 9.22\times 10^{-20}$; continuous peak at $n \approx 0.780$). Moreover, unlike binary $\tilde{C}_{n+1}^{(2)}$ (where exact O'Neill / Riemann evaluation gives $a_n^{(2)} = n\cdot 2^{n-2}(2^n + 1) = \tfrac{3}{2}, 10, 54, 272, 1320, 6240, \dots$ and strictly positive $\langle R \rangle(\tilde{C}_{n+1}^{(2)}) = n\cdot 2^{n-2} = \tfrac{3}{2}, 2, 6, 16, 40, 96, \dots$ for all $n \ge 2$), ternary $\tilde{C}_{n+1}^{(3)}$ possesses the \textbf{multiplicative collider term} $+\tfrac{1}{2}\prod_{i=1}^n S_i$: as one parent approaches determinism ($S_1 \to \infty$) while others remain interior ($S_j < 15$ for $n=2$), $R \to -\infty$ (inferential black hole), whereas when multiple parents simultaneously approach deterministic corners ($S_j > 15$), $R \to +\infty$!
+\end{remark}
+
+\begin{table}[h!]
+\centering
+\small
+\caption{\textbf{Ternary Collapsing Star $\tilde{C}_{n+1}^{(3)}$ ($n$ parents $\to 1$ child): Exact Coefficients, Volumes, and Curvatures.}}
+\vspace{3pt}
+\begin{tabular}{@{}ccrrrcrr@{}}
+\toprule
+$n$ parents & $\tilde{C}_{n+1}^{(3)}$ & $d$ & $A_n^{(3)}$ & $B_n^{(3)}$ & $C_n^{(3)}$ & $\mathrm{Vol}(\tilde{C}_{n+1}^{(3)})$ & Exact $\langle R \rangle(\tilde{C}_{n+1}^{(3)})$ \\
+\midrule
+$1$ & $\tilde{C}_2^{(3)}$ & $8$    & $14$     & $\tfrac{1}{2}$ (cancels $C_1$) & $\tfrac{1}{2}$ & $1.484\times 10^{1}$   & $14$ ($14.00$) \\
+$2$ & $\tilde{C}_3^{(3)}$ & $22$   & $190$    & $\tfrac{15}{2}$  & $\tfrac{1}{2}$ & $1.601\times 10^{-2}$  & $\frac{4199}{50}$ ($83.98$) \\
+$3$ & $\tilde{C}_4^{(3)}$ & $60$   & $2310$   & $\tfrac{153}{2}$ & $\tfrac{1}{2}$ & $9.215\times 10^{-20}$ & $\frac{2{,}651{,}385}{4913}$ ($539.67$) \\
+$4$ & $\tilde{C}_5^{(3)}$ & $170$  & $26{,}732$ & $\tfrac{1431}{2}$ & $\tfrac{1}{2}$ & $4.039\times 10^{-95}$ & $326 + \frac{1}{2}\!\left(\frac{489}{53}\right)^4$ ($3954.8$) \\
+$5$ & $\tilde{C}_6^{(3)}$ & $496$  & $297{,}065$ & $\tfrac{13{,}041}{2}$ & $\tfrac{1}{2}$ & $2.15\times 10^{-394}$ & $\frac{2435}{2} + \frac{1}{2}\!\left(\frac{1461}{161}\right)^5$ ($32{,}270$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Ternary Double-Collider Loop $D_4^{(3)}$ ($\beta_1 = 1$, $d = 40$)}
+For the 4-cycle double collider $D_4^{(3)}$ ($X_1 \to X_3 \leftarrow X_2$, $X_1 \to X_4 \leftarrow X_2$, $d = 40$) and more generally the complete bipartite DAG $B_{n, m}^{(k)}$ ($n$ independent $k$-ary roots $\to m$ independent $k$-ary children, $\beta_1 = (n-1)(m-1)$):
+\begin{proposition}[Ternary Double Collider $D_4^{(3)}$]\label{prop:D4}
+On $D_4^{(3)}$, verified identically against 40-dimensional rational Riemann contraction,
+\begin{equation}
+  \mathrm{Vol}(D_4^{(3)}) \;=\; (2\pi)^{20}\,\bigl[B^{(3)}(6)\bigr]^2 \;\approx\; 1.725\times 10^{-4}, \quad
+  R(D_4^{(3)}) \;=\; 703 - 33(S_1 + S_2) + S_1 S_2, \quad
+  \langle R \rangle(D_4^{(3)}) \;=\; \frac{16{,}798}{121}.
+\end{equation}
+\end{proposition}
+
+\section{The Three-Tier Curvature Quantization Theorem}
+
+Why does total $\langle R \rangle$ take half-integer values on all binary trees \cite{rodriguez2026} and all complete $k$-ary DAGs $\tilde{K}_n^{(k)}$, yet produce odd rational denominators ($5, 14, 50, 121, 961$) on ternary stars and chains? Lemma~\ref{lem:oneill} pinpoints the exact geometric culprit: for any $k$-ary DAG $G = (V, E)$, split the Ricci scalar into its \textbf{extrinsic DAG warping curvature} $R_{\mathrm{warp}}$ and the \textbf{warped intrinsic curvature of child simplices}:
+\begin{equation}
+  R(\theta) \;=\; R_{\mathrm{warp}}(\theta) \;+\; R_{\mathrm{fibers}}(\theta), \qquad
+  R_{\mathrm{fibers}}(\theta) \;:=\; \sum_{i : \mathrm{pa}(i) \neq \emptyset} \sum_{s \in \{1,\dots,k\}^{|\mathrm{pa}(i)|}} \frac{R_k}{\pi_{i, s}(\theta)}, \quad R_k = \frac{(k-1)(k-2)}{4}.
+\end{equation}
+At $k = 2$ (binary), $R_2 = 0$, so $R_{\mathrm{fibers}} \equiv 0$ and $R \equiv R_{\mathrm{warp}}$ identically! For $k \ge 3$, $R_k > 0$ ($R_3 = \tfrac{1}{2}$).
+
+\begin{theorem}[Universal Half-Integer Quantization of Warping Curvature]\label{thm:quantization}
+For \textbf{every} arity $k \ge 2$, every parent count $n \ge 1$, and every child count $m \ge 1$ on the complete bipartite $k$-ary network $B_{n, m}^{(k)}$ (encompassing all exploding stars $\tilde{E}_{m+1}^{(k)} = B_{1, m}^{(k)}$, all collapsing stars $\tilde{C}_{n+1}^{(k)} = B_{n, 1}^{(k)}$, and all multi-colliders $D_4^{(k)} = B_{2, 2}^{(k)}$):
+\begin{equation}
+  \langle R_{\mathrm{warp}} \rangle\bigl(B_{n, m}^{(k)}\bigr) \;=\; \frac{n(k - 1)\bigl[m k^n (k - 1) + (k - 2)\bigr]}{4} \;\in\; \frac{1}{2}\mathbb{Z}_+
+  \label{eq:universal-warp-quant}
+\end{equation}
+\textbf{is universally quantized to positive half-integers!} Specifically, for ternary ($k = 3$):
+\[
+  \langle R_{\mathrm{warp}} \rangle(\tilde{E}_{n+1}^{(3)}) \;=\; 3n + \frac{1}{2} \;\in\; \mathbb{Z} + \frac{1}{2}, \qquad
+  \langle R_{\mathrm{warp}} \rangle(\tilde{C}_{n+1}^{(3)}) \;=\; \frac{n(2\cdot 3^n + 1)}{2} \;\in\; \frac{1}{2}\mathbb{Z}_+, \qquad
+  \langle R_{\mathrm{warp}} \rangle(B_{2, m}^{(3)}) \;=\; 18m + 1 \;\in\; \mathbb{Z}_+.
+\]
+Every non-half-integer fraction in $\langle R \rangle(B_{n, m}^{(k)})$ arises solely from $\langle R_{\mathrm{fibers}} \rangle \propto (k - 2)$.
+\end{theorem}
+\begin{proof}
+In Lemma~\ref{lem:oneill} on $B_{n, m}^{(k)}$, subtracting $R_{\mathrm{fibers}} = m R_k \prod_{i=1}^n S_i$ leaves $R_{\mathrm{warp}} = A_{n, m}^{(k)} - B_{n, m}^{(k)} \sum_{i=1}^n S_i$ where $B_{n, m}^{(k)} = \frac{m(k-1)k^{n-1}(m(k-1)k^{n-1} - 1)}{4}$ contains the \emph{exact} Dirichlet denominator $(m(k-1)k^{n-1} - 1)$ of $\langle S_i \rangle$, canceling identically to give~\eqref{eq:universal-warp-quant}. Parity holds for all $k \ge 2$: if $k$ is odd then $2 \mid (k - 1)$; if $k$ is even then both $2 \mid k^n$ ($n \ge 1$) and $2 \mid (k - 2)$, so $2$ divides the numerator of~\eqref{eq:universal-warp-quant} (certified in Lean~4 as \texttt{universal\_warping\_ricci\_half\_integer}).
+\end{proof}
+
+\section{\texttt{Simmy}-fied Minimal-Operation Canonical Formulas}
+
+Applying \textbf{\texttt{Simmy}} ($\nu = \tfrac{1}{2}$ Droplet algebraic DAG superoptimization) compresses every ternary bitnet invariant to minimal arithmetic operation count and minimal expression depth while exposing hidden geometric symmetries (Table~\ref{tab:simmy}):
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Partial-Fraction Quantization--Defect Split on $\tilde{E}_{n+1}^{(3)}$:} Compressing $\frac{(6n+1)(5n-1)}{2(2n-1)}$ eliminates quadratic variable multiplications ($6$ ops $\to 4$ ops):
+  \[
+    \langle R \rangle(\tilde{E}_{n+1}^{(3)}) \;=\; \frac{15n + 7}{2} + \frac{3}{2n - 1} \;=\; \underbrace{\left(3n + \frac{1}{2}\right)}_{\langle R_{\mathrm{warp}} \rangle} \;+\; \underbrace{\left(\frac{9n + 6}{2} + \frac{3}{2n - 1}\right)}_{\langle R_{\mathrm{fibers}} \rangle},
+  \]
+  making visually transparent why $\langle R \rangle \in \tfrac{1}{2}\mathbb{Z}_+$ holds at $n = 1, 2$ ($2n - 1 \in \{1, 3\}$ divides $3$!) and fails for $n \ge 3$ ($2n - 1 = 5, 7, \dots$).
+  \item \textbf{Bilinear Completion of the Square on Colliders $\tilde{C}_3^{(3)}$ and $D_4^{(3)}$:} Rather than dozens of degree-4 simplex terms or expanded polynomials in $(S_1, S_2)$, \texttt{Simmy} factors the pointwise Ricci scalars into separable bilinear products:
+  \begin{equation}
+    R(\tilde{C}_3^{(3)}) \;=\; \frac{1}{2}(S_1 - 15)(S_2 - 15) + \frac{155}{2}, \qquad
+    R(D_4^{(3)}) \;=\; (S_1 - 33)(S_2 - 33) - 386.
+  \end{equation}
+  In $\tilde{C}_3^{(3)}$, this immediately proves both (i) the boundary sign-flip locus $S_i = 15$ separating $R \to -\infty$ faces from $R \to +\infty$ corners, and (ii) the universal lower bound $\langle R \rangle(\tilde{C}_3^{(3)}) = \tfrac{1}{2}(\langle S \rangle - 15)^2 + \tfrac{155}{2} \ge \tfrac{155}{2}$ under any i.i.d.\ parent prior!
+  \item \textbf{Single-Auxiliary Compression of General $\tilde{C}_{n+1}^{(3)}$:} Introducing $D = 2\cdot 3^n - 3$ compresses~\eqref{eq:R-Cn-avg} to
+  \[
+    \langle R \rangle(\tilde{C}_{n+1}^{(3)}) \;=\; \frac{n(D + 4)}{2} \;+\; \frac{9^n}{2}\!\left(1 + \frac{4}{D}\right)^n,
+  \]
+  displaying the exact large-$n$ asymptotics $\langle R \rangle(\tilde{C}_{n+1}^{(3)}) \sim \tfrac{1}{2}\cdot 9^n$ by inspection.
+\end{enumerate}
+
+\begin{table}[h!]
+\centering
+\small
+\caption{\textbf{\texttt{Simmy}-fied Canonical Formulas for Ternary $\{-1, 0, +1\}$ BitNets (All Lean~4 Certified).}}
+\vspace{3pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Manifold / Invariant} & \textbf{Expanded Form} & \textbf{\texttt{Simmy}-fied Canonical Form (Min Ops / Depth)} \\
+\midrule
+Block Metric $\det(\pi_w G)$ & $\frac{\pi_w}{\alpha(1-\alpha)}\cdot\frac{\pi_w\alpha}{\eta(1-\eta)}$ & $\dfrac{\pi_w^2}{(1 - \alpha)\eta(1 - \eta)}$ \quad ($\sqrt{\det} = \pi_w / \sqrt{(1-\alpha)\eta(1-\eta)}$) \\[6pt]
+Complete $\tilde{K}_n^{(3)}$ ($m = \frac{3^n-1}{2}$) & $\frac{\pi^{3^n/2}}{\Gamma(3^n/2)},\;\; \frac{(3^n-1)(3^n-2)}{4}$ & $\mathrm{Vol} = \dfrac{(2\pi)^m}{(2m - 1)!!}, \qquad R = m\!\left(m - \tfrac{1}{2}\right)$ \\[6pt]
+Exploding Star $\langle R \rangle(\tilde{E}_{n+1}^{(3)})$ & $\frac{30n^2 - n - 1}{4n - 2}$ & $\dfrac{15n + 7}{2} + \dfrac{3}{2n - 1} \;=\; \bigl(3n + \tfrac{1}{2}\bigr)_{\mathrm{warp}} + \langle R_{\mathrm{fibers}}\rangle$ \\[6pt]
+V-Collider $R(\tilde{C}_3^{(3)})$ ($d=22$) & $190 - \frac{15}{2}(S_1 + S_2) + \frac{1}{2}S_1 S_2$ & $\dfrac{1}{2}(S_1 - 15)(S_2 - 15) + \dfrac{155}{2}$ \\[6pt]
+Double Collider $R(D_4^{(3)})$ ($d=40$) & $703 - 33(S_1 + S_2) + S_1 S_2$ & $(S_1 - 33)(S_2 - 33) - 386$ \\[6pt]
+Collapsing $\langle R \rangle(\tilde{C}_{n+1}^{(3)})$ & $\frac{n(2\cdot 3^n+1)}{2} + \frac{1}{2}\!\left[\frac{3(2\cdot 3^n+1)}{2\cdot 3^{n-1}-1}\right]^n$ & $\dfrac{n(D + 4)}{2} + \dfrac{9^n}{2}\!\left(1 + \dfrac{4}{D}\right)^n \quad (D = 2\cdot 3^n - 3)$ \\
+\bottomrule
+\end{tabular}
+\label{tab:simmy}
+\end{table}
+
+\section{Bures Correspondence, CIC, and Unnormalized Droplet Desingularization}
+
+\paragraph{Bures Metric Correspondence.} For diagonal $3^n \times 3^n$ density matrices $\rho = \mathrm{diag}(p_\omega)$, Uhlmann's Bures metric \cite{uhlmann1992} satisfies $ds_{\mathrm{Bures}}^2 = \tfrac{1}{4}ds_{\mathrm{Info}}^2$, hence $R_{\mathrm{Bures}} = 4 R_{\mathrm{Info}}$. By Theorems~\ref{thm:complete} and~\ref{thm:quantization}, $R_{\mathrm{Bures}}(\tilde{K}_n^{(3)}) = (3^n - 1)(3^n - 2) \in 2\mathbb{Z}_+$ ($2, 56, 650, 6320, \dots$) and $\langle R_{\mathrm{warp}} \rangle_{\mathrm{Bures}}(B_{n, m}^{(k)}) = n(k-1)[m k^n(k-1) + (k-2)] \in 2\mathbb{Z}_+$ are \textbf{even positive integers} for every $k \ge 2$.
+
+\paragraph{MDL \& Curvature Information Criterion (CIC).} Under $N$ i.i.d.\ ternary observations, the stochastic complexity / Laplace--Stirling expansion \cite{rissanen1996,balasubramanian1996,rodriguez2005} upgrades to
+\[
+  -\log Z_N \;=\; N\,\hat{H}_N \;+\; \frac{d}{2}\log\frac{N}{2\pi} \;+\; \log\mathrm{Vol}(G) \;+\; O(N^{-1}),
+\]
+where each active parent configuration $(i, s)$ with empirical count $N_{i, s} = N\hat{\pi}_{i, s}$ contributes $2$ degrees of freedom and local determinant $\hat{\pi}_{i, s}^2 / (\hat{\theta}_{i,s,-}\hat{\theta}_{i,s,0}\hat{\theta}_{i,s,+})$. Because $\mathrm{Vol}(\tilde{C}_{n+1}^{(3)})$ collapses super-exponentially past $n_c^{\mathrm{vol}}(3) = \log_3(2\pi) \approx 1.673$, unfactorized multi-parent ternary CPTs suffer severe finite-sample boundary singularities unless sparse or tree-structured ($|\mathrm{pa}(i)| \le 1$).
+
+\paragraph{Unnormalized Droplet Lift ($\nu = \tfrac{1}{2}$) Cures Boundary Curvature Singularities.} Every boundary divergence $R(\theta) \to \pm\infty$ as $\pi_{i, s} \to 0$ stems from prematurely normalizing total plausibility mass $t \equiv 1$ at intermediate nodes. Lifting $(\theta_-, \theta_0, \theta_+) \in \Delta_2^\circ$ to unnormalized positive plausibility masses $(\mu_-, \mu_0, \mu_+) = t\,(\theta_-, \theta_0, \theta_+) \in \mathbb{R}_+^3$ ($t = \mu_- + \mu_0 + \mu_+ > 0$) replaces $S^2_{++}(2)$ by the warped cone
+\begin{equation}
+  ds_{\mathrm{cone}}^2 \;=\; \frac{dt^2}{t} \;+\; t\left[\frac{d\alpha^2}{\alpha(1 - \alpha)} + \frac{\alpha\,d\eta^2}{\eta(1 - \eta)}\right] \;=\; \frac{d\mu_-^2}{\mu_-} + \frac{d\mu_0^2}{\mu_0} + \frac{d\mu_+^2}{\mu_+} \;=\; 4\bigl(d\psi_-^2 + d\psi_0^2 + d\psi_+^2\bigr),
+\end{equation}
+where $\psi_u = \sqrt{\mu_u}$ are the $\nu = \tfrac{1}{2}$ Droplet amplitudes \cite{rodriguez2002}. As verified symbolically in Test~8 of our companion suite, \textbf{$R_{\mathrm{cone}} \equiv 0$ identically everywhere}: keeping intermediate states unnormalized until terminal readout embeds the curved, boundary-singular bitnet manifold into a globally flat amplitude cone, eliminating inferential black-hole singularities during compositional propagation.
+
+\begin{thebibliography}{99}
+\bibitem{rodriguez2004} C.~C.~Rodr\'iguez, ``The Volume of Bitnets,'' \emph{AIP Conf.\ Proc.} \textbf{735}, 555--564 (2004). \url{https://omega0.xyz/omega8008/bitnets/bitnets.pdf}
+\bibitem{rodriguez2026} C.~C.~Rodr\'iguez, ``Quantization of Ricci Curvature in Information Geometry,'' \texttt{arXiv:2603.10054} [cs.IT] (2026).
+\bibitem{rodriguez2002} C.~C.~Rodr\'iguez, ``A Geometric Theory of Ignorance,'' Tech.\ Rep., University at Albany (2002). \url{https://omega0.xyz/omega8008/ignorance/}
+\bibitem{rodriguez2005} C.~C.~Rodr\'iguez, ``The ABC of Model Selection: AIC, BIC and the New CIC,'' \emph{AIP Conf.\ Proc.} \textbf{803}, 80--87 (2005).
+\bibitem{amari1985} S.-i.~Amari, \emph{Differential-Geometrical Methods in Statistics}, Lecture Notes in Statistics \textbf{28}, Springer (1985).
+\bibitem{rissanen1996} J.~Rissanen, ``Information Geometry and Stochastic Complexity,'' \emph{IEEE Trans.\ Inform.\ Theory} \textbf{42}(1), 40--47 (1996).
+\bibitem{balasubramanian1996} V.~Balasubramanian, ``A Geometric Formulation of Occam's Razor for Inference of Parametric Distributions,'' Princeton PUPT-1588 (1996).
+\bibitem{uhlmann1992} A.~Uhlmann, ``The Metric of Bures and the Geometric Phase,'' in \emph{Groups and Related Topics}, Springer (1992).
+\end{thebibliography}
+
+\end{document}

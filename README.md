@@ -5,9 +5,12 @@
 **Authors:** Carlos C. Rodríguez (University at Albany, SUNY — `carlos@math.albany.edu`, [https://omega0.xyz](https://omega0.xyz)) and Antigravity (Google DeepMind)
 
 Companion repository to [`zeugirdoR/TOI-droplet`](https://github.com/zeugirdoR/TOI-droplet) and [`zeugirdoR/epistemic-short-sequence`](https://github.com/zeugirdoR/epistemic-short-sequence). Contains:
-1. **Two Standalone Lean 4.36.0 Kernel Formalizations** ([`lean/EmergentLightcone.lean`](lean/EmergentLightcone.lean) and [`lean/QFTWavefunctionalCleanup.lean`](lean/QFTWavefunctionalCleanup.lean) — `0` external imports beyond `Init`, `0` `sorry`).
-2. **Post-Red-Team Hardened Manuscript** ([`paper/The_Unnormalized_Droplet_Lightcone.pdf`](paper/The_Unnormalized_Droplet_Lightcone.pdf) and [`.tex`](paper/The_Unnormalized_Droplet_Lightcone.tex)).
-3. **Nine Reproducible Verification Suites + Real Nov–Dec 2026 Market Dataset** in [`benchmarks/`](benchmarks/).
+1. **Four Standalone Lean 4.36.0 Kernel Formalizations** ([`lean/EmergentLightcone.lean`](lean/EmergentLightcone.lean), [`lean/QFTWavefunctionalCleanup.lean`](lean/QFTWavefunctionalCleanup.lean), [`lean/SimmyCPUSuperoptProofs.lean`](lean/SimmyCPUSuperoptProofs.lean), and [`lean/TernaryBitnetGeometry.lean`](lean/TernaryBitnetGeometry.lean) — `0` external imports beyond `Init`, `0` `sorry`).
+2. **Three Manuscripts & Technical Briefs** in [`paper/`](paper/):
+   - [`paper/The_Unnormalized_Droplet_Lightcone.pdf`](paper/The_Unnormalized_Droplet_Lightcone.pdf) (16 pages: core theory, QFT clean-up, and Nov–Dec 2026 market backtest),
+   - [`paper/Simmy_zkVM_Ethereum_Foundation_Brief.pdf`](paper/Simmy_zkVM_Ethereum_Foundation_Brief.pdf) (2-page brief on formally verified `Simmy` ISA superoptimization of `KoalaBear`/`BabyBear` zkVM `Poseidon2` & Montgomery provers and `ML-KEM-3329`),
+   - [`paper/The_Information_Geometry_of_Ternary_Bitnets.pdf`](paper/The_Information_Geometry_of_Ternary_Bitnets.pdf) (11 pages: global cube orthogonalization, radical-free volumes, O'Neill curvatures, warping quantization, and `Simmy`-fied forms for `{-1, 0, +1}` BitNets).
+3. **Twelve Reproducible Verification & Hardware Benchmark Suites + Real Nov–Dec 2026 Market Dataset** in [`benchmarks/`](benchmarks/).
 
 ---
 
@@ -34,13 +37,22 @@ Companion repository to [`zeugirdoR/TOI-droplet`](https://github.com/zeugirdoR/T
 droplet-lightcone/
 ├── lean/
 │   ├── EmergentLightcone.lean                 # Bare Lean 4.36.0 (`Init` only, `0` `sorry`): (1, d) cone, c_{1/2}=1, r^4+1, Anti-Kool-Aid
-│   └── QFTWavefunctionalCleanup.lean          # Bare Lean 4.36.0 (`0` `sorry`): Euclidean OS ghost no-go vs Born nu=1/2 wavefunctional clean-up
+│   ├── QFTWavefunctionalCleanup.lean          # Bare Lean 4.36.0 (`0` `sorry`): Euclidean OS ghost no-go vs Born nu=1/2 wavefunctional clean-up
+│   ├── SimmyCPUSuperoptProofs.lean            # Bare Lean 4.36.0 (`0` `sorry`): KoalaBear/BabyBear Hensel DAG, Poseidon2 depth-3, ML-KEM-3329
+│   └── TernaryBitnetGeometry.lean             # Bare Lean 4.36.0 (`0` `sorry`): Ternary (-1,0,1) cube diagonalization, warping quantization & Simmy forms
 ├── paper/
 │   ├── The_Unnormalized_Droplet_Lightcone.tex # 16-page post-red-team hardened manuscript (incl. QFT clean-up & real Nov-Dec 2026 market test)
-│   └── The_Unnormalized_Droplet_Lightcone.pdf
+│   ├── The_Unnormalized_Droplet_Lightcone.pdf
+│   ├── Simmy_zkVM_Ethereum_Foundation_Brief.tex # 2-page technical brief on formally verified Simmy zkVM & PQC prover superoptimization
+│   ├── Simmy_zkVM_Ethereum_Foundation_Brief.pdf
+│   ├── The_Information_Geometry_of_Ternary_Bitnets.tex # 11-page upgrade of BitNet Information Geometry to ternary (-1, 0, +1)
+│   └── The_Information_Geometry_of_Ternary_Bitnets.pdf
 ├── benchmarks/
 │   ├── data/
 │   │   └── market_data_dec2026.json           # Real untampered OHLCV + VIX + TNX + Crypto bars through Dec 5, 2026
+│   ├── simmy_isa_superopt.py                  # Autonomous nu=1/2 Droplet x86-64/AVX2 ISA superoptimizer (KoalaBear, BabyBear, ML-KEM-3329)
+│   ├── benchmark_3_2_1.c                      # Paired AB/BA RDTSCP hardware cycle benchmark (Poseidon2 1.25x vs Plonky3, ML-KEM 3.52x, STA, 1.58b BitNet)
+│   ├── verify_ternary_bitnet_geometry.py      # Exact SymPy/Dirichlet verification of ternary (-1,0,1) BitNet volumes, curvatures & Simmy forms
 │   ├── benchmark_lightcone_filter.py          # Heteroscedastic Linear, 2-Layer MLP (joint LM grid), 100-seed unprotected tracking
 │   ├── gull_lighthouse_and_market_stress.py   # Stephen Gull's Lighthouse + 15-asset GARCH & 40-window delayed-confounder stress test
 │   ├── causal_stock_bitnet_demo.py            # Static Pearl Horizon Pinching (100/100) + 8-sector zero-lookahead Ternary BitNet
