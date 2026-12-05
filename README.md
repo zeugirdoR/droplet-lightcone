@@ -5,9 +5,9 @@
 **Authors:** Carlos C. Rodríguez (University at Albany, SUNY — `carlos@math.albany.edu`, [https://omega0.xyz](https://omega0.xyz)) and Antigravity (Google DeepMind)
 
 Companion repository to [`zeugirdoR/TOI-droplet`](https://github.com/zeugirdoR/TOI-droplet) and [`zeugirdoR/epistemic-short-sequence`](https://github.com/zeugirdoR/epistemic-short-sequence). Contains:
-1. **Standalone Lean 4.36.0 Kernel Formalization** ([`lean/EmergentLightcone.lean`](lean/EmergentLightcone.lean) — `0` external imports beyond `Init`, `0` `sorry`).
+1. **Two Standalone Lean 4.36.0 Kernel Formalizations** ([`lean/EmergentLightcone.lean`](lean/EmergentLightcone.lean) and [`lean/QFTWavefunctionalCleanup.lean`](lean/QFTWavefunctionalCleanup.lean) — `0` external imports beyond `Init`, `0` `sorry`).
 2. **Post-Red-Team Hardened Manuscript** ([`paper/The_Unnormalized_Droplet_Lightcone.pdf`](paper/The_Unnormalized_Droplet_Lightcone.pdf) and [`.tex`](paper/The_Unnormalized_Droplet_Lightcone.tex)).
-3. **Seven Self-Contained, Zero-Dependency (`numpy`-only) Verification Suites** in [`benchmarks/`](benchmarks/).
+3. **Nine Reproducible Verification Suites + Real Nov–Dec 2026 Market Dataset** in [`benchmarks/`](benchmarks/).
 
 ---
 
@@ -33,18 +33,23 @@ Companion repository to [`zeugirdoR/TOI-droplet`](https://github.com/zeugirdoR/T
 ```text
 droplet-lightcone/
 ├── lean/
-│   └── EmergentLightcone.lean                 # Bare Lean 4.36.0 (`Init` only, `0` `sorry`): (1, d) cone, c_{1/2}=1, r^4+1, Anti-Kool-Aid
+│   ├── EmergentLightcone.lean                 # Bare Lean 4.36.0 (`Init` only, `0` `sorry`): (1, d) cone, c_{1/2}=1, r^4+1, Anti-Kool-Aid
+│   └── QFTWavefunctionalCleanup.lean          # Bare Lean 4.36.0 (`0` `sorry`): Euclidean OS ghost no-go vs Born nu=1/2 wavefunctional clean-up
 ├── paper/
-│   ├── The_Unnormalized_Droplet_Lightcone.tex # 14-page post-red-team hardened manuscript
+│   ├── The_Unnormalized_Droplet_Lightcone.tex # 16-page post-red-team hardened manuscript (incl. QFT clean-up & real Nov-Dec 2026 market test)
 │   └── The_Unnormalized_Droplet_Lightcone.pdf
 ├── benchmarks/
+│   ├── data/
+│   │   └── market_data_dec2026.json           # Real untampered OHLCV + VIX + TNX + Crypto bars through Dec 5, 2026
 │   ├── benchmark_lightcone_filter.py          # Heteroscedastic Linear, 2-Layer MLP (joint LM grid), 100-seed unprotected tracking
 │   ├── gull_lighthouse_and_market_stress.py   # Stephen Gull's Lighthouse + 15-asset GARCH & 40-window delayed-confounder stress test
 │   ├── causal_stock_bitnet_demo.py            # Static Pearl Horizon Pinching (100/100) + 8-sector zero-lookahead Ternary BitNet
+│   ├── real_market_bitnet_backtest.py         # Blind walk-forward 1.58b BitNet (Sell/Stay-Put/Buy) on real Nov-Dec 2026 equities & crypto
 │   ├── bio_protein_bitnet.py                  # Synthetic 36-residue 3D protein MRF (2-bit 324B BitNet) + simplicial 2-cochain triad
 │   ├── qm9_molecular_bitnet.py                # Synthetic tight-binding organic conformers: uncertainty MLP + 1.58-bit vs FP32 trade-off
 │   ├── predmarket_and_pqc_sidechannel.py      # Prediction-market order-flow tracking + PQC mod-3329 control & CMOS side-channel recovery
-│   └── dyson_phi4_convergence.py              # Dyson (1952) phi^4 factorial divergence vs Droplet analytic convergence (R_nu = beta*nu/16)
+│   ├── dyson_phi4_convergence.py              # Dyson (1952) phi^4 factorial divergence vs Droplet analytic convergence (R_nu = beta*nu/16)
+│   └── qft_wavefunctional_cleanup.py          # Euclidean OS reflection audit, 3+1D UV InfoVol continuum limit & coupled L=8 lattice phi^4
 └── verify_all.sh                              # Single-command end-to-end verification
 ```
 
@@ -80,3 +85,5 @@ All empirical scripts use self-contained synthetic generative stress tests with 
 | **Pure 3-Body XOR Protein Catalytic Triad ($s_a s_b s_c$)** | **Breaks** 1-layer pairwise `BitNet` ($C^1$ recall `0.000`). | Walsh grade-2 vs grade-3 orthogonality; cured to `1.000` by simplicial 2-cochains ($C^1 \oplus C^2$) given 3D pocket geometry. |
 | **Pure Modular `LWE` $(As+e)\bmod 3329$ vs. Analog CMOS Leak** | `0/20` keys on pure modular `LWE` (**unbroken**); `20/20` keys on physical CMOS trace leak (tying 2-stage Tukey IRLS). | Torus wrap-around $\bmod\,q$ destroys real Poincaré convexity; fixed-scale linear gains come from compact redescending support ($w=0$). |
 | **Single-Mode $\phi^4$ Perturbation Series vs. $N_{\mathrm{modes}} \to \infty$** | Analytic convergence inside $\|g\| < \frac{\beta\nu}{16}$ (`3.7e-12` error at $K=30$ vs `8.4e+12` Dyson blowup). | Horizon cuts off before false-vacuum cliff; as $N_{\mathrm{modes}} \to \infty$, flat $\pi_0 \equiv 1$ concentrates back to Gaussian unless paired with an MDL pre-prior $\pi_0[\phi] = 2^{-L[\phi]}$. |
+| **QFT Euclidean Action Cutoff vs. Born $\nu = 1/2$ Wavefunctional** | Naive Euclidean $[1 - \beta\nu S_E]_+^{1/\nu}$ **breaks** OS reflection positivity ($\det G_{\mathrm{OS}} < 0$); Born wavefunctional $\Psi[\varphi] \in L^2(\mu_0)$ at $\nu = 1/2$ is **unitary, UV-finite (`0.27%` drift at $M = 15,625$), and Dyson-convergent at $g < 0$**. | Compact support is not completely monotone on Euclidean $S_E$, proving the $\nu > 0$ Droplet lives natively on Lorentzian quantum amplitudes ($c_{1/2} = 1$). |
+| **Real Nov–Dec 2026 Market Walk-Forward (`$10,000`, `5–8 bps` fees)** | `+$544.69` (`+$109.24/wk`, `+$25.05/day`, `MaxDD -16.98%`) intraday swing vs `-$2,681.31` Buy & Hold and `-$658.17` 2-layer MLP; lowest `MaxDD -15.23%` on Nasdaq Daily (`1d`) bars. | `12.7-bit` MDL parsimony + `Stay-Put` cost/horizon gating prevents churn & crash drawdowns; 4-week variance (`±$482/wk`) precludes multi-year alpha claims. |
