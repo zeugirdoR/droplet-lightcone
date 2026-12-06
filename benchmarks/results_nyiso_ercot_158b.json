@@ -1,0 +1,1541 @@
+{
+  "dataset_summary": {
+    "ERCOT_HOUSTON": {
+      "hours": 43819,
+      "start": "2021-01-01",
+      "end": "2025-12-31",
+      "rt_mean": 65.85,
+      "rt_max_5or15min": 9160.85,
+      "rt_min_5or15min": -244.14,
+      "spikes_gt_200": 1246,
+      "spikes_gt_1000": 382
+    },
+    "ERCOT_NORTH": {
+      "hours": 43819,
+      "start": "2021-01-01",
+      "end": "2025-12-31",
+      "rt_mean": 63.57,
+      "rt_max_5or15min": 9315.45,
+      "rt_min_5or15min": -251.0,
+      "spikes_gt_200": 1127,
+      "spikes_gt_1000": 354
+    },
+    "ERCOT_WEST": {
+      "hours": 43819,
+      "start": "2021-01-01",
+      "end": "2025-12-31",
+      "rt_mean": 62.58,
+      "rt_max_5or15min": 9310.49,
+      "rt_min_5or15min": -251.0,
+      "spikes_gt_200": 1204,
+      "spikes_gt_1000": 354
+    },
+    "NYISO_CAPITL": {
+      "hours": 43073,
+      "start": "2021-01-01",
+      "end": "2025-11-30",
+      "rt_mean": 54.42,
+      "rt_max_5or15min": 5601.84,
+      "rt_min_5or15min": -879.75,
+      "spikes_gt_200": 2571,
+      "spikes_gt_1000": 161
+    },
+    "NYISO_NYC": {
+      "hours": 43073,
+      "start": "2021-01-01",
+      "end": "2025-11-30",
+      "rt_mean": 53.2,
+      "rt_max_5or15min": 5527.35,
+      "rt_min_5or15min": -153.35,
+      "spikes_gt_200": 2332,
+      "spikes_gt_1000": 98
+    },
+    "NYISO_WEST": {
+      "hours": 43073,
+      "start": "2021-01-01",
+      "end": "2025-11-30",
+      "rt_mean": 38.39,
+      "rt_max_5or15min": 3993.87,
+      "rt_min_5or15min": -1720.24,
+      "spikes_gt_200": 1174,
+      "spikes_gt_1000": 31
+    }
+  },
+  "markets": {
+    "ERCOT_HOUSTON": {
+      "droplet_158b": {
+        "calib_2021_cfg": {
+          "lr": 0.07,
+          "hurdle": 1.0
+        },
+        "oos_hours": 35060,
+        "bess_total_oos_usd_per_mw": 239914.15,
+        "bess_annual_usd_per_mw_yr": 59944.32,
+        "bess_sharpe": 3.75,
+        "bess_stay_put_pct": 81.4,
+        "bess_by_year": {
+          "2022": 85722.56,
+          "2023": 109864.24,
+          "2024": 28210.89,
+          "2025": 16116.45
+        },
+        "dart_total_oos_usd_per_mw": 212155.46,
+        "dart_voltarget_oos_usd": 1180142.27,
+        "dart_voltarget_max_dd": 8853.15,
+        "dart_annual_usd_per_mw_yr": 53008.61,
+        "dart_sharpe": 11.77,
+        "dart_max_dd_usd": 3213.87,
+        "dart_stay_put_pct": 32.4,
+        "dart_usd_per_mwh_traded": 8.95,
+        "dart_by_year": {
+          "2022": 83960.38,
+          "2023": 49635.86,
+          "2024": 32940.57,
+          "2025": 45618.66
+        },
+        "dart_vt_by_year": {
+          "2022": 326241.85,
+          "2023": 236999.38,
+          "2024": 272885.17,
+          "2025": 344015.88
+        },
+        "outliers_rejected": 853
+      },
+      "huber_158b": {
+        "calib_2021_cfg": {
+          "lr": 0.035,
+          "hurdle": 1.0
+        },
+        "oos_hours": 35060,
+        "bess_total_oos_usd_per_mw": 233311.66,
+        "bess_annual_usd_per_mw_yr": 58294.64,
+        "bess_sharpe": 3.56,
+        "bess_stay_put_pct": 80.7,
+        "bess_by_year": {
+          "2022": 84971.73,
+          "2023": 105568.21,
+          "2024": 24897.92,
+          "2025": 17873.8
+        },
+        "dart_total_oos_usd_per_mw": 480694.59,
+        "dart_voltarget_oos_usd": 1172383.38,
+        "dart_voltarget_max_dd": 3897.58,
+        "dart_annual_usd_per_mw_yr": 120105.09,
+        "dart_sharpe": 6.04,
+        "dart_max_dd_usd": 5050.75,
+        "dart_stay_put_pct": 31.2,
+        "dart_usd_per_mwh_traded": 19.93,
+        "dart_by_year": {
+          "2022": 186172.25,
+          "2023": 183067.76,
+          "2024": 56886.6,
+          "2025": 54567.98
+        },
+        "dart_vt_by_year": {
+          "2022": 373179.03,
+          "2023": 238759.54,
+          "2024": 258506.37,
+          "2025": 301938.45
+        },
+        "outliers_rejected": 0
+      },
+      "gibbs_mse_158b": {
+        "calib_2021_cfg": {
+          "lr": 0.035,
+          "hurdle": 1.0
+        },
+        "oos_hours": 35060,
+        "bess_total_oos_usd_per_mw": 208035.59,
+        "bess_annual_usd_per_mw_yr": 51979.23,
+        "bess_sharpe": 3.36,
+        "bess_stay_put_pct": 79.4,
+        "bess_by_year": {
+          "2022": 72839.54,
+          "2023": 98347.47,
+          "2024": 24082.93,
+          "2025": 12765.65
+        },
+        "dart_total_oos_usd_per_mw": 507279.47,
+        "dart_voltarget_oos_usd": 1169133.59,
+        "dart_voltarget_max_dd": 6126.21,
+        "dart_annual_usd_per_mw_yr": 126747.52,
+        "dart_sharpe": 5.68,
+        "dart_max_dd_usd": 6577.47,
+        "dart_stay_put_pct": 23.8,
+        "dart_usd_per_mwh_traded": 18.98,
+        "dart_by_year": {
+          "2022": 191502.38,
+          "2023": 199979.8,
+          "2024": 61697.22,
+          "2025": 54100.07
+        },
+        "dart_vt_by_year": {
+          "2022": 334358.85,
+          "2023": 266835.22,
+          "2024": 260280.09,
+          "2025": 307659.43
+        },
+        "outliers_rejected": 0
+      },
+      "logloss_158b": {
+        "calib_2021_cfg": {
+          "lr": 0.07,
+          "hurdle": 2.4
+        },
+        "oos_hours": 35060,
+        "bess_total_oos_usd_per_mw": 223724.19,
+        "bess_annual_usd_per_mw_yr": 55899.14,
+        "bess_sharpe": 3.67,
+        "bess_stay_put_pct": 80.0,
+        "bess_by_year": {
+          "2022": 79180.34,
+          "2023": 103986.72,
+          "2024": 22340.93,
+          "2025": 18216.19
+        },
+        "dart_total_oos_usd_per_mw": 507272.67,
+        "dart_voltarget_oos_usd": 1126607.98,
+        "dart_voltarget_max_dd": 4176.8,
+        "dart_annual_usd_per_mw_yr": 126745.82,
+        "dart_sharpe": 5.5,
+        "dart_max_dd_usd": 3392.13,
+        "dart_stay_put_pct": 43.3,
+        "dart_usd_per_mwh_traded": 25.5,
+        "dart_by_year": {
+          "2022": 198233.64,
+          "2023": 199227.35,
+          "2024": 56529.68,
+          "2025": 53282.0
+        },
+        "dart_vt_by_year": {
+          "2022": 356218.01,
+          "2023": 242051.47,
+          "2024": 243674.17,
+          "2025": 284664.34
+        },
+        "outliers_rejected": 0
+      },
+      "fp64_kalman_ridge": {
+        "calib_2021_cfg": {
+          "lr": 0.015,
+          "hurdle": 1.0
+        },
+        "oos_hours": 35060,
+        "bess_total_oos_usd_per_mw": 202423.2,
+        "bess_annual_usd_per_mw_yr": 50576.93,
+        "bess_sharpe": 3.4,
+        "bess_stay_put_pct": 78.5,
+        "bess_by_year": {
+          "2022": 66551.05,
+          "2023": 100248.29,
+          "2024": 22193.37,
+          "2025": 13430.49
+        },
+        "dart_total_oos_usd_per_mw": 589141.07,
+        "dart_voltarget_oos_usd": 1285471.84,
+        "dart_voltarget_max_dd": 4060.85,
+        "dart_annual_usd_per_mw_yr": 147201.25,
+        "dart_sharpe": 6.19,
+        "dart_max_dd_usd": 3502.44,
+        "dart_stay_put_pct": 19.8,
+        "dart_usd_per_mwh_traded": 20.94,
+        "dart_by_year": {
+          "2022": 240366.92,
+          "2023": 216600.98,
+          "2024": 69372.59,
+          "2025": 62800.57
+        },
+        "dart_vt_by_year": {
+          "2022": 391825.41,
+          "2023": 267836.16,
+          "2024": 289195.23,
+          "2025": 336615.04
+        },
+        "outliers_rejected": 0
+      },
+      "static_da_schedule": {
+        "calib_2021_cfg": {
+          "lr": 0.0,
+          "hurdle": 1.0
+        },
+        "oos_hours": 35060,
+        "bess_total_oos_usd_per_mw": 192612.86,
+        "bess_annual_usd_per_mw_yr": 48125.75,
+        "bess_sharpe": 3.24,
+        "bess_stay_put_pct": 82.4,
+        "bess_by_year": {
+          "2022": 72592.28,
+          "2023": 91308.26,
+          "2024": 15184.84,
+          "2025": 13527.49
+        },
+        "dart_total_oos_usd_per_mw": 0.0,
+        "dart_voltarget_oos_usd": 0.0,
+        "dart_voltarget_max_dd": 0.0,
+        "dart_annual_usd_per_mw_yr": 0.0,
+        "dart_sharpe": 0.0,
+        "dart_max_dd_usd": 0.0,
+        "dart_stay_put_pct": 100.0,
+        "dart_usd_per_mwh_traded": 0.0,
+        "dart_by_year": {
+          "2022": 0.0,
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0
+        },
+        "dart_vt_by_year": {
+          "2022": 0.0,
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0
+        },
+        "outliers_rejected": 0
+      }
+    },
+    "ERCOT_NORTH": {
+      "droplet_158b": {
+        "calib_2021_cfg": {
+          "lr": 0.07,
+          "hurdle": 1.0
+        },
+        "oos_hours": 35060,
+        "bess_total_oos_usd_per_mw": 228781.77,
+        "bess_annual_usd_per_mw_yr": 57162.81,
+        "bess_sharpe": 3.5,
+        "bess_stay_put_pct": 81.6,
+        "bess_by_year": {
+          "2022": 73439.61,
+          "2023": 106173.02,
+          "2024": 29802.88,
+          "2025": 19366.25
+        },
+        "dart_total_oos_usd_per_mw": 207362.2,
+        "dart_voltarget_oos_usd": 1254901.2,
+        "dart_voltarget_max_dd": 9648.41,
+        "dart_annual_usd_per_mw_yr": 51810.98,
+        "dart_sharpe": 13.77,
+        "dart_max_dd_usd": 2111.62,
+        "dart_stay_put_pct": 33.4,
+        "dart_usd_per_mwh_traded": 8.88,
+        "dart_by_year": {
+          "2022": 71602.84,
+          "2023": 51844.11,
+          "2024": 33860.6,
+          "2025": 50054.65
+        },
+        "dart_vt_by_year": {
+          "2022": 341271.82,
+          "2023": 275089.29,
+          "2024": 285570.49,
+          "2025": 352969.6
+        },
+        "outliers_rejected": 834
+      },
+      "huber_158b": {
+        "calib_2021_cfg": {
+          "lr": 0.07,
+          "hurdle": 1.0
+        },
+        "oos_hours": 35060,
+        "bess_total_oos_usd_per_mw": 215762.02,
+        "bess_annual_usd_per_mw_yr": 53909.74,
+        "bess_sharpe": 3.5,
+        "bess_stay_put_pct": 80.3,
+        "bess_by_year": {
+          "2022": 68310.62,
+          "2023": 101978.98,
+          "2024": 26762.9,
+          "2025": 18709.51
+        },
+        "dart_total_oos_usd_per_mw": 445408.58,
+        "dart_voltarget_oos_usd": 1043469.32,
+        "dart_voltarget_max_dd": 39123.64,
+        "dart_annual_usd_per_mw_yr": 111288.62,
+        "dart_sharpe": 6.08,
+        "dart_max_dd_usd": 6607.68,
+        "dart_stay_put_pct": 26.9,
+        "dart_usd_per_mwh_traded": 17.37,
+        "dart_by_year": {
+          "2022": 151280.67,
+          "2023": 169200.53,
+          "2024": 61620.61,
+          "2025": 63306.76
+        },
+        "dart_vt_by_year": {
+          "2022": 258771.16,
+          "2023": 229856.78,
+          "2024": 271718.84,
+          "2025": 283122.54
+        },
+        "outliers_rejected": 0
+      },
+      "gibbs_mse_158b": {
+        "calib_2021_cfg": {
+          "lr": 0.07,
+          "hurdle": 1.0
+        },
+        "oos_hours": 35060,
+        "bess_total_oos_usd_per_mw": 189238.96,
+        "bess_annual_usd_per_mw_yr": 47282.75,
+        "bess_sharpe": 3.08,
+        "bess_stay_put_pct": 76.0,
+        "bess_by_year": {
+          "2022": 64397.48,
+          "2023": 93228.66,
+          "2024": 18673.12,
+          "2025": 12939.7
+        },
+        "dart_total_oos_usd_per_mw": 476004.66,
+        "dart_voltarget_oos_usd": 1133054.22,
+        "dart_voltarget_max_dd": 5895.22,
+        "dart_annual_usd_per_mw_yr": 118933.28,
+        "dart_sharpe": 5.38,
+        "dart_max_dd_usd": 6544.47,
+        "dart_stay_put_pct": 18.0,
+        "dart_usd_per_mwh_traded": 16.55,
+        "dart_by_year": {
+          "2022": 162751.77,
+          "2023": 191693.78,
+          "2024": 62759.14,
+          "2025": 58799.97
+        },
+        "dart_vt_by_year": {
+          "2022": 345539.64,
+          "2023": 247842.03,
+          "2024": 268563.5,
+          "2025": 271109.05
+        },
+        "outliers_rejected": 0
+      },
+      "logloss_158b": {
+        "calib_2021_cfg": {
+          "lr": 0.07,
+          "hurdle": 1.6
+        },
+        "oos_hours": 35060,
+        "bess_total_oos_usd_per_mw": 219475.11,
+        "bess_annual_usd_per_mw_yr": 54837.48,
+        "bess_sharpe": 3.41,
+        "bess_stay_put_pct": 79.8,
+        "bess_by_year": {
+          "2022": 71197.26,
+          "2023": 98592.49,
+          "2024": 27249.25,
+          "2025": 22436.1
+        },
+        "dart_total_oos_usd_per_mw": 491743.42,
+        "dart_voltarget_oos_usd": 1100400.4,
+        "dart_voltarget_max_dd": 3548.27,
+        "dart_annual_usd_per_mw_yr": 122865.73,
+        "dart_sharpe": 5.43,
+        "dart_max_dd_usd": 3860.1,
+        "dart_stay_put_pct": 34.4,
+        "dart_usd_per_mwh_traded": 21.39,
+        "dart_by_year": {
+          "2022": 167940.83,
+          "2023": 197344.37,
+          "2024": 62336.75,
+          "2025": 64121.47
+        },
+        "dart_vt_by_year": {
+          "2022": 330502.63,
+          "2023": 225801.82,
+          "2024": 267815.51,
+          "2025": 276280.44
+        },
+        "outliers_rejected": 0
+      },
+      "fp64_kalman_ridge": {
+        "calib_2021_cfg": {
+          "lr": 0.035,
+          "hurdle": 1.6
+        },
+        "oos_hours": 35060,
+        "bess_total_oos_usd_per_mw": 192795.68,
+        "bess_annual_usd_per_mw_yr": 48171.43,
+        "bess_sharpe": 3.2,
+        "bess_stay_put_pct": 78.0,
+        "bess_by_year": {
+          "2022": 60676.6,
+          "2023": 98890.52,
+          "2024": 18516.6,
+          "2025": 14711.95
+        },
+        "dart_total_oos_usd_per_mw": 568116.01,
+        "dart_voltarget_oos_usd": 1244546.53,
+        "dart_voltarget_max_dd": 3512.8,
+        "dart_annual_usd_per_mw_yr": 141947.98,
+        "dart_sharpe": 5.96,
+        "dart_max_dd_usd": 3936.13,
+        "dart_stay_put_pct": 19.0,
+        "dart_usd_per_mwh_traded": 20.0,
+        "dart_by_year": {
+          "2022": 213326.66,
+          "2023": 211366.28,
+          "2024": 74863.21,
+          "2025": 68559.85
+        },
+        "dart_vt_by_year": {
+          "2022": 384306.67,
+          "2023": 257187.04,
+          "2024": 295598.98,
+          "2025": 307453.85
+        },
+        "outliers_rejected": 0
+      },
+      "static_da_schedule": {
+        "calib_2021_cfg": {
+          "lr": 0.0,
+          "hurdle": 1.0
+        },
+        "oos_hours": 35060,
+        "bess_total_oos_usd_per_mw": 181272.95,
+        "bess_annual_usd_per_mw_yr": 45292.38,
+        "bess_sharpe": 3.03,
+        "bess_stay_put_pct": 84.1,
+        "bess_by_year": {
+          "2022": 59760.0,
+          "2023": 89149.76,
+          "2024": 15800.19,
+          "2025": 16563.0
+        },
+        "dart_total_oos_usd_per_mw": 0.0,
+        "dart_voltarget_oos_usd": 0.0,
+        "dart_voltarget_max_dd": 0.0,
+        "dart_annual_usd_per_mw_yr": 0.0,
+        "dart_sharpe": 0.0,
+        "dart_max_dd_usd": 0.0,
+        "dart_stay_put_pct": 100.0,
+        "dart_usd_per_mwh_traded": 0.0,
+        "dart_by_year": {
+          "2022": 0.0,
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0
+        },
+        "dart_vt_by_year": {
+          "2022": 0.0,
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0
+        },
+        "outliers_rejected": 0
+      }
+    },
+    "ERCOT_WEST": {
+      "droplet_158b": {
+        "calib_2021_cfg": {
+          "lr": 0.07,
+          "hurdle": 1.0
+        },
+        "oos_hours": 35060,
+        "bess_total_oos_usd_per_mw": 253892.42,
+        "bess_annual_usd_per_mw_yr": 63436.9,
+        "bess_sharpe": 3.95,
+        "bess_stay_put_pct": 77.0,
+        "bess_by_year": {
+          "2022": 77085.47,
+          "2023": 110893.57,
+          "2024": 39132.8,
+          "2025": 26780.58
+        },
+        "dart_total_oos_usd_per_mw": 253940.38,
+        "dart_voltarget_oos_usd": 1460006.95,
+        "dart_voltarget_max_dd": 5044.11,
+        "dart_annual_usd_per_mw_yr": 63448.88,
+        "dart_sharpe": 15.8,
+        "dart_max_dd_usd": 1493.94,
+        "dart_stay_put_pct": 29.8,
+        "dart_usd_per_mwh_traded": 10.32,
+        "dart_by_year": {
+          "2022": 84856.07,
+          "2023": 65209.31,
+          "2024": 45605.03,
+          "2025": 58269.96
+        },
+        "dart_vt_by_year": {
+          "2022": 411063.58,
+          "2023": 299333.14,
+          "2024": 335218.0,
+          "2025": 414392.23
+        },
+        "outliers_rejected": 780
+      },
+      "huber_158b": {
+        "calib_2021_cfg": {
+          "lr": 0.07,
+          "hurdle": 1.0
+        },
+        "oos_hours": 35060,
+        "bess_total_oos_usd_per_mw": 249953.88,
+        "bess_annual_usd_per_mw_yr": 62452.82,
+        "bess_sharpe": 3.87,
+        "bess_stay_put_pct": 75.6,
+        "bess_by_year": {
+          "2022": 79972.97,
+          "2023": 108065.15,
+          "2024": 35728.4,
+          "2025": 26187.36
+        },
+        "dart_total_oos_usd_per_mw": 489619.4,
+        "dart_voltarget_oos_usd": 1203506.23,
+        "dart_voltarget_max_dd": 3467.42,
+        "dart_annual_usd_per_mw_yr": 122335.02,
+        "dart_sharpe": 6.28,
+        "dart_max_dd_usd": 4336.37,
+        "dart_stay_put_pct": 26.1,
+        "dart_usd_per_mwh_traded": 18.89,
+        "dart_by_year": {
+          "2022": 167844.03,
+          "2023": 177139.02,
+          "2024": 73776.88,
+          "2025": 70859.48
+        },
+        "dart_vt_by_year": {
+          "2022": 344324.45,
+          "2023": 242040.19,
+          "2024": 294047.12,
+          "2025": 323094.47
+        },
+        "outliers_rejected": 0
+      },
+      "gibbs_mse_158b": {
+        "calib_2021_cfg": {
+          "lr": 0.07,
+          "hurdle": 1.6
+        },
+        "oos_hours": 35060,
+        "bess_total_oos_usd_per_mw": 219280.21,
+        "bess_annual_usd_per_mw_yr": 54788.78,
+        "bess_sharpe": 3.62,
+        "bess_stay_put_pct": 73.1,
+        "bess_by_year": {
+          "2022": 72786.58,
+          "2023": 97753.39,
+          "2024": 29054.44,
+          "2025": 19685.8
+        },
+        "dart_total_oos_usd_per_mw": 520058.24,
+        "dart_voltarget_oos_usd": 1186346.56,
+        "dart_voltarget_max_dd": 5846.11,
+        "dart_annual_usd_per_mw_yr": 129940.39,
+        "dart_sharpe": 5.69,
+        "dart_max_dd_usd": 6586.14,
+        "dart_stay_put_pct": 21.9,
+        "dart_usd_per_mwh_traded": 18.99,
+        "dart_by_year": {
+          "2022": 171418.59,
+          "2023": 209085.93,
+          "2024": 75081.12,
+          "2025": 64472.6
+        },
+        "dart_vt_by_year": {
+          "2022": 342216.32,
+          "2023": 261442.29,
+          "2024": 272884.45,
+          "2025": 309803.5
+        },
+        "outliers_rejected": 0
+      },
+      "logloss_158b": {
+        "calib_2021_cfg": {
+          "lr": 0.07,
+          "hurdle": 1.0
+        },
+        "oos_hours": 35060,
+        "bess_total_oos_usd_per_mw": 247953.7,
+        "bess_annual_usd_per_mw_yr": 61953.06,
+        "bess_sharpe": 3.88,
+        "bess_stay_put_pct": 74.5,
+        "bess_by_year": {
+          "2022": 76774.28,
+          "2023": 103142.32,
+          "2024": 38148.62,
+          "2025": 29888.47
+        },
+        "dart_total_oos_usd_per_mw": 537774.71,
+        "dart_voltarget_oos_usd": 1183815.08,
+        "dart_voltarget_max_dd": 3410.73,
+        "dart_annual_usd_per_mw_yr": 134366.98,
+        "dart_sharpe": 5.96,
+        "dart_max_dd_usd": 2058.0,
+        "dart_stay_put_pct": 20.9,
+        "dart_usd_per_mwh_traded": 19.39,
+        "dart_by_year": {
+          "2022": 180295.66,
+          "2023": 214664.65,
+          "2024": 71848.18,
+          "2025": 70966.21
+        },
+        "dart_vt_by_year": {
+          "2022": 357033.83,
+          "2023": 237722.77,
+          "2024": 276262.53,
+          "2025": 312795.96
+        },
+        "outliers_rejected": 0
+      },
+      "fp64_kalman_ridge": {
+        "calib_2021_cfg": {
+          "lr": 0.07,
+          "hurdle": 1.6
+        },
+        "oos_hours": 35060,
+        "bess_total_oos_usd_per_mw": 208752.54,
+        "bess_annual_usd_per_mw_yr": 52158.36,
+        "bess_sharpe": 3.61,
+        "bess_stay_put_pct": 72.1,
+        "bess_by_year": {
+          "2022": 65318.28,
+          "2023": 94366.99,
+          "2024": 26800.46,
+          "2025": 22266.82
+        },
+        "dart_total_oos_usd_per_mw": 609888.34,
+        "dart_voltarget_oos_usd": 1331225.78,
+        "dart_voltarget_max_dd": 3329.4,
+        "dart_annual_usd_per_mw_yr": 152385.11,
+        "dart_sharpe": 6.38,
+        "dart_max_dd_usd": 3606.7,
+        "dart_stay_put_pct": 15.5,
+        "dart_usd_per_mwh_traded": 20.58,
+        "dart_by_year": {
+          "2022": 220239.6,
+          "2023": 228702.61,
+          "2024": 86045.7,
+          "2025": 74900.43
+        },
+        "dart_vt_by_year": {
+          "2022": 392246.48,
+          "2023": 275249.39,
+          "2024": 313792.96,
+          "2025": 349936.94
+        },
+        "outliers_rejected": 0
+      },
+      "static_da_schedule": {
+        "calib_2021_cfg": {
+          "lr": 0.0,
+          "hurdle": 1.0
+        },
+        "oos_hours": 35060,
+        "bess_total_oos_usd_per_mw": 208778.03,
+        "bess_annual_usd_per_mw_yr": 52164.73,
+        "bess_sharpe": 3.53,
+        "bess_stay_put_pct": 78.8,
+        "bess_by_year": {
+          "2022": 63629.04,
+          "2023": 91775.68,
+          "2024": 28002.33,
+          "2025": 25370.97
+        },
+        "dart_total_oos_usd_per_mw": 0.0,
+        "dart_voltarget_oos_usd": 0.0,
+        "dart_voltarget_max_dd": 0.0,
+        "dart_annual_usd_per_mw_yr": 0.0,
+        "dart_sharpe": 0.0,
+        "dart_max_dd_usd": 0.0,
+        "dart_stay_put_pct": 100.0,
+        "dart_usd_per_mwh_traded": 0.0,
+        "dart_by_year": {
+          "2022": 0.0,
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0
+        },
+        "dart_vt_by_year": {
+          "2022": 0.0,
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0
+        },
+        "outliers_rejected": 0
+      }
+    },
+    "NYISO_CAPITL": {
+      "droplet_158b": {
+        "calib_2021_cfg": {
+          "lr": 0.07,
+          "hurdle": 1.0
+        },
+        "oos_hours": 34314,
+        "bess_total_oos_usd_per_mw": 49497.49,
+        "bess_annual_usd_per_mw_yr": 12636.18,
+        "bess_sharpe": 2.95,
+        "bess_stay_put_pct": 86.9,
+        "bess_by_year": {
+          "2022": 22370.28,
+          "2023": 2809.47,
+          "2024": 5287.7,
+          "2025": 19030.04
+        },
+        "dart_total_oos_usd_per_mw": 286367.4,
+        "dart_voltarget_oos_usd": 1092229.8,
+        "dart_voltarget_max_dd": 8599.98,
+        "dart_annual_usd_per_mw_yr": 73106.56,
+        "dart_sharpe": 10.13,
+        "dart_max_dd_usd": 1486.92,
+        "dart_stay_put_pct": 27.6,
+        "dart_usd_per_mwh_traded": 11.53,
+        "dart_by_year": {
+          "2022": 145149.93,
+          "2023": 39378.61,
+          "2024": 33380.21,
+          "2025": 68458.65
+        },
+        "dart_vt_by_year": {
+          "2022": 368781.76,
+          "2023": 210649.47,
+          "2024": 223070.58,
+          "2025": 289727.99
+        },
+        "outliers_rejected": 319
+      },
+      "huber_158b": {
+        "calib_2021_cfg": {
+          "lr": 0.07,
+          "hurdle": 1.0
+        },
+        "oos_hours": 34314,
+        "bess_total_oos_usd_per_mw": 56102.45,
+        "bess_annual_usd_per_mw_yr": 14322.36,
+        "bess_sharpe": 3.46,
+        "bess_stay_put_pct": 86.5,
+        "bess_by_year": {
+          "2022": 25082.06,
+          "2023": 4244.5,
+          "2024": 6645.75,
+          "2025": 20130.14
+        },
+        "dart_total_oos_usd_per_mw": 354640.72,
+        "dart_voltarget_oos_usd": 1077551.47,
+        "dart_voltarget_max_dd": 4764.21,
+        "dart_annual_usd_per_mw_yr": 90536.01,
+        "dart_sharpe": 7.24,
+        "dart_max_dd_usd": 1125.81,
+        "dart_stay_put_pct": 26.0,
+        "dart_usd_per_mwh_traded": 13.97,
+        "dart_by_year": {
+          "2022": 179081.29,
+          "2023": 49302.72,
+          "2024": 40199.72,
+          "2025": 86056.99
+        },
+        "dart_vt_by_year": {
+          "2022": 350989.02,
+          "2023": 202295.16,
+          "2024": 239951.03,
+          "2025": 284316.26
+        },
+        "outliers_rejected": 0
+      },
+      "gibbs_mse_158b": {
+        "calib_2021_cfg": {
+          "lr": 0.07,
+          "hurdle": 1.0
+        },
+        "oos_hours": 34314,
+        "bess_total_oos_usd_per_mw": 46254.2,
+        "bess_annual_usd_per_mw_yr": 11808.21,
+        "bess_sharpe": 3.09,
+        "bess_stay_put_pct": 84.2,
+        "bess_by_year": {
+          "2022": 21132.72,
+          "2023": 4084.75,
+          "2024": 3505.38,
+          "2025": 17531.35
+        },
+        "dart_total_oos_usd_per_mw": 361031.12,
+        "dart_voltarget_oos_usd": 1081560.16,
+        "dart_voltarget_max_dd": 4697.12,
+        "dart_annual_usd_per_mw_yr": 92167.41,
+        "dart_sharpe": 7.28,
+        "dart_max_dd_usd": 483.12,
+        "dart_stay_put_pct": 23.1,
+        "dart_usd_per_mwh_traded": 13.68,
+        "dart_by_year": {
+          "2022": 183603.25,
+          "2023": 53074.1,
+          "2024": 39171.15,
+          "2025": 85182.62
+        },
+        "dart_vt_by_year": {
+          "2022": 357004.15,
+          "2023": 211247.57,
+          "2024": 226429.7,
+          "2025": 286878.74
+        },
+        "outliers_rejected": 0
+      },
+      "logloss_158b": {
+        "calib_2021_cfg": {
+          "lr": 0.07,
+          "hurdle": 1.0
+        },
+        "oos_hours": 34314,
+        "bess_total_oos_usd_per_mw": 54984.86,
+        "bess_annual_usd_per_mw_yr": 14037.05,
+        "bess_sharpe": 3.5,
+        "bess_stay_put_pct": 85.7,
+        "bess_by_year": {
+          "2022": 26146.07,
+          "2023": 4545.8,
+          "2024": 4118.12,
+          "2025": 20174.87
+        },
+        "dart_total_oos_usd_per_mw": 341007.18,
+        "dart_voltarget_oos_usd": 1024466.78,
+        "dart_voltarget_max_dd": 4799.6,
+        "dart_annual_usd_per_mw_yr": 87055.51,
+        "dart_sharpe": 6.94,
+        "dart_max_dd_usd": 998.9,
+        "dart_stay_put_pct": 22.1,
+        "dart_usd_per_mwh_traded": 12.76,
+        "dart_by_year": {
+          "2022": 170912.49,
+          "2023": 41254.83,
+          "2024": 40552.5,
+          "2025": 88287.36
+        },
+        "dart_vt_by_year": {
+          "2022": 325135.87,
+          "2023": 183758.78,
+          "2024": 237602.26,
+          "2025": 277969.87
+        },
+        "outliers_rejected": 0
+      },
+      "fp64_kalman_ridge": {
+        "calib_2021_cfg": {
+          "lr": 0.07,
+          "hurdle": 1.0
+        },
+        "oos_hours": 34314,
+        "bess_total_oos_usd_per_mw": 50002.98,
+        "bess_annual_usd_per_mw_yr": 12765.23,
+        "bess_sharpe": 3.34,
+        "bess_stay_put_pct": 84.4,
+        "bess_by_year": {
+          "2022": 21709.48,
+          "2023": 4713.67,
+          "2024": 3933.99,
+          "2025": 19645.83
+        },
+        "dart_total_oos_usd_per_mw": 392209.23,
+        "dart_voltarget_oos_usd": 1177046.3,
+        "dart_voltarget_max_dd": 4678.52,
+        "dart_annual_usd_per_mw_yr": 100126.85,
+        "dart_sharpe": 7.83,
+        "dart_max_dd_usd": 555.18,
+        "dart_stay_put_pct": 21.1,
+        "dart_usd_per_mwh_traded": 14.48,
+        "dart_by_year": {
+          "2022": 194953.45,
+          "2023": 55868.76,
+          "2024": 45646.31,
+          "2025": 95740.71
+        },
+        "dart_vt_by_year": {
+          "2022": 368652.49,
+          "2023": 227631.61,
+          "2024": 265049.94,
+          "2025": 315712.26
+        },
+        "outliers_rejected": 0
+      },
+      "static_da_schedule": {
+        "calib_2021_cfg": {
+          "lr": 0.0,
+          "hurdle": 1.0
+        },
+        "oos_hours": 34314,
+        "bess_total_oos_usd_per_mw": 36365.41,
+        "bess_annual_usd_per_mw_yr": 9283.7,
+        "bess_sharpe": 2.33,
+        "bess_stay_put_pct": 88.2,
+        "bess_by_year": {
+          "2022": 18049.92,
+          "2023": 2981.9,
+          "2024": 3338.19,
+          "2025": 11995.39
+        },
+        "dart_total_oos_usd_per_mw": 0.0,
+        "dart_voltarget_oos_usd": 0.0,
+        "dart_voltarget_max_dd": 0.0,
+        "dart_annual_usd_per_mw_yr": 0.0,
+        "dart_sharpe": 0.0,
+        "dart_max_dd_usd": 0.0,
+        "dart_stay_put_pct": 100.0,
+        "dart_usd_per_mwh_traded": 0.0,
+        "dart_by_year": {
+          "2022": 0.0,
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0
+        },
+        "dart_vt_by_year": {
+          "2022": 0.0,
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0
+        },
+        "outliers_rejected": 0
+      }
+    },
+    "NYISO_NYC": {
+      "droplet_158b": {
+        "calib_2021_cfg": {
+          "lr": 0.07,
+          "hurdle": 1.0
+        },
+        "oos_hours": 34314,
+        "bess_total_oos_usd_per_mw": 56943.46,
+        "bess_annual_usd_per_mw_yr": 14537.06,
+        "bess_sharpe": 3.04,
+        "bess_stay_put_pct": 87.3,
+        "bess_by_year": {
+          "2022": 19421.37,
+          "2023": 1808.43,
+          "2024": 7363.16,
+          "2025": 28350.49
+        },
+        "dart_total_oos_usd_per_mw": 211785.25,
+        "dart_voltarget_oos_usd": 1014709.26,
+        "dart_voltarget_max_dd": 9061.4,
+        "dart_annual_usd_per_mw_yr": 54066.53,
+        "dart_sharpe": 10.68,
+        "dart_max_dd_usd": 1023.0,
+        "dart_stay_put_pct": 30.6,
+        "dart_usd_per_mwh_traded": 8.9,
+        "dart_by_year": {
+          "2022": 100108.84,
+          "2023": 28885.96,
+          "2024": 28828.4,
+          "2025": 53962.05
+        },
+        "dart_vt_by_year": {
+          "2022": 365878.92,
+          "2023": 168735.53,
+          "2024": 202600.3,
+          "2025": 277494.5
+        },
+        "outliers_rejected": 389
+      },
+      "huber_158b": {
+        "calib_2021_cfg": {
+          "lr": 0.07,
+          "hurdle": 1.0
+        },
+        "oos_hours": 34314,
+        "bess_total_oos_usd_per_mw": 52367.8,
+        "bess_annual_usd_per_mw_yr": 13368.94,
+        "bess_sharpe": 2.87,
+        "bess_stay_put_pct": 86.7,
+        "bess_by_year": {
+          "2022": 18139.7,
+          "2023": 3356.23,
+          "2024": 4874.79,
+          "2025": 25997.08
+        },
+        "dart_total_oos_usd_per_mw": 261465.12,
+        "dart_voltarget_oos_usd": 975373.05,
+        "dart_voltarget_max_dd": 6648.22,
+        "dart_annual_usd_per_mw_yr": 66749.27,
+        "dart_sharpe": 6.14,
+        "dart_max_dd_usd": 1551.4,
+        "dart_stay_put_pct": 27.2,
+        "dart_usd_per_mwh_traded": 10.47,
+        "dart_by_year": {
+          "2022": 127955.43,
+          "2023": 34472.36,
+          "2024": 34620.46,
+          "2025": 64416.87
+        },
+        "dart_vt_by_year": {
+          "2022": 348228.34,
+          "2023": 156058.67,
+          "2024": 226532.7,
+          "2025": 244553.33
+        },
+        "outliers_rejected": 0
+      },
+      "gibbs_mse_158b": {
+        "calib_2021_cfg": {
+          "lr": 0.07,
+          "hurdle": 1.0
+        },
+        "oos_hours": 34314,
+        "bess_total_oos_usd_per_mw": 40183.26,
+        "bess_annual_usd_per_mw_yr": 10258.36,
+        "bess_sharpe": 2.62,
+        "bess_stay_put_pct": 83.2,
+        "bess_by_year": {
+          "2022": 14959.47,
+          "2023": 1178.57,
+          "2024": 2673.71,
+          "2025": 21371.51
+        },
+        "dart_total_oos_usd_per_mw": 268863.84,
+        "dart_voltarget_oos_usd": 998709.97,
+        "dart_voltarget_max_dd": 7284.78,
+        "dart_annual_usd_per_mw_yr": 68638.08,
+        "dart_sharpe": 5.94,
+        "dart_max_dd_usd": 1242.2,
+        "dart_stay_put_pct": 21.9,
+        "dart_usd_per_mwh_traded": 10.03,
+        "dart_by_year": {
+          "2022": 128825.71,
+          "2023": 32215.57,
+          "2024": 35993.52,
+          "2025": 71829.04
+        },
+        "dart_vt_by_year": {
+          "2022": 357290.04,
+          "2023": 161030.32,
+          "2024": 227072.55,
+          "2025": 253317.07
+        },
+        "outliers_rejected": 0
+      },
+      "logloss_158b": {
+        "calib_2021_cfg": {
+          "lr": 0.07,
+          "hurdle": 1.0
+        },
+        "oos_hours": 34314,
+        "bess_total_oos_usd_per_mw": 59497.81,
+        "bess_annual_usd_per_mw_yr": 15189.16,
+        "bess_sharpe": 3.43,
+        "bess_stay_put_pct": 85.9,
+        "bess_by_year": {
+          "2022": 19749.16,
+          "2023": 4745.41,
+          "2024": 6739.51,
+          "2025": 28263.72
+        },
+        "dart_total_oos_usd_per_mw": 250891.36,
+        "dart_voltarget_oos_usd": 950655.7,
+        "dart_voltarget_max_dd": 6720.26,
+        "dart_annual_usd_per_mw_yr": 64049.9,
+        "dart_sharpe": 5.63,
+        "dart_max_dd_usd": 3565.46,
+        "dart_stay_put_pct": 23.6,
+        "dart_usd_per_mwh_traded": 9.57,
+        "dart_by_year": {
+          "2022": 119701.69,
+          "2023": 31447.93,
+          "2024": 31885.14,
+          "2025": 67856.61
+        },
+        "dart_vt_by_year": {
+          "2022": 325105.23,
+          "2023": 147102.78,
+          "2024": 211817.38,
+          "2025": 266630.31
+        },
+        "outliers_rejected": 0
+      },
+      "fp64_kalman_ridge": {
+        "calib_2021_cfg": {
+          "lr": 0.07,
+          "hurdle": 1.0
+        },
+        "oos_hours": 34314,
+        "bess_total_oos_usd_per_mw": 49924.24,
+        "bess_annual_usd_per_mw_yr": 12745.13,
+        "bess_sharpe": 3.02,
+        "bess_stay_put_pct": 84.2,
+        "bess_by_year": {
+          "2022": 17672.3,
+          "2023": 2924.35,
+          "2024": 5106.18,
+          "2025": 24221.4
+        },
+        "dart_total_oos_usd_per_mw": 311007.52,
+        "dart_voltarget_oos_usd": 1137741.1,
+        "dart_voltarget_max_dd": 6727.07,
+        "dart_annual_usd_per_mw_yr": 79396.92,
+        "dart_sharpe": 6.81,
+        "dart_max_dd_usd": 970.12,
+        "dart_stay_put_pct": 21.8,
+        "dart_usd_per_mwh_traded": 11.58,
+        "dart_by_year": {
+          "2022": 142896.88,
+          "2023": 40905.18,
+          "2024": 42957.34,
+          "2025": 84248.1
+        },
+        "dart_vt_by_year": {
+          "2022": 389278.99,
+          "2023": 185589.49,
+          "2024": 264164.11,
+          "2025": 298708.51
+        },
+        "outliers_rejected": 0
+      },
+      "static_da_schedule": {
+        "calib_2021_cfg": {
+          "lr": 0.0,
+          "hurdle": 1.0
+        },
+        "oos_hours": 34314,
+        "bess_total_oos_usd_per_mw": 48010.7,
+        "bess_annual_usd_per_mw_yr": 12256.62,
+        "bess_sharpe": 2.61,
+        "bess_stay_put_pct": 88.6,
+        "bess_by_year": {
+          "2022": 18364.35,
+          "2023": 2226.85,
+          "2024": 4519.09,
+          "2025": 22900.4
+        },
+        "dart_total_oos_usd_per_mw": 0.0,
+        "dart_voltarget_oos_usd": 0.0,
+        "dart_voltarget_max_dd": 0.0,
+        "dart_annual_usd_per_mw_yr": 0.0,
+        "dart_sharpe": 0.0,
+        "dart_max_dd_usd": 0.0,
+        "dart_stay_put_pct": 100.0,
+        "dart_usd_per_mwh_traded": 0.0,
+        "dart_by_year": {
+          "2022": 0.0,
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0
+        },
+        "dart_vt_by_year": {
+          "2022": 0.0,
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0
+        },
+        "outliers_rejected": 0
+      }
+    },
+    "NYISO_WEST": {
+      "droplet_158b": {
+        "calib_2021_cfg": {
+          "lr": 0.07,
+          "hurdle": 1.0
+        },
+        "oos_hours": 34314,
+        "bess_total_oos_usd_per_mw": 39168.38,
+        "bess_annual_usd_per_mw_yr": 9999.27,
+        "bess_sharpe": 3.19,
+        "bess_stay_put_pct": 89.7,
+        "bess_by_year": {
+          "2022": 21848.27,
+          "2023": 894.52,
+          "2024": 2970.71,
+          "2025": 13454.87
+        },
+        "dart_total_oos_usd_per_mw": 199877.58,
+        "dart_voltarget_oos_usd": 1118517.95,
+        "dart_voltarget_max_dd": 7980.16,
+        "dart_annual_usd_per_mw_yr": 51026.62,
+        "dart_sharpe": 10.41,
+        "dart_max_dd_usd": 798.02,
+        "dart_stay_put_pct": 31.2,
+        "dart_usd_per_mwh_traded": 8.47,
+        "dart_by_year": {
+          "2022": 94155.91,
+          "2023": 29507.46,
+          "2024": 27718.6,
+          "2025": 48495.61
+        },
+        "dart_vt_by_year": {
+          "2022": 408246.58,
+          "2023": 182677.12,
+          "2024": 227040.07,
+          "2025": 300554.18
+        },
+        "outliers_rejected": 307
+      },
+      "huber_158b": {
+        "calib_2021_cfg": {
+          "lr": 0.07,
+          "hurdle": 1.0
+        },
+        "oos_hours": 34314,
+        "bess_total_oos_usd_per_mw": 41684.79,
+        "bess_annual_usd_per_mw_yr": 10641.69,
+        "bess_sharpe": 2.88,
+        "bess_stay_put_pct": 89.1,
+        "bess_by_year": {
+          "2022": 23588.98,
+          "2023": 1957.54,
+          "2024": 3311.79,
+          "2025": 12826.48
+        },
+        "dart_total_oos_usd_per_mw": 237710.02,
+        "dart_voltarget_oos_usd": 1092912.49,
+        "dart_voltarget_max_dd": 4387.8,
+        "dart_annual_usd_per_mw_yr": 60684.84,
+        "dart_sharpe": 8.06,
+        "dart_max_dd_usd": 539.46,
+        "dart_stay_put_pct": 28.5,
+        "dart_usd_per_mwh_traded": 9.69,
+        "dart_by_year": {
+          "2022": 115143.99,
+          "2023": 34858.03,
+          "2024": 31642.14,
+          "2025": 56065.85
+        },
+        "dart_vt_by_year": {
+          "2022": 392856.58,
+          "2023": 175737.83,
+          "2024": 241918.59,
+          "2025": 282399.49
+        },
+        "outliers_rejected": 0
+      },
+      "gibbs_mse_158b": {
+        "calib_2021_cfg": {
+          "lr": 0.07,
+          "hurdle": 1.0
+        },
+        "oos_hours": 34314,
+        "bess_total_oos_usd_per_mw": 33882.96,
+        "bess_annual_usd_per_mw_yr": 8649.96,
+        "bess_sharpe": 2.53,
+        "bess_stay_put_pct": 86.3,
+        "bess_by_year": {
+          "2022": 21229.64,
+          "2023": 1101.09,
+          "2024": 1848.6,
+          "2025": 9703.62
+        },
+        "dart_total_oos_usd_per_mw": 237050.39,
+        "dart_voltarget_oos_usd": 1071079.63,
+        "dart_voltarget_max_dd": 5199.03,
+        "dart_annual_usd_per_mw_yr": 60516.45,
+        "dart_sharpe": 7.85,
+        "dart_max_dd_usd": 519.9,
+        "dart_stay_put_pct": 25.3,
+        "dart_usd_per_mwh_traded": 9.25,
+        "dart_by_year": {
+          "2022": 112850.73,
+          "2023": 34429.82,
+          "2024": 30029.06,
+          "2025": 59740.79
+        },
+        "dart_vt_by_year": {
+          "2022": 385696.84,
+          "2023": 176601.57,
+          "2024": 226982.55,
+          "2025": 281798.68
+        },
+        "outliers_rejected": 0
+      },
+      "logloss_158b": {
+        "calib_2021_cfg": {
+          "lr": 0.07,
+          "hurdle": 1.0
+        },
+        "oos_hours": 34314,
+        "bess_total_oos_usd_per_mw": 39611.83,
+        "bess_annual_usd_per_mw_yr": 10112.48,
+        "bess_sharpe": 3.31,
+        "bess_stay_put_pct": 89.7,
+        "bess_by_year": {
+          "2022": 21162.03,
+          "2023": 1931.33,
+          "2024": 3592.83,
+          "2025": 12925.65
+        },
+        "dart_total_oos_usd_per_mw": 234781.44,
+        "dart_voltarget_oos_usd": 1088563.95,
+        "dart_voltarget_max_dd": 4286.75,
+        "dart_annual_usd_per_mw_yr": 59937.21,
+        "dart_sharpe": 7.82,
+        "dart_max_dd_usd": 428.68,
+        "dart_stay_put_pct": 29.0,
+        "dart_usd_per_mwh_traded": 9.63,
+        "dart_by_year": {
+          "2022": 105598.14,
+          "2023": 35088.76,
+          "2024": 31925.22,
+          "2025": 62169.32
+        },
+        "dart_vt_by_year": {
+          "2022": 375554.31,
+          "2023": 175861.78,
+          "2024": 248535.81,
+          "2025": 288612.06
+        },
+        "outliers_rejected": 0
+      },
+      "fp64_kalman_ridge": {
+        "calib_2021_cfg": {
+          "lr": 0.07,
+          "hurdle": 1.0
+        },
+        "oos_hours": 34314,
+        "bess_total_oos_usd_per_mw": 39557.68,
+        "bess_annual_usd_per_mw_yr": 10098.66,
+        "bess_sharpe": 2.74,
+        "bess_stay_put_pct": 86.8,
+        "bess_by_year": {
+          "2022": 22872.82,
+          "2023": 1742.68,
+          "2024": 2569.62,
+          "2025": 12372.56
+        },
+        "dart_total_oos_usd_per_mw": 270982.96,
+        "dart_voltarget_oos_usd": 1197585.0,
+        "dart_voltarget_max_dd": 4398.89,
+        "dart_annual_usd_per_mw_yr": 69179.07,
+        "dart_sharpe": 8.8,
+        "dart_max_dd_usd": 439.89,
+        "dart_stay_put_pct": 22.9,
+        "dart_usd_per_mwh_traded": 10.25,
+        "dart_by_year": {
+          "2022": 126268.75,
+          "2023": 39214.69,
+          "2024": 35310.93,
+          "2025": 70188.58
+        },
+        "dart_vt_by_year": {
+          "2022": 412275.34,
+          "2023": 199079.37,
+          "2024": 261822.8,
+          "2025": 324407.49
+        },
+        "outliers_rejected": 0
+      },
+      "static_da_schedule": {
+        "calib_2021_cfg": {
+          "lr": 0.0,
+          "hurdle": 1.0
+        },
+        "oos_hours": 34314,
+        "bess_total_oos_usd_per_mw": 20627.06,
+        "bess_annual_usd_per_mw_yr": 5265.87,
+        "bess_sharpe": 2.14,
+        "bess_stay_put_pct": 92.0,
+        "bess_by_year": {
+          "2022": 11093.92,
+          "2023": 947.33,
+          "2024": 1776.17,
+          "2025": 6809.64
+        },
+        "dart_total_oos_usd_per_mw": 0.0,
+        "dart_voltarget_oos_usd": 0.0,
+        "dart_voltarget_max_dd": 0.0,
+        "dart_annual_usd_per_mw_yr": 0.0,
+        "dart_sharpe": 0.0,
+        "dart_max_dd_usd": 0.0,
+        "dart_stay_put_pct": 100.0,
+        "dart_usd_per_mwh_traded": 0.0,
+        "dart_by_year": {
+          "2022": 0.0,
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0
+        },
+        "dart_vt_by_year": {
+          "2022": 0.0,
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0
+        },
+        "outliers_rejected": 0
+      }
+    }
+  },
+  "portfolio_aggregate": {
+    "droplet_158b": {
+      "portfolio_6mw_bess_4yr_usd": 868197.67,
+      "mean_bess_usd_per_mw_yr": 36286.09,
+      "mean_bess_sharpe": 3.4,
+      "portfolio_6mw_dart_4yr_usd": 1371488.27,
+      "portfolio_6mkt_dart_voltarget_usd": 7120507.43,
+      "mean_dart_sharpe": 12.09,
+      "total_dart_max_dd_mean": 1687.9,
+      "total_dart_vt_max_dd_mean": 8197.87
+    },
+    "huber_158b": {
+      "portfolio_6mw_bess_4yr_usd": 849182.6,
+      "mean_bess_usd_per_mw_yr": 35498.36,
+      "mean_bess_sharpe": 3.36,
+      "portfolio_6mw_dart_4yr_usd": 2269538.43,
+      "portfolio_6mkt_dart_voltarget_usd": 6565195.94,
+      "mean_dart_sharpe": 6.64,
+      "total_dart_max_dd_mean": 3201.91,
+      "total_dart_vt_max_dd_mean": 10381.48
+    },
+    "gibbs_mse_158b": {
+      "portfolio_6mw_bess_4yr_usd": 736875.18,
+      "mean_bess_usd_per_mw_yr": 30794.55,
+      "mean_bess_sharpe": 3.05,
+      "portfolio_6mw_dart_4yr_usd": 2370287.72,
+      "portfolio_6mkt_dart_voltarget_usd": 6639884.13,
+      "mean_dart_sharpe": 6.3,
+      "total_dart_max_dd_mean": 3658.88,
+      "total_dart_vt_max_dd_mean": 5841.41
+    },
+    "logloss_158b": {
+      "portfolio_6mw_bess_4yr_usd": 845247.5,
+      "mean_bess_usd_per_mw_yr": 35338.06,
+      "mean_bess_sharpe": 3.53,
+      "portfolio_6mw_dart_4yr_usd": 2363470.78,
+      "portfolio_6mkt_dart_voltarget_usd": 6474509.89,
+      "mean_dart_sharpe": 6.21,
+      "total_dart_max_dd_mean": 2383.88,
+      "total_dart_vt_max_dd_mean": 4490.4
+    },
+    "fp64_kalman_ridge": {
+      "portfolio_6mw_bess_4yr_usd": 743456.32,
+      "mean_bess_usd_per_mw_yr": 31085.96,
+      "mean_bess_sharpe": 3.22,
+      "portfolio_6mw_dart_4yr_usd": 2741345.13,
+      "portfolio_6mkt_dart_voltarget_usd": 7373616.55,
+      "mean_dart_sharpe": 7.0,
+      "total_dart_max_dd_mean": 2168.41,
+      "total_dart_vt_max_dd_mean": 4451.26
+    },
+    "static_da_schedule": {
+      "portfolio_6mw_bess_4yr_usd": 687667.01,
+      "mean_bess_usd_per_mw_yr": 28731.51,
+      "mean_bess_sharpe": 2.81,
+      "portfolio_6mw_dart_4yr_usd": 0.0,
+      "portfolio_6mkt_dart_voltarget_usd": 0.0,
+      "mean_dart_sharpe": 0.0,
+      "total_dart_max_dd_mean": 0.0,
+      "total_dart_vt_max_dd_mean": 0.0
+    }
+  },
+  "paired_24_market_years": {
+    "huber_158b": {
+      "bess_wins_24": 14,
+      "bess_wilcoxon_p": 0.09375065565109253,
+      "dart_vt_wins_24": 19,
+      "dart_vt_wilcoxon_p": 0.0019503235816955566
+    },
+    "gibbs_mse_158b": {
+      "bess_wins_24": 22,
+      "bess_wilcoxon_p": 1.1324882507324219e-06,
+      "dart_vt_wins_24": 18,
+      "dart_vt_wilcoxon_p": 0.00216752290725708
+    },
+    "logloss_158b": {
+      "bess_wins_24": 14,
+      "bess_wilcoxon_p": 0.2194652557373047,
+      "dart_vt_wins_24": 19,
+      "dart_vt_wilcoxon_p": 0.00028377771377563477
+    },
+    "fp64_kalman_ridge": {
+      "bess_wins_24": 19,
+      "bess_wilcoxon_p": 8.7738037109375e-05,
+      "dart_vt_wins_24": 8,
+      "dart_vt_wilcoxon_p": 0.9463087320327759
+    },
+    "static_da_schedule": {
+      "bess_wins_24": 21,
+      "bess_wilcoxon_p": 8.344650268554688e-07,
+      "dart_vt_wins_24": 24,
+      "dart_vt_wilcoxon_p": 0.0
+    }
+  },
+  "wall_sec": 118.45
+}

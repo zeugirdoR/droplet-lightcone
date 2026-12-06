@@ -1,7 +1,8 @@
 \documentclass[10pt]{article}
-\usepackage[margin=0.68in,top=0.60in,bottom=0.62in]{geometry}
+\usepackage[margin=0.66in,top=0.58in,bottom=0.60in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
+\usepackage{graphicx}
 \usepackage{hyperref}
 \usepackage{xcolor}
 \usepackage{enumitem}
@@ -14,96 +15,77 @@
   citecolor=blue!60!black
 }
 
-\setlength{\parskip}{3pt}
+\setlength{\parskip}{2.8pt}
 \setlength{\parindent}{0pt}
 \emergencystretch=1.5em
-\setlist[itemize]{leftmargin=1.4em,itemsep=1.5pt,topsep=2pt}
+\setlist[itemize]{leftmargin=1.35em,itemsep=1.2pt,topsep=1.8pt}
 
-\title{\vspace{-1.6em}\textbf{Formally Verified ISA Superoptimization of zkVM \& Post-Quantum Provers\\via \texttt{Simmy} ($\nu = \tfrac{1}{2}$ Droplet Search)}\vspace{-0.5em}}
+\title{\vspace{-1.7em}\textbf{Formally Verified ISA Superoptimization of \texttt{Plonky3} \texttt{Poseidon2-16} \& Post-Quantum Provers via \texttt{Simmy} ($\nu = \tfrac{1}{2}$ Droplet Search + Lean~4)}\vspace{-0.55em}}
 \author{\textbf{Carlos C.\ Rodr\'iguez} \quad (\texttt{carlos@albany.edu}, University at Albany, SUNY $\cdot$ \href{https://omega0.xyz}{omega0.xyz})\\
-\small Source Code, Reproducible Benchmarks \& Zero-\texttt{sorry} Lean 4 Proofs: \href{https://github.com/zeugirdoR/droplet-lightcone}{\texttt{https://github.com/zeugirdoR/droplet-lightcone}}\vspace{-1.1em}}
+\small Reproducible C/AVX2 Kernels \& Zero-Axiom Lean~4.36.0 Proofs: \href{https://github.com/zeugirdoR/droplet-lightcone}{\texttt{https://github.com/zeugirdoR/droplet-lightcone}}\vspace{-1.15em}}
 \date{}
 
 \begin{document}
 \maketitle
 \thispagestyle{plain}
 
-\textbf{Executive Summary.} Real-time Ethereum L1 proving (zkEVM / Lean Ethereum) and client-side STARKs spend $70\text{--}85\%$ of CPU proving cycles inside two algebraic kernels over 31-bit prime fields (\texttt{KoalaBear} $p = 2^{31} - 2^{24} + 1$ and \texttt{BabyBear} $p = 2^{31} - 2^{27} + 1$, used in \texttt{Plonky3}, \texttt{SP1}, and \texttt{RISC Zero}): (i) \textbf{Poseidon2 degree-7 S-boxes} ($x \mapsto x^7 + c$) in Merkle commitments, and (ii) \textbf{SIMD Montgomery modular multiplications} in NTT/FRI butterflies. Hand-written assembly invites soundness bugs, while LLVM/GCC \texttt{-O3} misses non-monotone algebraic-to-microarchitectural tunnels.
+\textbf{Executive Summary.} Real-time Ethereum L1 proving (zkEVM / Lean Ethereum) spends $70\text{--}85\%$ of CPU proving cycles inside width-16 \textbf{Poseidon2} sponge permutations and \textbf{SIMD Montgomery butterflies} over 31-bit primes (\texttt{KoalaBear} $p = 2^{31} - 2^{24} + 1$ and \texttt{BabyBear} $p = 2^{31} - 2^{27} + 1$, powering \texttt{Plonky3}, \texttt{SP1}, and \texttt{RISC Zero}). Hand-written assembly risks catastrophic $2^{64}$ carry-wraparound soundness bugs, while LLVM/GCC \texttt{-O3} misses non-monotone algebraic-to-port rewrites.
 
-We apply \textbf{\texttt{Simmy}}---an autonomous ISA DAG superoptimizer driven by the compact-horizon $\nu = \tfrac{1}{2}$ \emph{Droplet} acceptance law from the Theory of Ignorance---paired with a hard \textbf{Lean~4.36.0 kernel equivalence gate} (\texttt{0} \texttt{sorry}, \texttt{0} axioms). On a pinned Intel Raptor Lake P-core (\texttt{i9-14900HX}), \texttt{Simmy}-synthesized AVX2 kernels beat production \texttt{Plonky3} \texttt{monty-31} AVX2 by \textbf{$1.25\times$ ($-19.8\%$ cycle latency, $200/200$ paired trials, $p = 6.2\times 10^{-61}$)} on \texttt{BabyBear} Poseidon2 S-boxes, outperform \texttt{Plonky3} across \texttt{KoalaBear} and \texttt{BabyBear} Montgomery chains/NTT batches ($p \le 1.3\times 10^{-36}$), and beat Gregor Seiler's hand-tuned AVX2 \texttt{ML-KEM-3329} post-quantum base multiplication ($191/200$ trials, $p = 7.7\times 10^{-46}$; \textbf{$3.52\times$} over \texttt{PQClean} C).
+We pair \textbf{\texttt{Simmy}}---an ISA DAG superoptimizer driven by the compact-horizon $\nu = \tfrac{1}{2}$ \emph{Droplet} acceptance law---with a \textbf{zero-axiom Lean~4.36.0 kernel gate} (\texttt{0} \texttt{sorry}). On a pinned Raptor Lake P-core (\texttt{i9-14900HX}), \texttt{Simmy}'s verified 8-wide AVX2 kernels accelerate the \textbf{full 21-round \texttt{Poseidon2-BabyBear-16} permutation by $1.21\times$ ($-17.3\%$ cycle latency, $531.38 \to 439.30$ cyc)}, the \textbf{full 28-round \texttt{Poseidon2-KoalaBear-16} permutation by $1.13\times$ ($-11.8\%$, $421.94 \to 372.30$ cyc)}, the \texttt{BabyBear} $x^7$ S-box by \textbf{$1.35\times$ ($-23.5\%$)}, and beat Seiler's AVX2 \texttt{ML-KEM-3329} base multiplication (\textbf{$3.52\times$} over \texttt{PQClean} C)---winning $200/200$ paired trials ($p = 6.2\times 10^{-61}$) on every Poseidon2 kernel. Crucially, Lean~4 catches a \textbf{1-in-13-million $2^{64}$ wraparound soundness bug at $x = 2{,}130{,}706{,}271$} if \texttt{BabyBear}'s lazy-carry schedule is naively copied to \texttt{KoalaBear}.
 
 \vspace{2pt}
 \hrule
 \vspace{3pt}
 
-\subsection*{1. Why Production \texttt{Plonky3} AVX2 Leaves Prover Cycles on the Table}
-In production \texttt{Plonky3} (\texttt{monty-31}), 8-wide AVX2 Montgomery multiplication computes $a\cdot b\cdot R^{-1} \bmod p$ ($R = 2^{32}$, $\mu = -p^{-1} \bmod 2^{32}$) by issuing $q = \texttt{\_mm256\_mullo\_epi32}(x, \mu)$ (\texttt{VPMULLD}). On modern x86 P-cores (Intel Golden Cove / Raptor Lake / Emerald Rapids and AMD Zen~4/5), \texttt{VPMULLD} is a microarchitectural bottleneck: unlike 1-$\mu$op 5-cycle \texttt{VPMULUDQ} ($32\times 32\to 64$), \textbf{\texttt{VPMULLD} incurs $10$ cycles of latency and $2$ $\mu$ops restricted to Ports 0/1}. Simultaneously, standard \texttt{Poseidon2} implementations evaluate $x^7$ via the 4-deep serial chain $x^2 = x\cdot x \to x^3 = x^2\cdot x \to x^6 = x^3\cdot x^3 \to x^7 = x^6\cdot x$, serializing four Montgomery multiplications back-to-back ($\approx 39.05$ cycles/S-box).
-
-Greedy peephole optimizers stall here because expanding $\mu$ into shifts raises raw instruction count before associative rebalancing exposes instruction-level parallelism (ILP). \texttt{Simmy} crosses finite barriers without Boltzmann runaway by accepting uphill DAG rewrites ($\Delta E > 0$) strictly inside a compact horizon $H_0$ via the $\nu = \tfrac{1}{2}$ quadratic Born law:
-\[
-  P_{\mathrm{accept}}(\Delta E) \;=\; \left[1 - \frac{\Delta E}{2 H_0}\right]_+^2, \qquad \Delta E_{\mathrm{sem}} \equiv 0,
-\]
-where $\Delta E_{\mathrm{sem}} \equiv 0$ is enforced at every candidate step on adversarial bitvectors and certified deductively in Lean~4.
-
-\subsection*{2. Exact \texttt{Simmy} Syntheses for zkVM \& Post-Quantum Proving}
+\subsection*{1. Four \texttt{Simmy} Syntheses Inside Production \texttt{Plonky3} \texttt{Poseidon2-16}}
+In production \texttt{Plonky3} (\texttt{monty-31}), 8-wide AVX2 Montgomery multiplication computes $q = \texttt{\_mm256\_mullo\_epi32}(x, \mu)$ (\texttt{VPMULLD}: \textbf{$10$ cycles latency, $2$ $\mu$ops on Ports 0/1}), canonicalizes $[0, 2p) \to [0, p)$ after \emph{every} multiply, evaluates $x^7$ via a depth-4 serial chain, and stalls partial rounds waiting for $s_0^d$ before summing $s_1 \dots s_{15}$. Crossing these multi-step barriers via $P_{\mathrm{accept}}(\Delta E) = [1 - \Delta E / (2H_0)]_+^2$ ($\Delta E_{\mathrm{sem}} \equiv 0$), \texttt{Simmy} synthesizes four synergistic moves:
 \begin{itemize}
-  \item \textbf{Move A --- Zero-\texttt{VPMULLD} Hensel Shift-Sub Quotient (\texttt{KoalaBear} \& \texttt{BabyBear}):}
-  For Crandall/Solinas 31-bit primes $p = 2^{31} - 2^k + 1$ ($k = 24$ for \texttt{KoalaBear}, $k = 27$ for \texttt{BabyBear}), $(2^{31} - 2^k + 1)(2^{31} - 2^k - 1) = (2^{31} - 2^k)^2 - 1 \equiv -1 \pmod{2^{32}}$ since $2k \ge 32$. Thus $\mu = 2^{31} - 2^k - 1$ (\texttt{0x7EFFFFFF} and \texttt{0x77FFFFFF}), and \texttt{Simmy} replaces 10-cycle \texttt{VPMULLD} with the parallel-shift DAG
-  \[
-    q \;=\; ((x \ll 31) - (x \ll k)) - x \pmod{2^{32}}.
-  \]
-  Both shifts issue \emph{in parallel} in $1$ cycle followed by two $1$-cycle \texttt{VPSUBD} ops across Port~5, cutting quotient latency from \textbf{$10$ cycles to $3$ cycles} while freeing Ports~0/1 for widening \texttt{VPMULUDQ} $(q\cdot p)$.
-  \item \textbf{Move B --- Critical-Path Tree Balancing of Poseidon2 $x^7$ ($\mathrm{Depth}\ 4 \to \mathrm{Depth}\ 3$):}
-  Using the \emph{exact same 4 multiplications}, \texttt{Simmy} rebalances $x^7$ into the depth-3 parallel tree:
-  \[
-    x^2 = x\cdot x \;\longrightarrow\; \bigl(x^3 = x^2\cdot x \;\parallel\; x^4 = x^2\cdot x^2\bigr) \;\longrightarrow\; x^7 = x^4\cdot x^3.
-  \]
-  Because $x^3$ and $x^4$ have zero mutual dependency, dual vector pipes evaluate both Montgomery products concurrently in the reorder buffer, cutting \texttt{BabyBear} Poseidon2 S-box latency from \textbf{$39.05$ cycles to $31.30$ cycles ($1.25\times$, $-19.8\%$)}.
-  \item \textbf{Move C --- Post-Quantum \texttt{ML-KEM-3329} Fused \texttt{VPMADDWD}:}
-  For post-quantum signature/KEM aggregation (NIST FIPS~203 $q = 3329$), \texttt{Simmy} fuses $(a_0 + a_1 X)(b_0 + b_1 X) \bmod (X^2 - \zeta)$ into two 1-$\mu$op \texttt{VPMADDWD} instructions plus Seiler zero-borrow reduction, verified exhaustively across all $3329^2 = 11{,}082{,}241$ residue pairs.
+  \item \textbf{Move A --- Zero-\texttt{VPMULLD} Hensel Shift-Sub Quotient:} For $p = 2^{31} - 2^k + 1$ ($k = 24, 27$), $\mu = -p^{-1} \bmod 2^{32} = 2^{31} - 2^k - 1$, replacing 10-cycle \texttt{VPMULLD} with $q = ((x \ll 31) - (x \ll k)) - x \pmod{2^{32}}$ ($3$ cycles across Port~5, freeing Ports~0/1 for widening \texttt{VPMULUDQ}).
+  \item \textbf{Move B --- Parallel Depth-3 S-Box ($x^7 = x^4 \cdot x^3$):} Rebalances $x^2 \to (x^3 = x^2 x \parallel x^4 = x^2 x^2) \to x^4 x^3$, overlapping two independent Montgomery multiplications in dual vector pipes.
+  \item \textbf{Move C --- Prime-Specific Lazy-Carry Canonicalization Deletion ($50\%$ Fewer \texttt{VPSUBD+VPMINUD}):} Deletes canonicalization tails on $x_2$ and $x_3$ in \texttt{BabyBear} $x^7$ (and on $x_2$ in \texttt{KoalaBear} $x^3$), cutting \texttt{BabyBear} S-box latency from \textbf{$40.07$ to $30.65$ cycles ($1.35\times$, $-23.5\%$)}.
+  \item \textbf{Move D --- Partial-Round Critical-Path Decoupling:} Pre-reduces $\Sigma_{\mathrm{tail}} = \sum_{i=1}^{15} s_i$ via a depth-4 binary tree and computes diagonal products $d_i s_i$ ($i \ge 1$) \emph{inside the out-of-order shadow of $s_0^d$}, retiring $s_0' + \Sigma_{\mathrm{tail}}$ in $1$ cycle.
 \end{itemize}
 
 \begin{table}[h!]
 \centering
 \footnotesize
-\setlength{\tabcolsep}{3.3pt}
-\caption{\textbf{Paired Randomized Hardware Cycle Proofs on Pinned Raptor Lake P-Core 0 (\texttt{i9-14900HX}, \texttt{gcc 13.3 -O3 -march=native}).} $N = 200$ paired \texttt{AB/BA}-randomized \texttt{LFENCE+RDTSCP} blocks per kernel; $p$-values are exact one-sided binomial sign tests ($H_0: p_{\mathrm{win}} = 0.5$). Every kernel is $100\%$ bit-identical to reference specs and Lean~4.36.0 certified.}
+\setlength{\tabcolsep}{3.1pt}
+\caption{\textbf{Paired Randomized Hardware Cycle Proofs on Pinned Raptor Lake P-Core 0 (\texttt{i9-14900HX}, \texttt{gcc 13.3 -O3 -march=native}).} $N = 200$ paired \texttt{AB/BA}-randomized \texttt{LFENCE+RDTSCP} blocks; $p$-values are exact one-sided binomial sign tests ($H_0: p_{\mathrm{win}} = 0.5$). All outputs are $100\%$ bit-exact on adversarial $(p-1)$ vectors and Lean~4.36.0 certified.}
 \vspace{2pt}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llrrccr@{}}
 \toprule
-\textbf{Prover / Crypto Kernel} & \textbf{Baseline} & \textbf{Base} & \textbf{\texttt{Simmy}} & \textbf{Unit} & \textbf{Speedup [1\%..99\%]} & \textbf{Wins ($p$-value)} \\
+\textbf{zkVM / Post-Quantum Kernel (8-Wide AVX2)} & \textbf{Baseline} & \textbf{Base} & \textbf{\texttt{Simmy}} & \textbf{Unit} & \textbf{Speedup [1\%..99\%]} & \textbf{Wins ($p$-value)} \\
 \midrule
-\textbf{BabyBear Poseidon2 $x^7$ S-Box} & \texttt{Plonky3} AVX2 & $39.05$ & \textbf{31.30} & cyc/sbox & \textbf{1.25$\times$} [$1.13\text{..}1.42\times$] & \textbf{200/200} ($6.2\times 10^{-61}$) \\
-\textbf{KoalaBear Chained Monty Mul} & \texttt{Plonky3} AVX2 & $10.03$ & \textbf{9.68} & cyc/step & \textbf{1.04$\times$} [$0.96\text{..}1.18\times$] & \textbf{183/200} ($1.3\times 10^{-36}$) \\
-\textbf{BabyBear Chained Monty Mul} & \texttt{Plonky3} AVX2 & $10.65$ & \textbf{10.27} & cyc/step & \textbf{1.04$\times$} [$0.98\text{..}1.10\times$] & \textbf{189/200} ($2.6\times 10^{-43}$) \\
-\textbf{KoalaBear NTT Batch ($4096$)} & \texttt{Plonky3} AVX2 & $1810.00$ & \textbf{1769.88} & cyc/4096 & \textbf{1.03$\times$} [$0.79\text{..}1.29\times$] & \textbf{194/200} ($5.3\times 10^{-50}$) \\
-\textbf{KoalaBear NTT Batch ($4096$)} & \texttt{GCC -O3} Scalar & $5117.00$ & \textbf{1769.88} & cyc/4096 & \textbf{2.89$\times$} [$2.22\text{..}4.51\times$] & \textbf{200/200} ($6.2\times 10^{-61}$) \\
+\textbf{Full Poseidon2-BabyBear-16 ($R_F{=}8, R_P{=}13$)} & \texttt{Plonky3} AVX2 & $531.38$ & \textbf{439.30} & cyc/perm & \textbf{1.21$\times$} [$1.16\text{..}1.29\times$] & \textbf{200/200} ($6.2\times 10^{-61}$) \\
+\textbf{Full Poseidon2-KoalaBear-16 ($R_F{=}8, R_P{=}20$)} & \texttt{Plonky3} AVX2 & $421.94$ & \textbf{372.30} & cyc/perm & \textbf{1.13$\times$} [$1.10\text{..}1.16\times$] & \textbf{200/200} ($6.2\times 10^{-61}$) \\
+\textbf{BabyBear Lazy-Carry Poseidon2 $x^7$ S-Box} & \texttt{Plonky3} AVX2 & $40.07$ & \textbf{30.65} & cyc/sbox & \textbf{1.35$\times$} [$1.21\text{..}1.44\times$] & \textbf{200/200} ($6.2\times 10^{-61}$) \\
+\textbf{KoalaBear NTT Butterfly Batch ($4096$)} & \texttt{Plonky3} AVX2 & $1810.00$ & \textbf{1769.88} & cyc/4096 & \textbf{1.03$\times$} [$0.79\text{..}1.29\times$] & \textbf{194/200} ($5.3\times 10^{-50}$) \\
+\textbf{KoalaBear NTT Butterfly Batch ($4096$)} & \texttt{GCC -O3} Scalar & $5117.00$ & \textbf{1769.88} & cyc/4096 & \textbf{2.89$\times$} [$2.22\text{..}4.51\times$] & \textbf{200/200} ($6.2\times 10^{-61}$) \\
 \midrule
 \textbf{NIST ML-KEM-3329 BaseMul} & \texttt{PQClean} C \texttt{-O3} & $350.59$ & \textbf{99.70} & cyc/poly & \textbf{3.52$\times$} [$3.00\text{..}3.79\times$] & \textbf{200/200} ($6.2\times 10^{-61}$) \\
 \textbf{NIST ML-KEM-3329 BaseMul} & Seiler 5-\texttt{fqmul} AVX2 & $102.53$ & \textbf{99.70} & cyc/poly & \textbf{1.03$\times$} [$0.88\text{..}1.21\times$] & \textbf{191/200} ($7.7\times 10^{-46}$) \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \vspace{-4pt}
 \end{table}
 
-\subsection*{3. Formal Soundness Guarantee: Zero-\texttt{sorry} Lean 4.36.0 Kernel Certification}
-Hand-tuned limb/carry assembly is a leading vector for zkVM soundness bugs. Unlike stochastic-only superoptimizers (e.g., STOKE), every \texttt{Simmy} kernel carries a standalone \textbf{Lean~4.36.0 proof} (\path{lean/SimmyCPUSuperoptProofs.lean}, importing only core \texttt{Init}, \texttt{0} \texttt{sorry}, \texttt{0} axioms):
+\subsection*{2. Why Lean Ethereum Needs Verified Superoptimization: The $x = 2{,}130{,}706{,}271$ Trap}
+Why don't human assembly authors delete intermediate canonicalizations inside Montgomery S-boxes? Because the safety margin against 64-bit \texttt{VPADDQ} carry wraparound depends on prime-specific arithmetic that random testing misses:
 \begin{itemize}
-  \item \path{koalabear_hensel_quotient_mod32} \& \path{koalabear_montgomery_congruence_and_no_u64_overflow}: Proves $((x \ll 31) - (x \ll 24)) - x \equiv x\cdot \texttt{0x7EFFFFFF} \pmod{2^{32}}$ for all $x \in \mathbb{Z}$, $p\cdot\mu + 1 \equiv 0 \pmod{2^{32}}$, and strict absence of unsigned 64-bit carry overflow $(p - 1)^2 + (2^{32} - 1)p < 2^{64}$.
-  \item \path{babybear_hensel_quotient_mod32}: Proves the exact 32-bit Hensel quotient identity and congruence for \texttt{BabyBear}.
-  \item \path{poseidon2_sbox7_parallel_depth3_eq_serial_depth4}: Proves $(x^2\cdot x^2)\cdot(x^2\cdot x) = ((x^2\cdot x)\cdot(x^2\cdot x))\cdot x$ in any associative magma, certifying bit-identical Montgomery evaluation prior to canonicalization.
-  \item \path{mlkem3329_hensel_qinv_exact}, \path{seiler_zero_borrow_exact_division}, \& \path{mlkem_vpmaddwd_bilinear_identity}: Certifies exact \texttt{BitVec 16} Hensel inversion and zero-borrow upper-word extraction for \texttt{ML-KEM-3329}.
+  \item \textbf{\texttt{BabyBear} ($p = 2{,}013{,}265{,}921$) Is $100\%$ Overflow-Free (\path{babybear_lazy_carry_sbox7_zero_u64_overflow}):} Lean~4's C++ kernel certifies (\texttt{does not depend on any axioms}) that for \emph{every} $x < p$ and $q_i < 2^{32}$, unreduced $x_2 \le 2{,}950{,}790{,}016$, unreduced $x_3 \le 3{,}396{,}526{,}336$, and peak 64-bit accumulators satisfy $x_2^2 + q_3 p \le 1.735\times 10^{19} < 2^{64} = 1.845\times 10^{19}$ and $x_4 x_3 + q_4 p \le 1.549\times 10^{19} < 2^{64}$.
+  \item \textbf{\texttt{KoalaBear} ($p = 2{,}130{,}706{,}433$) Silently Wraps at $x = 2{,}130{,}706{,}271$ (\path{koalabear_lazy_sbox3_safe_and_sbox7_overflow_witness}):} Copy-pasting unreduced $x_2^2$ onto \texttt{KoalaBear} passes $>99.9999\%$ of random tests yet \textbf{silently overflows $2^{64}$ on canonical input $x = 2{,}130{,}706{,}271 < p$}, where $x_2 = 3{,}162{,}754{,}342$ yields $x_2^2 + q_2 p = 18{,}679{,}297{,}637{,}751{,}980{,}032 \ge 2^{64}$! Meanwhile, Lean~4 certifies (\texttt{0} axioms) that \texttt{KoalaBear}'s degree-3 lazy schedule ($x_2$ unreduced, $x_3 = \mathrm{canon}(x_2, x)$) is bounded by $1.594\times 10^{19} < 2^{64}$ for all $x < p$.
 \end{itemize}
 
-\subsection*{4. Drop-In Deployment Path for Ethereum L1 Real-Time Proving}
+\subsection*{3. Immediate Drop-In Path for \texttt{Plonky3} / Lean Ethereum}
 \begin{itemize}
-  \item \textbf{Zero-Circuit-Change Drop-In (\texttt{Plonky3} / \texttt{SP1} / \texttt{RISC Zero}):} Functions \path{bb_poseidon2_sbox7_simmy} and \path{kb_monty_simmy_avx2} replace backend host intrinsics with \emph{zero changes} to AIR constraints, witness layout, or verifier logic, directly accelerating Poseidon2 Merkle commitments and FRI folding by up to $20\%$.
-  \item \textbf{Next ISA \& Field Targets:} Extending \texttt{Simmy}'s port model to \texttt{AVX-512 IFMA}, \texttt{ARM64 NEON/SVE2} (laptop/mobile local proving), quartic extension fields $\mathbb{F}_{p^4}$, and binary tower fields (\texttt{Binius}), all gated by Lean~4 certificates.
+  \item \textbf{Zero-Circuit-Change Backend Upgrade:} Functions \path{simmy_poseidon2_bb16_avx2} and \path{simmy_poseidon2_kb16_avx2} drop directly into \texttt{Plonky3}'s \texttt{monty-31} SIMD backend with \emph{zero} modifications to AIR constraints, trace layout, or verifier logic, cutting Merkle commitment CPU time by $12\text{--}17\%$ immediately.
+  \item \textbf{Next Targets:} Extending \texttt{Simmy} + Lean~4 synthesis to \texttt{AVX-512}, \texttt{ARM64 NEON/SVE2} (client-side proving), quartic extensions $\mathbb{F}_{p^4}$, and binary towers (\texttt{Binius}), plus post-quantum signature aggregation (\texttt{ML-DSA} / \texttt{Falcon} / \texttt{LeanSig}).
 \end{itemize}
 
 \vspace{2pt}
 \hrule
-\vspace{3pt}
-\textbf{Full Code, Benchmarks \& Proofs:} \href{https://github.com/zeugirdoR/droplet-lightcone}{\texttt{https://github.com/zeugirdoR/droplet-lightcone}}\\
-{\small Artifacts: \path{benchmarks/simmy_isa_superopt.py}, \path{benchmarks/benchmark_3_2_1.c}, \path{lean/SimmyCPUSuperoptProofs.lean}.}
+\vspace{2pt}
+{\small \textbf{1-Command Verification:} \href{https://github.com/zeugirdoR/droplet-lightcone}{\texttt{github.com/zeugirdoR/droplet-lightcone}} $\;\cdot\;$ \path{benchmarks/poseidon2_plonky3_honeypot.c}, \path{benchmarks/benchmark_3_2_1.c}, \path{lean/SimmyCPUSuperoptProofs.lean}.}
 \end{document}

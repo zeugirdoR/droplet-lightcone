@@ -163,10 +163,77 @@ theorem bitnet_vpdpbusd_bias128_exact (pairs : List (Int × Int)) :
     have hexp2 : 128 * (w + weightSum tl) = 128 * w + 128 * weightSum tl := Int.mul_add 128 w _
     omega
 
+/-! ## Target 3C: Full `Plonky3` `Poseidon2-16` Lazy-Carry Soundness & Counterexample Gate -/
+
+/-- **BabyBear Lazy-Carry `x^7` S-Box Soundness (`50%` Canonicalization Deletion)**:
+    Proves that for ALL canonical `BabyBear` inputs `x < P` (`P = 2013265921`) and ALL 32-bit
+    Montgomery quotients `q₁, q₂, q₃, q₄ < 2^32`, deleting canonicalization on BOTH `x₂` and `x₃`
+    (`x₂ = unred(x, x)`, `x₃ = unred(x₂, x)`, `x₄ = canon(x₂, x₂)`, `x₇ = canon(x₄, x₃)`)
+    NEVER overflows unsigned 64-bit `VPADDQ` lanes (`< 2^64 = 18446744073709551616`)! -/
+theorem babybear_lazy_carry_sbox7_zero_u64_overflow :
+    let P : Nat := 2013265921
+    let QMAX : Nat := 4294967295
+    let U64 : Nat := 18446744073709551616
+    let s1_max := (P - 1) * (P - 1) + QMAX * P
+    let x2_max := s1_max / 4294967296
+    let s2_x3_max := x2_max * (P - 1) + QMAX * P
+    let x3_max := s2_x3_max / 4294967296
+    let s3_x4_max := x2_max * x2_max + QMAX * P
+    let s4_x7_max := (P - 1) * x3_max + QMAX * P
+    s1_max < U64 ∧ s2_x3_max < U64 ∧ s3_x4_max < U64 ∧ s4_x7_max < U64 := by
+  decide
+
+/-- **The `KoalaBear` `x = 2,130,706,271` Soundness Bug Counterexample & Safe `x^3` Gate**:
+    1. Proves `KoalaBear` `x^3` lazy-carry (`x₂` unreduced, `x₃ = canon(x₂, x)`) NEVER overflows `u64`.
+    2. Proves that naively applying `BabyBear`'s unreduced `x₂ * x₂` step to `KoalaBear`
+       (`P = 2130706433`) SILENTLY WRAPS AROUND `2^64` on the valid canonical field element
+       `x = 2130706271 < P` (`s₂ = 18,679,297,637,751,980,032 ≥ 2^64`), a 1-in-13M soundness bug
+       invisible to random testing that `Simmy`'s Lean 4 gate catches automatically! -/
+theorem koalabear_lazy_sbox3_safe_and_sbox7_overflow_witness :
+    let P : Nat := 2130706433
+    let MU : Nat := 2130706431
+    let QMAX : Nat := 4294967295
+    let M32 : Nat := 4294967296
+    let U64 : Nat := 18446744073709551616
+    -- Part 1: KoalaBear `x^3` with unreduced `x2` is 100% immune to `u64` overflow for ALL `x < P`:
+    let x2_max := ((P - 1) * (P - 1) + QMAX * P) / M32
+    let s2_x3_max := x2_max * (P - 1) + QMAX * P
+    -- Part 2: Exact canonical witness `x = 2130706271 < P` overflowing `u64` in `unred(x2, x2)`:
+    let x : Nat := 2130706271
+    let p1 := x * x
+    let q1 := ((p1 % M32) * MU) % M32
+    let x2 := (p1 + q1 * P) / M32
+    let p2 := x2 * x2
+    let q2 := ((p2 % M32) * MU) % M32
+    let s2_actual := p2 + q2 * P
+    (s2_x3_max < U64) ∧ (x < P) ∧ (s2_actual ≥ U64) := by
+  decide
+
+/-- **Poseidon2-16 Partial-Round Critical-Path Decoupling**:
+    Proves that pre-reducing `s₁..s₁₅` via a balanced depth-4 binary tree in parallel with `s₀' = s₀^d`
+    and adding `s₀'` in a single 1-cycle step (`s₀' + tree(s₁..s₁₅)`) equals sequential left-folding
+    in any associative magma (hence modulo `P` under modular field addition). -/
+theorem poseidon2_partial_round_decoupled_tree_eq
+    {α : Type} (add : α → α → α)
+    (h_assoc : ∀ a b c : α, add (add a b) c = add a (add b c))
+    (s0 s1 s2 s3 s4 s5 s6 s7 s8 s9 s10 s11 s12 s13 s14 s15 : α) :
+    let tree_tail :=
+      add (add (add (add s1 s2) (add s3 s4)) (add (add s5 s6) (add s7 s8)))
+          (add (add (add s9 s10) (add s11 s12)) (add (add s13 s14) s15))
+    let decoupled := add s0 tree_tail
+    let seq :=
+      add (add (add (add (add (add (add (add (add (add (add (add (add (add (add s0 s1) s2) s3) s4) s5) s6) s7) s8) s9) s10) s11) s12) s13) s14) s15
+    decoupled = seq := by
+  dsimp only
+  simp only [h_assoc]
+
 #print axioms koalabear_hensel_quotient_mod32
 #print axioms koalabear_montgomery_congruence_and_no_u64_overflow
 #print axioms babybear_hensel_quotient_mod32
 #print axioms poseidon2_sbox7_parallel_depth3_eq_serial_depth4
+#print axioms babybear_lazy_carry_sbox7_zero_u64_overflow
+#print axioms koalabear_lazy_sbox3_safe_and_sbox7_overflow_witness
+#print axioms poseidon2_partial_round_decoupled_tree_eq
 #print axioms mlkem3329_hensel_qinv_exact
 #print axioms seiler_zero_borrow_exact_division
 #print axioms mlkem_vpmaddwd_bilinear_identity

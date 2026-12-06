@@ -5,12 +5,14 @@
 **Authors:** Carlos C. Rodríguez (University at Albany, SUNY — `carlos@math.albany.edu`, [https://omega0.xyz](https://omega0.xyz)) and Antigravity (Google DeepMind)
 
 Companion repository to [`zeugirdoR/TOI-droplet`](https://github.com/zeugirdoR/TOI-droplet) and [`zeugirdoR/epistemic-short-sequence`](https://github.com/zeugirdoR/epistemic-short-sequence). Contains:
-1. **Four Standalone Lean 4.36.0 Kernel Formalizations** ([`lean/EmergentLightcone.lean`](lean/EmergentLightcone.lean), [`lean/QFTWavefunctionalCleanup.lean`](lean/QFTWavefunctionalCleanup.lean), [`lean/SimmyCPUSuperoptProofs.lean`](lean/SimmyCPUSuperoptProofs.lean), and [`lean/TernaryBitnetGeometry.lean`](lean/TernaryBitnetGeometry.lean) — `0` external imports beyond `Init`, `0` `sorry`).
-2. **Three Manuscripts & Technical Briefs** in [`paper/`](paper/):
+1. **Five Standalone Lean 4.36.0 Kernel Formalizations** ([`lean/EmergentLightcone.lean`](lean/EmergentLightcone.lean), [`lean/QFTWavefunctionalCleanup.lean`](lean/QFTWavefunctionalCleanup.lean), [`lean/SimmyCPUSuperoptProofs.lean`](lean/SimmyCPUSuperoptProofs.lean), [`lean/TernaryBitnetGeometry.lean`](lean/TernaryBitnetGeometry.lean), and [`lean/InfoGeoNumberTheory.lean`](lean/InfoGeoNumberTheory.lean) — `0` external imports beyond `Init`, `0` `sorry`).
+2. **Five Manuscripts & Executive Briefs** in [`paper/`](paper/):
+   - [`paper/Simmy_zkVM_Ethereum_Foundation_Brief.pdf`](paper/Simmy_zkVM_Ethereum_Foundation_Brief.pdf) (**2-page Ethereum Foundation / `Plonky3` Honey Pot**: `1.21x` / `-17.3%` faster full 8-wide AVX2 `Poseidon2-BabyBear-16`, `1.13x` / `-11.8%` faster `Poseidon2-KoalaBear-16`, `1.35x` / `-23.5%` faster `BabyBear` `x^7` S-box, `3.52x` `ML-KEM-3329`, plus the zero-axiom Lean 4 proof catching the 1-in-13M `x = 2,130,706,271` `2^64` wraparound soundness trap; companion [`ethresear.ch` post](paper/ethresear_ch_post_Simmy_Lean4_Poseidon2.md)),
+   - [`paper/NYISO_ERCOT_158b_Droplet_BESS_Brief.pdf`](paper/NYISO_ERCOT_158b_Droplet_BESS_Brief.pdf) (**2-page Grid Storage & Spike Prediction Brief**: strict 5-year `2021–2025` walk-forward across `260,676` real `NYISO` & `ERCOT` wholesale hours — `#1` physical `1 MW / 4 MWh` LFP battery net revenue `+26.3%` over Static DA, $p = 8.3\times 10^{-7}$, and `6/6` market sweep in `DART` Sharpe `12.09` vs `6.64` Huber),
    - [`paper/The_Unnormalized_Droplet_Lightcone.pdf`](paper/The_Unnormalized_Droplet_Lightcone.pdf) (16 pages: core theory, QFT clean-up, and Nov–Dec 2026 market backtest),
-   - [`paper/Simmy_zkVM_Ethereum_Foundation_Brief.pdf`](paper/Simmy_zkVM_Ethereum_Foundation_Brief.pdf) (2-page brief on formally verified `Simmy` ISA superoptimization of `KoalaBear`/`BabyBear` zkVM `Poseidon2` & Montgomery provers and `ML-KEM-3329`),
-   - [`paper/The_Information_Geometry_of_Ternary_Bitnets.pdf`](paper/The_Information_Geometry_of_Ternary_Bitnets.pdf) (11 pages: global cube orthogonalization, radical-free volumes, O'Neill curvatures, warping quantization, and `Simmy`-fied forms for `{-1, 0, +1}` BitNets).
-3. **Twelve Reproducible Verification & Hardware Benchmark Suites + Real Nov–Dec 2026 Market Dataset** in [`benchmarks/`](benchmarks/).
+   - [`paper/The_Information_Geometry_of_Ternary_Bitnets.pdf`](paper/The_Information_Geometry_of_Ternary_Bitnets.pdf) (11 pages: global cube orthogonalization, radical-free volumes, O'Neill curvatures, warping quantization, and `Simmy`-fied forms for `{-1, 0, +1}` BitNets),
+   - [`paper/Information_Geometry_Meets_Number_Theory.pdf`](paper/Information_Geometry_Meets_Number_Theory.pdf) (5 pages: Information Metric $\leftrightarrow$ Analytic Number Theory & Weil–Droplet bridge).
+3. **Fifteen Reproducible Verification & Hardware Benchmark Suites** in [`benchmarks/`](benchmarks/) (including [`benchmarks/poseidon2_plonky3_honeypot.c`](benchmarks/poseidon2_plonky3_honeypot.c) and [`benchmarks/benchmark_nyiso_ercot_158b.py`](benchmarks/benchmark_nyiso_ercot_158b.py)).
 
 ---
 
