@@ -1,0 +1,2470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ω₀ · Carlos C. Rodríguez — Portal of Bounded Ignorance, Inference Geometry &amp; Spacetime</title>
+  <meta name="description" content="Research portal of Carlos C. Rodríguez: The Geometric Theory of Ignorance, The Unnormalized Droplet, Emergent Spacetime &amp; Hilbert Action, Simmy MDL Superoptimization, and the omega8008 Archive (1989–2026)." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '\\(', right: '\\)', display: false}]});"></script>
+  <style>
+    :root {
+      --bg-ink: #0b111e;
+      --bg-ink-soft: #131d33;
+      --bg-paper: #fbfaf6;
+      --bg-card: #ffffff;
+      --text-main: #18202c;
+      --text-muted: #526075;
+      --accent-gold: #d49b35;
+      --accent-blue: #1d5b9b;
+      --accent-crimson: #a93226;
+      --accent-emerald: #196f52;
+      --border-subtle: #e3e0d6;
+      --radius: 12px;
+      --shadow: 0 8px 28px rgba(11, 17, 30, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: var(--bg-paper);
+      color: var(--text-main);
+      line-height: 1.62;
+    }
+    h1, h2, h3, .serif {
+      font-family: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+      letter-spacing: -0.01em;
+    }
+    code, pre, .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    a { color: var(--accent-blue); text-decoration: none; transition: color 0.15s ease; }
+    a:hover { color: var(--accent-crimson); text-decoration: underline; }
+
+    /* Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 17, 30, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 0.78rem 1.5rem;
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .brand {
+      color: #ffffff;
+      font-size: 1.15rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+    }
+    .brand:hover { color: var(--accent-gold); text-decoration: none; }
+    .omega-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #d49b35, #b57614);
+      color: #0b111e;
+      font-family: Georgia, serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.35rem;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+    .nav-links a { color: rgba(255, 255, 255, 0.84); text-decoration: none; }
+    .nav-links a:hover { color: var(--accent-gold); }
+
+    /* Hero Header */
+    .hero {
+      background: radial-gradient(circle at 78% 22%, #1d2e52 0%, #0b111e 62%);
+      color: #f6f5f0;
+      padding: 4.5rem 1.5rem 3.8rem;
+      border-bottom: 3px solid var(--accent-gold);
+    }
+    .hero-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2.6rem;
+      align-items: center;
+    }
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; }
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-gold);
+      margin-bottom: 0.85rem;
+      font-weight: 600;
+    }
+    .hero h1 {
+      font-size: clamp(2.05rem, 3.8vw, 3.05rem);
+      line-height: 1.16;
+      margin-bottom: 1.1rem;
+      color: #ffffff;
+    }
+    .hero-lead {
+      font-size: 1.08rem;
+      color: rgba(246, 245, 240, 0.86);
+      margin-bottom: 1.65rem;
+      max-width: 660px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.68rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none !important;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--accent-gold);
+      color: #0b111e;
+    }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+    }
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.15); color: #ffffff; }
+    .aphorism-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(212, 155, 53, 0.35);
+      border-radius: var(--radius);
+      padding: 1.55rem 1.65rem;
+    }
+    .aphorism-quote {
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 1.32rem;
+      color: #ffffff;
+      margin-bottom: 0.7rem;
+    }
+    .aphorism-cite {
+      font-size: 0.84rem;
+      color: rgba(246, 245, 240, 0.72);
+      margin-bottom: 1rem;
+    }
+    .equation-pill {
+      background: rgba(0, 0, 0, 0.32);
+      border-radius: 8px;
+      padding: 0.75rem 0.95rem;
+      font-size: 0.92rem;
+      color: #f8e3b4;
+      overflow-x: auto;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 3.2rem 1.5rem;
+    }
+    .section-header {
+      margin-bottom: 1.9rem;
+    }
+    .section-header h2 {
+      font-size: 1.85rem;
+      color: var(--bg-ink);
+      margin-bottom: 0.4rem;
+    }
+    .section-header p {
+      color: var(--text-muted);
+      max-width: 780px;
+    }
+
+    /* Interactive Spacetime-from-Ignorance Lab */
+    .lab-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.75rem;
+      margin-bottom: 3.4rem;
+    }
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .lab-grid { grid-template-columns: 1fr; }
+    }
+    canvas#coneCanvas {
+      width: 100%;
+      height: auto;
+      background: #0d1526;
+      border-radius: 10px;
+      border: 1px solid #243454;
+      display: block;
+    }
+    .control-group {
+      margin-bottom: 1.1rem;
+    }
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent-blue);
+      cursor: pointer;
+    }
+    .readout-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+      margin-top: 1rem;
+    }
+    .readout-card {
+      background: #f5f3ec;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 0.65rem 0.8rem;
+    }
+    .readout-title {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .readout-val {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--bg-ink);
+      margin-top: 0.15rem;
+    }
+    .status-banner {
+      margin-top: 0.85rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .status-alive { background: #e8f6ef; color: #145a32; border: 1px solid #b7e1cd; }
+    .status-extinct { background: #fdedec; color: #922b21; border: 1px solid #f5b7b1; }
+
+    /* Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 1.45rem;
+      margin-bottom: 3.4rem;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .tag-row {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.75rem;
+    }
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.2rem 0.55rem;
+      border-radius: 99px;
+      background: #eef3f9;
+      color: var(--accent-blue);
+    }
+    .tag-lean { background: #e8f6ef; color: var(--accent-emerald); }
+    .tag-gold { background: #fef5e7; color: #9c640c; }
+    .card h3 {
+      font-size: 1.24rem;
+      margin-bottom: 0.55rem;
+      color: var(--bg-ink);
+    }
+    .card p {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+    .card-links {
+      display: flex;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+      font-size: 0.87rem;
+      font-weight: 600;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* Little Equations Showcase */
+    .theorems-strip {
+      background: var(--bg-ink-soft);
+      color: #f6f5f0;
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin-bottom: 3.4rem;
+    }
+    .theorems-strip h3 {
+      color: var(--accent-gold);
+      font-size: 1.35rem;
+      margin-bottom: 1rem;
+    }
+    .eq-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+    .eq-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 1.2rem 1.5rem;
+      overflow-x: auto;
+    }
+    .eq-box h4 {
+      font-size: 0.92rem;
+      color: #ffffff;
+      margin-bottom: 0.45rem;
+    }
+    .eq-box p {
+      font-size: 0.83rem;
+      color: rgba(246, 245, 240, 0.75);
+      margin-top: 0.45rem;
+    }
+
+    /* Archive Filter & Table */
+    .archive-controls {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.2rem;
+      align-items: center;
+    }
+    .search-input {
+      flex: 1;
+      min-width: 240px;
+      padding: 0.62rem 0.95rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      background: #ffffff;
+    }
+    .filter-btn {
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+    .filter-btn.active {
+      background: var(--bg-ink);
+      color: #ffffff;
+      border-color: var(--bg-ink);
+    }
+    .archive-list {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .archive-item {
+      padding: 1rem 1.35rem;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .archive-item:last-child { border-bottom: none; }
+    .archive-year {
+      font-family: ui-monospace, monospace;
+      font-size: 0.82rem;
+      color: var(--accent-crimson);
+      font-weight: 700;
+      margin-right: 0.6rem;
+    }
+    .archive-title { font-weight: 600; color: var(--bg-ink); }
+    .archive-note { font-size: 0.85rem; color: var(--text-muted); display: block; margin-top: 0.15rem; }
+    .archive-links { display: flex; gap: 0.7rem; font-size: 0.84rem; font-weight: 600; white-space: nowrap; }
+
+    footer {
+      background: var(--bg-ink);
+      color: rgba(246, 245, 240, 0.75);
+      padding: 2.6rem 1.5rem;
+      font-size: 0.88rem;
+      margin-top: 2rem;
+    }
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    footer a { color: var(--accent-gold); }
+
+    /* 1D 9-Coin & 2D Curved Territory Primer */
+    .primer-Canvas {
+      width: 100%;
+      height: auto;
+      background: #0d1526;
+      border-radius: 10px;
+      border: 1px solid #243454;
+      display: block;
+    }
+    .primer-Canvas.clickable {
+      cursor: crosshair;
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+    .preset-btn {
+      padding: 0.36rem 0.72rem;
+      border-radius: 7px;
+      border: 1px solid var(--border-subtle);
+      background: #f5f3ec;
+      color: var(--bg-ink);
+      font-size: 0.79rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+    .preset-btn:hover {
+      background: #ebe6d8;
+      border-color: var(--accent-gold);
+    }
+    .preset-btn.active {
+      background: var(--bg-ink);
+      color: #ffffff;
+      border-color: var(--bg-ink);
+    }
+    .mode-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      background: #f1eee4;
+      padding: 0.3rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 1.2rem;
+    }
+    .mode-tab {
+      padding: 0.48rem 0.95rem;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .mode-tab.active {
+      background: var(--bg-ink);
+      color: #f8e3b4;
+      box-shadow: 0 2px 8px rgba(11, 17, 30, 0.16);
+    }
+    .primer-note-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1rem;
+      margin-top: 1.25rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+    .primer-callout {
+      background: #f8f6ef;
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--accent-blue);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      font-size: 0.86rem;
+      color: var(--text-main);
+    }
+    .primer-callout.gold {
+      border-left-color: var(--accent-gold);
+    }
+    .primer-callout h4 {
+      font-size: 0.9rem;
+      color: var(--bg-ink);
+      margin-bottom: 0.3rem;
+    }
+    .coin-mini-table-wrap {
+      overflow-x: auto;
+      margin-top: 1.05rem;
+    }
+    .coin-mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      text-align: center;
+    }
+    .coin-mini-table th, .coin-mini-table td {
+      padding: 0.36rem 0.45rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .coin-mini-table th {
+      background: #f3f0e6;
+      color: var(--text-muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+    }
+    .coin-mini-table tr.dead-coin {
+      color: #9aa5b4;
+    }
+    .coin-mini-table tr.peak-coin {
+      background: #fef9ec;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a href="#" class="brand">
+        <span class="omega-badge">Ω₀</span>
+        <span>Carlos C. Rodríguez · <span style="font-weight:400;opacity:0.82;">omega0.xyz</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#primer">9-Coin &amp; 2D Primer</a>
+        <a href="#lab">4D Spacetime Lab</a>
+        <a href="#theories">2026 Theories &amp; Lean Proofs</a>
+        <a href="#equations">The Four Bridges</a>
+        <a href="#archive">omega8008 Archive (1986–2025)</a>
+        <a href="#history">MaxEnt History</a>
+        <a href="https://github.com/zeugirdoR" target="_blank" rel="noopener">GitHub @zeugirdoR</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="eyebrow">The Geometric Theory of Ignorance · 1989 → 2026</span>
+        <h1>Spacetime, Causal Horizons, and Computation from Unnormalized Ignorance</h1>
+        <p class="hero-lead">
+          Welcome to the new <strong>Ω₀</strong> research portal—succeeding the original 1993 <code>omega.albany.edu:8008</code> server. Here we explore what happens when finite measures are left <em>unnormalized</em> under bounded surprise: causal lightcones, static horizons, the Einstein–Hilbert curvature cost, zero-multiplication <code>1.58-bit</code> ternary inference, and machine-certified mathematics in Lean&nbsp;4.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#primer">Start Here: 9 Coins &amp; 2D Surfaces</a>
+          <a class="btn btn-outline" href="https://github.com/zeugirdoR/spacetime-from-ignorance/raw/main/paper/Spacetime_From_Ignorance.pdf">Read New Paper (PDF)</a>
+          <a class="btn btn-outline" href="https://github.com/zeugirdoR/spacetime-from-ignorance" target="_blank" rel="noopener">Lean 4 + Simmy Repo</a>
+          <a class="btn btn-outline" href="https://omega0.xyz/omega8008/">Classic omega8008 Directory</a>
+        </div>
+      </div>
+
+      <div class="aphorism-box">
+        <div class="aphorism-quote">“There is no time, only uncertainty.”</div>
+        <div class="aphorism-cite">
+          — <em>Are We Cruising a Hypothesis Space?</em> (<a href="https://arxiv.org/abs/physics/9808009" style="color:#f8e3b4;">arXiv:physics/9808009</a>, Aug 1998) &amp; <em>A Geometric Theory of Ignorance</em> (<a href="https://omega0.xyz/omega8008/ignorance/ignorance03.pdf" style="color:#f8e3b4;">ignorance03.pdf</a>, Jul 2003)
+        </div>
+        <div class="equation-pill">
+          $$\eta^*(x \mid x_0) = \bigl[1 - \beta\nu\,D(x : x_0)\bigr]_+^{1/\nu}, \qquad c_\nu = \sqrt{\frac{1-\nu}{\nu}}$$
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ================================================================== -->
+    <!-- ELEMENTARY 1D & 2D INTERACTIVE PRIMER                              -->
+    <!-- ================================================================== -->
+    <section id="primer">
+      <div class="section-header">
+        <h2>Start Here: From 9 Coins in a Box (\(1\text{D}\)) to Curved Hypothesis Surfaces (\(2\text{D}\))</h2>
+        <p>
+          Before touching four-dimensional Lorentzian geometry, see every mechanism in plain daylight on completely elementary models. The Droplet is a finite plausibility measure <em>on the hypothesis territory \(\mathcal{M}\)</em> (not on raw sample space \(\mathcal{X}\)), embedded on the radius-\(2\) Hellinger sphere via \(\Psi(\theta) = 2\sqrt{p_\theta}\).
+        </p>
+      </div>
+
+      <!-- PART I: 1D 9-COIN TRIVIALIZATION -->
+      <div class="lab-panel">
+        <div class="tag-row" style="margin-bottom:0.55rem;">
+          <span class="tag tag-gold">Part I · 1D Finite Trivialization (\(d = 1,\; R = 0\))</span>
+          <span class="tag">Radius-2 Quarter-Circle \(\Psi(\phi) = (2\cos\phi, 2\sin\phi)\)</span>
+          <span class="tag tag-lean">Horse Saddle \((+, -)\) vs. Gibbs Bowl \((+, +)\)</span>
+        </div>
+        <h3 style="font-size:1.38rem; color:var(--bg-ink); margin-bottom:0.45rem;">Nine Biased Coins on \(\phi \in (0, \pi/2)\): Escort Horizons, \(n \to \infty\) Freezing &amp; Surviving Evidence</h3>
+        <p style="font-size:0.93rem; color:var(--text-muted); margin-bottom:1.1rem; max-width:980px;">
+          Write a coin's probabilities as \(p_\phi(0)=\cos^2\phi\), \(p_\phi(1)=\sin^2\phi\) for \(\phi \in (0, \pi/2)\). On the radius-\(2\) Hellinger circle \(\Psi(\phi) = (2\cos\phi, 2\sin\phi)\), the Information Metric is constant (\(g(\phi)=4\), arc element \(d\Omega_g = 2\,d\phi\), total length \(\pi\)). Slicing \((0^\circ, 90^\circ)\) into \(9\) equal \(10^\circ\) bins (\(\phi_m = 5^\circ, 15^\circ, \dots, 85^\circ\), \(\Delta\Omega = \pi/9 \approx 0.3491\)) lets you check every equation on a napkin—including what happens when a real coin occasionally lands on its <strong>Edge</strong> with probability \(\varepsilon \in [0, 1]\), lifting \(\Psi_{\mathrm{obs}} = (2\sqrt{1-\varepsilon}\cos\phi_{\mathrm{obs}},\, 2\sqrt{1-\varepsilon}\sin\phi_{\mathrm{obs}},\, 2\sqrt{\varepsilon})\) off the model equator.
+        </p>
+
+        <div class="preset-row">
+          <button class="preset-btn active" id="c1PresetBase">9-Coin Napkin Table (\(n=8,\; \varepsilon=0\%\))</button>
+          <button class="preset-btn" id="c1PresetFreeze">\(n \to \infty\) Double Freezing (\(n=110,\; \varepsilon=0\%\))</button>
+          <button class="preset-btn" id="c1PresetOccam">\(3\%\) Edge: Occam \(\to\) Extinction (\(n=40,\; \varepsilon=3\%\))</button>
+          <button class="preset-btn" id="c1PresetDead">Falsified Model (\(n=8,\; \varepsilon=20\%\))</button>
+        </div>
+
+        <div class="lab-grid">
+          <div>
+            <canvas id="c1Canvas" class="primer-Canvas" width="680" height="410"></canvas>
+            <div class="coin-mini-table-wrap">
+              <table class="coin-mini-table">
+                <thead>
+                  <tr>
+                    <th>Coin \(m\)</th>
+                    <th>Angle \(\phi_m\)</th>
+                    <th>Bias \(\theta_m\)</th>
+                    <th>Chord Gap \(D_m\)</th>
+                    <th>Margin \(N_m\)</th>
+                    <th>Escort \(\eta^*_m\)</th>
+                    <th>Naive \((1+\tfrac{n}{2}D_m)^{-2}\)</th>
+                  </tr>
+                </thead>
+                <tbody id="c1TableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <div class="control-group">
+              <div class="control-label">
+                <span>Observed Angle \(\phi_{\mathrm{obs}}\) (Heads/Tails)</span>
+                <span class="mono" id="c1PhiVal">45° (θ = 0.500)</span>
+              </div>
+              <input type="range" id="c1Phi" min="5" max="85" step="1" value="45" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>Sample Size Flips \(n\) (\(\beta = n\))</span>
+                <span class="mono" id="c1NVal">n = 8</span>
+              </div>
+              <input type="range" id="c1N" min="1" max="120" step="1" value="8" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>Off-Model “Edge” Rate \(\varepsilon\)</span>
+                <span class="mono" id="c1EpsVal">0.0%</span>
+              </div>
+              <input type="range" id="c1Eps" min="0" max="30" step="0.5" value="0" />
+            </div>
+
+            <div class="readout-grid">
+              <div class="readout-card">
+                <div class="readout-title">Surviving Evidence \(Z_n(\mathcal{M}_1)\)</div>
+                <div class="readout-val mono" id="c1VolOut">0.750 / π</div>
+              </div>
+              <div class="readout-card">
+                <div class="readout-title">Model Selection (\(\mathcal{M}_1\) vs \(\mathcal{M}_2\))</div>
+                <div class="readout-val mono" id="c1WinnerOut">M₁ wins (2.9×)</div>
+              </div>
+              <div class="readout-card">
+                <div class="readout-title">Droplet Saddle \(\nabla^2 F_{1/2}\)</div>
+                <div class="readout-val mono" id="c1SaddleOut">(+1, −3.51 t²)</div>
+              </div>
+              <div class="readout-card">
+                <div class="readout-title">Gibbs Bowl \(\nabla^2(-\ln t\eta)\)</div>
+                <div class="readout-val mono" id="c1BowlOut">(+1/t², +3.99)</div>
+              </div>
+            </div>
+
+            <div id="c1Status" class="status-banner status-alive">
+              5/9 coins survive inside horizon; extreme coins clipped to exact 0.
+            </div>
+
+            <div class="primer-callout gold" style="margin-top:0.95rem;">
+              <h4>Why Escort Expectation &amp; Why Unnormalized \((t, m)\) Is a Saddle</h4>
+              <p style="margin-bottom:0.4rem;">
+                <strong>1. Escort vs. Naive:</strong> In \(I_{1/2}(\eta:1) = \sum (2\eta_m + 2 - 4\sqrt{\eta_m})\Delta\Omega\), duality pairs \(D_m\) with \(2\sqrt{\eta_m}\), moving \(-\frac{n}{2}D_m\) into the <em>numerator</em> \(\eta^*_m = [1 - \frac{n}{2}D_m]_+^2\). Naive linear \(\sum D_m\eta_m\) traps \(+\frac{n}{2}D_m\) in the denominator \((1 + \frac{n}{2}D_m)^{-2} > 0\), staying positive even if \(100\%\) of flips land on Edge!
+              </p>
+              <p>
+                <strong>2. Horse Saddle \((+, -)\) vs. Cereal Bowl \((+, +)\):</strong> Keeping scale \(t > 0\) free gives \(F_{1/2}(t,m) = \frac{1}{2}t^2 N_m^2\), curving <strong>UP</strong> (\(+1\)) along \(t\) and <strong>DOWN</strong> (\(-\kappa t^2\)) across the coins—a <em>horse saddle</em> whose zero-curvature diagonals are the \(1+1\) lightcone (pinching shut as \(1/\sqrt{n} \to 0\)). Gibbs's \(-\ln(t e^{-nD_m}) = -\ln t + nD_m\) bends both upward into a \((+, +)\) bowl.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PART II: 2D CURVED HYPOTHESIS SURFACES -->
+      <div class="lab-panel">
+        <div class="tag-row" style="margin-bottom:0.55rem;">
+          <span class="tag tag-gold">Part II · 2D Curved Surfaces (\(d = 2,\; R \neq 0\))</span>
+          <span class="tag">Gauss's Theorema Egregium</span>
+          <span class="tag tag-lean">Click Canvas to Launch Trajectory or Move \(\Psi_{\mathrm{obs}}\)</span>
+        </div>
+        <h3 style="font-size:1.38rem; color:var(--bg-ink); margin-bottom:0.45rem;">Where Intrinsic Geometry Wakes Up: Hyperbolic Location–Scale (\(K = -\tfrac{1}{2}\)) &amp; Spherical Simplex (\(K = +\tfrac{1}{4}\))</h3>
+        <p style="font-size:0.93rem; color:var(--text-muted); margin-bottom:0.95rem; max-width:980px;">
+          A \(1\text{D}\) coin arc has zero intrinsic Ricci curvature (\(R_1 \equiv 0\)). In \(2\text{D}\), intrinsic curvature cannot be flattened away—splitting statistical territories into <strong>negative-curvature hyperbolic half-planes</strong> (Gaussian \((\mu,\sigma)\) and Gull's Lighthouse, where \(d\Omega_g \propto \sigma^{-2}d\mu\,d\sigma\) explodes near \(\sigma \to 0\)) and <strong>positive-curvature spheres</strong> (the \(3\)-outcome Tails/Heads/Edge octant \(S^2_+(2)\) whose equator rim holds our \(9\) coins and where \(R_2 = +\tfrac{1}{2}\) activates geometric CIC model selection).
+        </p>
+
+        <div class="mode-tabs">
+          <button class="mode-tab active" id="g2TabHyp">Surface A · Hyperbolic Poincaré Half-Plane \((\mu, \sigma)\) (\(K = -\tfrac{1}{2},\; R = -1\))</button>
+          <button class="mode-tab" id="g2TabSph">Surface B · Spherical 3-Outcome Octant \(S^2_+(2)\) (\(K = +\tfrac{1}{4},\; R = +\tfrac{1}{2}\))</button>
+        </div>
+
+        <div class="lab-grid">
+          <div>
+            <canvas id="g2Canvas" class="primer-Canvas clickable" width="680" height="400"></canvas>
+          </div>
+
+          <div>
+            <!-- Controls dynamically labeled for Surface A vs Surface B -->
+            <div class="preset-row" id="g2PresetsHyp">
+              <button class="preset-btn active" id="g2PreLaser">26σ Narrow Laser (\(\sigma_0 = 0.07\))</button>
+              <button class="preset-btn" id="g2PreShore">50σ Shoreline Crash (\(\sigma_0 = 0.04\))</button>
+              <button class="preset-btn" id="g2PreHigh">Offshore Descent (\(\sigma_0 = 2.10\))</button>
+            </div>
+            <div class="preset-row" id="g2PresetsSph" style="display:none;">
+              <button class="preset-btn active" id="g2PreEquator">On 9-Coin Equator (\(\varepsilon = 0\%\))</button>
+              <button class="preset-btn" id="g2PreDetach">Detaching Cap (\(\varepsilon = 14\%\))</button>
+              <button class="preset-btn" id="g2PreCenter">Symmetric Interior (\(\varepsilon = 33.3\%\))</button>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span id="g2Lbl1">Precision \(\beta\) (Droplet Horizon)</span>
+                <span class="mono" id="g2Val1">3.0</span>
+              </div>
+              <input type="range" id="g2Slider1" min="0.8" max="12.0" step="0.2" value="3.0" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span id="g2Lbl2">Optimizer Step Size \(\eta\) (\(c_{1/2} = 1\))</span>
+                <span class="mono" id="g2Val2">0.65</span>
+              </div>
+              <input type="range" id="g2Slider2" min="0.15" max="1.20" step="0.05" value="0.65" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span id="g2Lbl3">Target Scale \(\hat{\sigma}\) (at \(\hat{\mu} = +1.4\))</span>
+                <span class="mono" id="g2Val3">0.65</span>
+              </div>
+              <input type="range" id="g2Slider3" min="0.25" max="1.40" step="0.05" value="0.65" />
+            </div>
+
+            <div class="readout-grid">
+              <div class="readout-card">
+                <div class="readout-title" id="g2Card1Title">Initial Shock \(|r_0| = |\Delta\mu|/\sigma_0\)</div>
+                <div class="readout-val mono" id="g2Card1Val">45.7 σ</div>
+              </div>
+              <div class="readout-card">
+                <div class="readout-title" id="g2Card2Title">Amari \(c_0 = \infty\) Step-1 \(\sigma_1\)</div>
+                <div class="readout-val mono" id="g2Card2Val">∞ (NaN Blowup!)</div>
+              </div>
+              <div class="readout-card">
+                <div class="readout-title" id="g2Card3Title">Lightcone \(c=1\) Convergence</div>
+                <div class="readout-val mono" id="g2Card3Val">15 steps (semicircle)</div>
+              </div>
+              <div class="readout-card">
+                <div class="readout-title" id="g2Card4Title">Surface Curvature \((K, R)\)</div>
+                <div class="readout-val mono" id="g2Card4Val">K = −1/2, R = −1</div>
+              </div>
+            </div>
+
+            <div id="g2Status" class="status-banner status-alive">
+              Click anywhere on the (μ, σ) half-plane to launch a new trajectory!
+            </div>
+
+            <div class="primer-callout" style="margin-top:0.95rem;" id="g2ExplainBox">
+              <h4>Why \(2\text{D}\) Hyperbolic Geometry Saves Estimation &amp; Optimization</h4>
+              <p>
+                Under \(ds_{\mathrm{Info}}^2 = (d\mu^2 + 2\,d\sigma^2)/\sigma^2\), horizontal steps near \(\sigma \to 0\) cost \(50\times\) more Information distance than widening \(\sigma\). First, the \(2\text{D}\) Hellinger Droplet balloons upward and <strong>amputates an entire strip above \(\sigma = 0\)</strong> (\(D(\mu, 0^+) = 4\)), curing maximum-likelihood \(\sigma \to 0\) overfitting. Second, via \(2\nabla\mathcal{L}^\top G^{-1}\nabla\mathcal{L} = r^4 + 1\), the \((1,2)\) Lightcone Natural Gradient (\(c_{1/2}=1\)) automatically climbs the Poincaré hyperbolic geodesic semicircle instead of blowing \(\sigma_1\) to <code>NaN</code>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE LABORATORY -->
+    <section id="lab">
+      <div class="section-header">
+        <h2>Interactive Laboratory: The Unnormalized \((t, \theta)\) Lightcone &amp; Horizon</h2>
+        <p>
+          Drag the non-extensivity exponent \(\nu\), the out-of-model Empirical Bayes misspecification \(\mathcal{E}_{\mathrm{approx}} = I_\delta(p_{\hat{\theta}} : \bar{q}_{\mathrm{obs}})\), and scalar curvature \(R(x_0)\) to inspect how causal speed \(c_\nu\), static horizon radius, and the Hilbert volume deficit respond in real time.
+        </p>
+      </div>
+
+      <div class="lab-panel">
+        <div class="lab-grid">
+          <div>
+            <canvas id="coneCanvas" width="640" height="390"></canvas>
+          </div>
+          <div>
+            <div class="control-group">
+              <div class="control-label">
+                <span>Escort / Hardness Dial \(\nu\)</span>
+                <span class="mono" id="nuVal">0.50 (Self-Dual Hellinger)</span>
+              </div>
+              <input type="range" id="nuSlider" min="0.05" max="0.98" step="0.01" value="0.50" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>Misspecification Gap \(\beta\nu\,\mathcal{E}_{\mathrm{approx}}\)</span>
+                <span class="mono" id="missVal">0.15</span>
+              </div>
+              <input type="range" id="missSlider" min="0.00" max="1.25" step="0.01" value="0.15" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>Local Scalar Curvature \(R(x_0)\) (\(d=4\))</span>
+                <span class="mono" id="curvVal">+6.0</span>
+              </div>
+              <input type="range" id="curvSlider" min="-12.0" max="18.0" step="0.5" value="6.0" />
+            </div>
+
+            <div class="readout-grid">
+              <div class="readout-card">
+                <div class="readout-title">Causal Speed \(c_\nu\)</div>
+                <div class="readout-val mono" id="speedOut">1.000</div>
+              </div>
+              <div class="readout-card">
+                <div class="readout-title">Peak Clock Lapse \(1 - 2\Phi(\hat{\theta})\)</div>
+                <div class="readout-val mono" id="lapseOut">0.850</div>
+              </div>
+              <div class="readout-card">
+                <div class="readout-title">Active Horizon Radius \(\theta_H\)</div>
+                <div class="readout-val mono" id="radOut">1.304</div>
+              </div>
+              <div class="readout-card">
+                <div class="readout-title">4D Hilbert Coeff \(c_{4,\nu}\)</div>
+                <div class="readout-val mono" id="hilbOut">1 / 60.0 (0.0167)</div>
+              </div>
+            </div>
+
+            <div id="horizonStatus" class="status-banner status-alive">
+              Active Droplet Support: Causal cone open inside static horizon ∂Θ_H.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOUR CORE EQUATIONS -->
+    <section id="equations" class="theorems-strip">
+      <h3>Four Exact Bridges Between Unnormalized Inference and Relativity (Lean 4.36.0 Certified, <code>0 sorry</code>)</h3>
+      <div class="eq-grid">
+        <div class="eq-box">
+          <h4>1. Static Causal Horizon Deformation</h4>
+          <div>$$ds^2 = (1 - 2\Phi_{\mathrm{obs}})d\tau^2 - \frac{12(d\Phi_{\mathrm{obs}})^2}{1 - 2\Phi_{\mathrm{obs}}} - \frac{\beta}{2}d\theta^\top H_{\mathrm{obs}}d\theta$$</div>
+          <p>Conditioning on \(\bar{q}_{\mathrm{obs}} \in \tilde{\mathcal{P}}(\mathcal{X})\) carves a static de Sitter causal horizon around the projection \(\hat{\theta}\) and extinguishes falsified models when \(\beta\nu\mathcal{E}_{\mathrm{approx}} \ge \pi_0^\nu\).</p>
+        </div>
+        <div class="eq-box">
+          <h4>2. \((1, 3)\) Cone Einstein Identity &amp; Milne Vacuum</h4>
+          <div>$$G^{(4)}_{\tilde{t}\tilde{t}} = \frac{{}^{(3)}\!R(\gamma) + 6}{2\tilde{t}^2}, \quad G^{(4)}_{ij} = {}^{(3)}\!G_{ij}(\gamma) - \gamma_{ij}$$</div>
+          <p>Proves that the prior-free \(K = -1\) hyperbolic pseudospheres \(\mathbb{H}^3\) inside the location-scale hypothesis space of <code>physics/9808009</code> satisfy \(G^{(4)}_{\mu\nu} \equiv 0\) identically.</p>
+        </div>
+        <div class="eq-box">
+          <h4>3. On-Shell Droplet Deficit \(\to\) Hilbert Action</h4>
+          <div>$$t_\nu(x_0; g) = V_{d,\nu}r_H^d\!\left[1 - \frac{\nu\,r_H^2\,R(x_0)}{6(d\nu + 2\nu + 2)} + O(r_H^4)\right]$$</div>
+          <p>Minimizing \(\mathcal{A}'\) in \(\tilde{\mathcal{P}}(\Omega)\) cancels all escort powers on-shell, leaving local surviving Droplet mass whose \(O(r_H^2)\) deficit is governed by \(R\sqrt{|g|}\).</p>
+        </div>
+        <div class="eq-box">
+          <h4>4. Conditional \(1 + 3\) Dimension Pincer (<code>ometric.pdf</code> + Droplet + \(\mathrm{STA}\))</h4>
+          <div>$$\begin{aligned}
+            R\bigl(S^d(2)\bigr) - \frac{d^2}{8} = \frac{d(d-2)}{8} > 0 &\iff d \ge 3, \\
+            \frac{2D}{D+4} \in \mathbb{Z} &\iff D = d + 1 = 4, \\
+            I_d^2 = -1 \;\land\; \{\gamma_\mu, I_d\} = 0 &\iff d \equiv 3 \pmod 4
+          \end{aligned}$$</div>
+          <p>While bare TOI inference is valid for every \(d \ge 1\), requiring attractive embedded Hellinger curvature (\(d \ge 3\)), analytic integer-exponent Hellinger minimax recovery (<code>physics/0010063</code>) or Lovelock/UV criticality (\(D = d+1 \le 4\)), and chiral \(\mathrm{STA}\) phase uniquely selects \((d, D) = (3, 4)\).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2026 NEW RESEARCH PILLARS -->
+    <section id="theories">
+      <div class="section-header">
+        <h2>2026 Research Pillars: Bounded Ignorance, Certified Algebra &amp; Real-World Prediction</h2>
+        <p>Every theorem below is paired with standalone zero-<code>sorry</code> Lean 4 kernel proofs, reproducible benchmarks, and an explicit Anti-Kool-Aid audit of assumptions and boundaries.</p>
+      </div>
+
+      <div class="cards-grid">
+        <article class="card">
+          <div>
+            <div class="tag-row">
+              <span class="tag tag-gold">Flagship 2026</span>
+              <span class="tag tag-lean">Lean 4 · 0 sorry</span>
+            </div>
+            <h3>There Is No Time, Only Uncertainty</h3>
+            <p>
+              Co-authored with Antigravity. Walks from the Hellinger–Neveu–Zhu–Rohwer cone \(\tilde{\mathcal{P}}\) and Hestenes's \(\mathrm{STA}\) pseudoscalar \(I^2 = -1\) to the universal \((1,d)\) lightcone, static Empirical Bayes horizons, Milne vacuum, and the Einstein–Hilbert action—including Gauss's <em>Theorema Egregium</em> cancellation on embedded Hellinger submanifolds.
+            </p>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/zeugirdoR/spacetime-from-ignorance/raw/main/paper/Spacetime_From_Ignorance.pdf">Manuscript PDF</a>
+            <a href="https://github.com/zeugirdoR/spacetime-from-ignorance/blob/main/lean/SpacetimeFromIgnorance.lean">Lean 4 Proofs</a>
+            <a href="https://github.com/zeugirdoR/spacetime-from-ignorance">Repository</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="tag-row">
+              <span class="tag">arXiv:2603.13613</span>
+              <span class="tag tag-lean">Real Grid OOS</span>
+            </div>
+            <h3>The Unnormalized Droplet &amp; 1.58-Bit Grid Arbitrage</h3>
+            <p>
+              Replaces unbounded exponential tails with compactly supported Droplets. Deployed in a <code>19-bit</code> zero-multiplication ternary filter across 208,158 out-of-sample market-hours (<code>2022–2025</code> NYISO &amp; ERCOT), ranking <code>#1</code> in LFP battery revenue (<code>+26.3%</code> over Day-Ahead) and achieving <code>12.09</code> mean DART Sharpe.
+            </p>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/zeugirdoR/droplet-lightcone/raw/main/paper/The_Unnormalized_Droplet_Lightcone.pdf">Lightcone Paper (PDF)</a>
+            <a href="https://arxiv.org/abs/2603.13613">arXiv:2603.13613</a>
+            <a href="https://github.com/zeugirdoR/droplet-lightcone">droplet-lightcone Repo</a>
+            <a href="https://github.com/zeugirdoR/droplet-lightcone/raw/main/paper/NYISO_ERCOT_158b_Droplet_BESS_Brief.pdf">NYISO/ERCOT Brief</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="tag-row">
+              <span class="tag">Simmy MDL</span>
+              <span class="tag tag-lean">zkVM &amp; GH200 STA</span>
+            </div>
+            <h3>Simmy Algebraic Superoptimization &amp; Plonky3 Poseidon2</h3>
+            <p>
+              Rissanen two-part MDL annealing engine compressing <code>256/256</code> GPU-discovered Space-Time Algebra theorems certified in Lean 4 on TACC Vista GH200s, and accelerating full 21-round <code>Poseidon2-BabyBear-16</code> AVX2 hashing by <code>1.21x</code> (<code>-17.3%</code> cycles) with a zero-axiom <code>KoalaBear</code> overflow boundary proof.
+            </p>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/zeugirdoR/droplet-lightcone/raw/main/paper/Simmy_zkVM_Ethereum_Foundation_Brief.pdf">zkVM Brief (PDF)</a>
+            <a href="https://github.com/zeugirdoR/droplet-lightcone/blob/main/lean/SimmyCPUSuperoptProofs.lean">Overflow Proof</a>
+            <a href="https://omega0.xyz/omega8008/Sim.pdf">Original Sim (Sage)</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- COMPLETE OMEGA8008 ARCHIVE -->
+    <section id="archive">
+      <div class="section-header">
+        <h2>The <code>omega8008</code> Heritage Archive (1989–2025)</h2>
+        <p>
+          All original papers, MaxEnt lectures, DjVu scans, and notebooks hosted under <a href="https://omega0.xyz/omega8008/">omega0.xyz/omega8008/</a> remain permanently preserved at their exact URLs.
+        </p>
+      </div>
+
+      <div class="archive-controls">
+        <input type="search" id="archiveSearch" class="search-input" placeholder="Search papers by title, year, or topic (e.g. Perelman, Clifford, Bitnets, CIC, Zhu)..." />
+        <button class="filter-btn active" data-cat="all">All</button>
+        <button class="filter-btn" data-cat="ignorance">Ignorance &amp; Priors</button>
+        <button class="filter-btn" data-cat="physics">Physics &amp; Clifford</button>
+        <button class="filter-btn" data-cat="mdl">MDL, Bitnets &amp; Sim</button>
+        <button class="filter-btn" data-cat="teaching">Courses &amp; Classics</button>
+      </div>
+
+      <div class="archive-list" id="archiveList">
+        <div class="archive-item" data-cat="mdl">
+          <div>
+            <span class="archive-year">2024</span>
+            <span class="archive-title">The Quantization of Information Volume &amp; CIC Tokenizer</span>
+            <span class="archive-note">Information volume quantization and discrete compression applications.</span>
+          </div>
+          <div class="archive-links">
+            <a href="https://omega0.xyz/omega8008/halfx.pdf">PDF</a>
+            <a href="https://github.com/zeugirdoR/cic_tokenizer">GitHub</a>
+          </div>
+        </div>
+
+        <div class="archive-item" data-cat="mdl">
+          <div>
+            <span class="archive-year">2018</span>
+            <span class="archive-title">Sim: Simplification by Annealing in Sage</span>
+            <span class="archive-note">Precursor to the Rust + BitNet b1.58 Simmy Rissanen MDL simplifier.</span>
+          </div>
+          <div class="archive-links">
+            <a href="https://omega0.xyz/omega8008/Sim.pdf">Sim.pdf</a>
+            <a href="https://omega0.xyz/omega8008/Sim.sagews">SageWS</a>
+          </div>
+        </div>
+
+        <div class="archive-item" data-cat="ignorance">
+          <div>
+            <span class="archive-year">2015</span>
+            <span class="archive-title">Learning from Data &amp; Prior (with Ricci Curvature Formula for Logistic Regression)</span>
+            <span class="archive-note">Explicit Information-Metric volume and Ricci scalar corrections for statistical learning.</span>
+          </div>
+          <div class="archive-links">
+            <a href="https://omega0.xyz/omega8008/dataprior/dp2.pdf">PDF</a>
+            <a href="https://omega0.xyz/omega8008/sage/ig/ig.sage">ig.sage</a>
+          </div>
+        </div>
+
+        <div class="archive-item" data-cat="ignorance">
+          <div>
+            <span class="archive-year">2010</span>
+            <span class="archive-title">Geometric and Topological Invariants of the Hypothesis Space (MaxEnt 2010)</span>
+            <span class="archive-note">Joint support manifolds, small-σ likelihood pathologies, and topological abstraction sequences.</span>
+          </div>
+          <div class="archive-links">
+            <a href="https://omega0.xyz/omega8008/me010/me010.pdf">PDF</a>
+            <a href="https://omega0.xyz/omega8008/me010/me010.ppt">Slides</a>
+            <a href="https://omega0.xyz/omega8008/maxent010/">Archive</a>
+          </div>
+        </div>
+
+        <div class="archive-item" data-cat="ignorance">
+          <div>
+            <span class="archive-year">2009</span>
+            <span class="archive-title">Beyond Bayes (MaxEnt 2009)</span>
+            <span class="archive-note">Two-part (data, theory) inference on unnormalized cones at the self-dual exponent δ = 1/2.</span>
+          </div>
+          <div class="archive-links">
+            <a href="https://omega0.xyz/omega8008/me09/me09X.pdf">PDF</a>
+          </div>
+        </div>
+
+        <div class="archive-item" data-cat="ignorance">
+          <div>
+            <span class="archive-year">2007</span>
+            <span class="archive-title">Wrong Priors &amp; Skilling's Nests &amp; Antidata</span>
+            <span class="archive-note">MaxEnt 2007 Saratoga Springs investigations on prior robustness and nested volume sampling.</span>
+          </div>
+          <div class="archive-links">
+            <a href="https://omega0.xyz/omega8008/me07/me07.pdf">Wrong Priors</a>
+            <a href="https://omega0.xyz/omega8008/eggs.pdf">Nests</a>
+            <a href="https://omega0.xyz/omega8008/antidata/antidata.pdf">Antidata</a>
+          </div>
+        </div>
+
+        <div class="archive-item" data-cat="mdl">
+          <div>
+            <span class="archive-year">2005</span>
+            <span class="archive-title">The ABC of Model Selection: AIC, BIC, and the New CIC &amp; The Volume of Bitnets</span>
+            <span class="archive-note">Curvature Information Criterion (CIC) and Riemannian volume of binary Bayesian networks.</span>
+          </div>
+          <div class="archive-links">
+            <a href="https://omega0.xyz/omega8008/CIC/me05.pdf">CIC PDF</a>
+            <a href="https://omega0.xyz/omega8008/bitnets/bitnets.pdf">Bitnets PDF</a>
+          </div>
+        </div>
+
+        <div class="archive-item" data-cat="ignorance">
+          <div>
+            <span class="archive-year">2003</span>
+            <span class="archive-title">A Geometric Theory of Ignorance (“it and bit from not!”)</span>
+            <span class="archive-note">Foundational 30-page manuscript: Banach spaces L_{1/δ}, self-adjoint truth conjugation, S₄ curvature complexity, and Perelman's action.</span>
+          </div>
+          <div class="archive-links">
+            <a href="https://omega0.xyz/omega8008/ignorance/ignorance03.pdf">ignorance03.pdf</a>
+            <a href="https://omega0.xyz/omega8008/ignorance/zhu98.pdf">Zhu &amp; Rohwer (1998)</a>
+          </div>
+        </div>
+
+        <div class="archive-item" data-cat="physics">
+          <div>
+            <span class="archive-year">2002</span>
+            <span class="archive-title">Entropic Priors for Bayesian Nets and Mixtures of Gaussians &amp; Optimal Recovery of Local Truth</span>
+            <span class="archive-note">Exact Information-Metric volume elements for Gaussian mixtures and probability-mass data curvature.</span>
+          </div>
+          <div class="archive-links">
+            <a href="https://omega0.xyz/omega8008/ometric.pdf">ometric.pdf</a>
+            <a href="https://arxiv.org/abs/physics/0010063">physics/0010063</a>
+            <a href="https://arxiv.org/abs/physics/0201016">physics/0201016</a>
+          </div>
+        </div>
+
+        <div class="archive-item" data-cat="physics">
+          <div>
+            <span class="archive-year">1998</span>
+            <span class="archive-title">Are We Cruising a Hypothesis Space? &amp; Unreal Probabilities: Partial Truth with Clifford Numbers</span>
+            <span class="archive-note">Hyperbolic pseudosphere foliations, Hestenes Space-Time Algebra spinors, and the Hilbert action conjecture.</span>
+          </div>
+          <div class="archive-links">
+            <a href="https://arxiv.org/abs/physics/9808009">physics/9808009</a>
+            <a href="https://arxiv.org/abs/physics/9808010">physics/9808010</a>
+          </div>
+        </div>
+
+        <div class="archive-item" data-cat="ignorance">
+          <div>
+            <span class="archive-year">1986–96</span>
+            <span class="archive-title">Understanding Ignorance (Seattle MaxEnt), Metrics Induced by the Kullback Number, From Euclid to Entropy &amp; Bayesian Robustness</span>
+            <span class="archive-note">Seattle 1986–87 foundations (consecutive with Rissanen &amp; Skilling), Cambridge 1988 continuous Information Riemannian volume element, and scalar-field priors.</span>
+          </div>
+          <div class="archive-links">
+            <a href="https://omega0.xyz/omega8008/metrics.djvu">metrics.djvu (1989)</a>
+            <a href="https://omega0.xyz/omega8008/entpriors.pdf">Entropic Priors</a>
+            <a href="https://omega0.xyz/omega8008/euclid.pdf">Euclid to Entropy</a>
+            <a href="https://omega0.xyz/omega8008/robust.pdf">Robustness</a>
+          </div>
+        </div>
+
+        <div class="archive-item" data-cat="teaching">
+          <div>
+            <span class="archive-year">Courses</span>
+            <span class="archive-title">Lectures, Jaynes's Probability Book, MCMC, Calculus 3 &amp; Linear Algebra</span>
+            <span class="archive-note">Complete derivations (k-dim Gaussian 0-prior), Vieta's π notebook, and classic teaching notes.</span>
+          </div>
+          <div class="archive-links">
+            <a href="https://omega0.xyz/omega8008/mat565/mat565Lecture.pdf">MAT 565</a>
+            <a href="https://omega0.xyz/omega8008/JaynesBookPdf.html">Jaynes PDF</a>
+            <a href="https://omega0.xyz/omega8008/">Full omega8008</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Historical Epilogue & MaxEnt Gallery -->
+    <section id="history" style="margin-top: 3.4rem;">
+      <div class="section-header">
+        <h2>Historical Epilogue &amp; MaxEnt Archival Gallery (1986–2026)</h2>
+        <p>From Whitney's 1936 manifold theorem and Courant &amp; Robbins's projective hyperbolic plane to scalar-field priors on the Information Riemannian volume \(d\)-form, Seattle (1986), Cambridge (1988), Laramie (1990), Saratoga Springs (2007), and <em>Spacetime from Ignorance</em> (2026).</p>
+      </div>
+
+      <div class="cards-grid">
+        <article class="card">
+          <div>
+            <div class="tag-row">
+              <span class="tag tag-gold">Stony Brook &amp; Columbia</span>
+              <span class="tag">Whitney → Robbins</span>
+            </div>
+            <h3>Herbert Robbins at C.C.R.'s Ph.D. Defense</h3>
+            <a href="figures/hrobbins_phd_defense.jpg" target="_blank" rel="noopener">
+              <img src="figures/hrobbins_phd_defense.jpg" alt="Herbert Robbins at Carlos C. Rodriguez's Ph.D. defense at Columbia" style="width:100%; max-height:270px; object-fit:contain; background:#10192b; border-radius:8px; margin:0.45rem 0 0.75rem; border:1px solid var(--border-subtle);" />
+            </a>
+            <p><strong>Herbert Robbins</strong> (Hassler Whitney's 1938 Harvard Ph.D. student, co-author of <em>What Is Mathematics?</em> with Courant, and founder of Empirical Bayes), extracted from the day of C.C.R.'s Ph.D. defense at Columbia (with the Ph.D. awarded through Stony Brook after mandatory age-70 retirement rules made Robbins emeritus at Columbia).</p>
+          </div>
+          <div class="card-links">
+            <a href="https://omega0.xyz/omega8008/Herb/">omega8008/Herb/</a>
+            <a href="figures/hrobbins_phd_defense.jpg">Full Photo</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="tag-row">
+              <span class="tag tag-gold">Cambridge · Aug 1988</span>
+              <span class="tag">St. John's College</span>
+            </div>
+            <h3>8th MaxEnt Workshop: Continuous Information Volume Element</h3>
+            <a href="figures/maxent1988_cambridge.jpg" target="_blank" rel="noopener">
+              <img src="figures/maxent1988_cambridge.jpg" alt="8th MaxEnt Workshop at St. John's College, Cambridge (August 1-5, 1988)" style="width:100%; border-radius:8px; margin:0.45rem 0 0.75rem; border:1px solid var(--border-subtle);" />
+            </a>
+            <p>Where C.C.R. introduced the continuous Information Riemannian volume element alongside Skilling &amp; Gull's discrete <code>MemSys</code> entropic factor. Official key: <strong>#15 Carlos Rodríguez</strong> (4th row from bottom, far left), <strong>#31 Myron Tribus</strong>, <strong>#39 David Hestenes</strong> (\(\mathrm{STA}\)), <strong>#53 Jacob Bekenstein</strong>, and front row <strong>#71 Gary Erickson</strong>, <strong>#72 Larry Bretthorst</strong>, <strong>#73 Tom Grandy</strong>, <strong>#74 C. Ray Smith</strong>, <strong>#75 Steve Gull</strong>, <strong>#78 John Skilling</strong>, and <strong>#79 Edwin T. Jaynes</strong>.</p>
+          </div>
+          <div class="card-links">
+            <a href="figures/maxent1988_cambridge.jpg">Full Photo</a>
+            <a href="figures/maxent1988_cambridge_key.png">Official Name Key (#1–#88)</a>
+            <a href="https://omega0.xyz/omega8008/metrics.djvu">metrics.djvu</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="tag-row">
+              <span class="tag tag-gold">Laramie · Jul–Aug 1990</span>
+              <span class="tag">Euclid to Entropy</span>
+            </div>
+            <h3>10th MaxEnt Workshop: Projective Cross-Ratios &amp; Hyperbolic Curvature</h3>
+            <a href="figures/maxent1990_laramie.jpg" target="_blank" rel="noopener">
+              <img src="figures/maxent1990_laramie.jpg" alt="10th MaxEnt Workshop at Laramie, Wyoming (1990)" style="width:100%; border-radius:8px; margin:0.45rem 0 0.75rem; border:1px solid var(--border-subtle);" />
+            </a>
+            <p>10th MaxEnt Workshop at the University of Wyoming beneath the Spencer stone frieze, where <em>From Euclid to Entropy</em> connected Courant &amp; Robbins's projective cross-ratios directly to Bayes odds ratios and weight-\(0\) scalar-field priors on curved statistical manifolds.</p>
+          </div>
+          <div class="card-links">
+            <a href="figures/maxent1990_laramie.jpg">Full Photo</a>
+            <a href="https://omega0.xyz/omega8008/euclid.pdf">euclid.pdf</a>
+            <a href="https://omega0.xyz/omega8008/robust.pdf">robust.pdf</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="tag-row">
+              <span class="tag tag-gold">Saratoga Springs · Jul 2007</span>
+              <span class="tag">MaxEnt XXVII</span>
+            </div>
+            <h3>27th MaxEnt Workshop: Information Geometry &amp; Entropic Dynamics</h3>
+            <a href="figures/maxent2007_saratoga.jpg" target="_blank" rel="noopener">
+              <img src="figures/maxent2007_saratoga.jpg" alt="27th MaxEnt Workshop at Saratoga Springs, New York (2007)" style="width:100%; border-radius:8px; margin:0.45rem 0 0.75rem; border:1px solid var(--border-subtle);" />
+            </a>
+            <p>Uniting <strong>Larry Bretthorst</strong>, <strong>Phil Gregory</strong>, <strong>Kevin Knuth</strong>, <strong>John Skilling</strong>, <strong>Ken Hanson</strong>, <strong>Carlos Rodríguez</strong> (3rd row right, dark shirt with badge), <strong>Shun-ichi Amari</strong> (immediately above right of C.C.R.), <strong>Tom Loredo</strong>, and <strong>Ariel Caticha</strong>.</p>
+          </div>
+          <div class="card-links">
+            <a href="figures/maxent2007_saratoga.jpg">Full Photo</a>
+            <a href="https://omega0.xyz/omega8008/ME07dir/me07-group.html">Interactive Map</a>
+            <a href="https://omega0.xyz/omega8008/me07/me07.pdf">me07.pdf</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong>Ω₀ · Carlos C. Rodríguez</strong> · Contact: <a href="mailto:crod569@gmail.com">crod569@gmail.com</a> · <a href="https://github.com/zeugirdoR">github.com/zeugirdoR</a>
+      </div>
+      <div>
+        Static zero-bloat HTML/KaTeX portal · All legacy <a href="https://omega0.xyz/omega8008/">/omega8008/</a> URLs preserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Interactive (t, theta) Lightcone & Horizon Canvas
+    (function () {
+      const canvas = document.getElementById("coneCanvas");
+      const ctx = canvas.getContext("2d");
+      const nuSlider = document.getElementById("nuSlider");
+      const missSlider = document.getElementById("missSlider");
+      const curvSlider = document.getElementById("curvSlider");
+
+      const nuVal = document.getElementById("nuVal");
+      const missVal = document.getElementById("missVal");
+      const curvVal = document.getElementById("curvVal");
+      const speedOut = document.getElementById("speedOut");
+      const lapseOut = document.getElementById("lapseOut");
+      const radOut = document.getElementById("radOut");
+      const hilbOut = document.getElementById("hilbOut");
+      const statusBox = document.getElementById("horizonStatus");
+
+      function draw() {
+        const nu = parseFloat(nuSlider.value);
+        const miss = parseFloat(missSlider.value);
+        const R = parseFloat(curvSlider.value);
+
+        const cNu = Math.sqrt((1.0 - nu) / nu);
+        const lapse0 = 1.0 - miss;
+        const extinct = lapse0 <= 0.0;
+        const thetaH = extinct ? 0.0 : Math.sqrt(2.0 * lapse0);
+        const denomHilb = 6.0 * (4.0 * nu + 2.0 * nu + 2.0) / nu; // 1 / c_{4,nu}
+        const c4nu = 1.0 / denomHilb;
+
+        let tag = "";
+        if (Math.abs(nu - 0.5) < 0.015) tag = " (Self-Dual Hellinger)";
+        else if (nu < 0.12) tag = " (Near-Gibbs Soft Tail)";
+        else if (nu > 0.90) tag = " (Near-Linear Hard Clip)";
+        nuVal.textContent = nu.toFixed(2) + tag;
+        missVal.textContent = miss.toFixed(2);
+        curvVal.textContent = (R >= 0 ? "+" : "") + R.toFixed(1);
+
+        speedOut.textContent = cNu.toFixed(3);
+        lapseOut.textContent = Math.max(0.0, lapse0).toFixed(3);
+        radOut.textContent = thetaH.toFixed(3);
+        hilbOut.textContent = "1 / " + denomHilb.toFixed(1) + " (" + c4nu.toFixed(4) + ")";
+
+        if (extinct) {
+          statusBox.className = "status-banner status-extinct";
+          statusBox.textContent = "HORIZON EXTINCTION (βν E_approx ≥ π₀^ν): Model falsified beyond budget (η* ≡ 0 everywhere; 2003 linear tail still > 0 in purple).";
+        } else {
+          const deficitPct = (-c4nu * R * 0.25 * 100.0).toFixed(2);
+          statusBox.className = "status-banner status-alive";
+          statusBox.textContent = "Active Droplet Inside ∂Θ_H: Local Hilbert curvature shift at r_H=0.5 is " + (deficitPct >= 0 ? "+" : "") + deficitPct + "% of flat volume.";
+        }
+
+        // Render Canvas: Upper split = (theta, t) spacetime cone; Lower strip = Droplet profile eta*(theta)
+        const W = canvas.width, H = canvas.height;
+        ctx.clearRect(0, 0, W, H);
+
+        const midX = W * 0.5;
+        const coneBaseY = H * 0.62;
+        const scaleX = W / 4.2; // theta in [-2.1, 2.1]
+        const scaleT = (coneBaseY - 24) / 1.8;
+
+        // Grid
+        ctx.strokeStyle = "rgba(255,255,255,0.07)";
+        ctx.lineWidth = 1;
+        for (let gx = -2.0; gx <= 2.01; gx += 0.5) {
+          const px = midX + gx * scaleX;
+          ctx.beginPath(); ctx.moveTo(px, 14); ctx.lineTo(px, H - 18); ctx.stroke();
+        }
+
+        // Amputated exterior shading
+        ctx.fillStyle = "rgba(185, 58, 46, 0.18)";
+        if (extinct) {
+          ctx.fillRect(0, 14, W, coneBaseY - 14);
+        } else {
+          const hxR = midX + thetaH * scaleX;
+          const hxL = midX - thetaH * scaleX;
+          if (hxL > 0) ctx.fillRect(0, 14, hxL, coneBaseY - 14);
+          if (hxR < W) ctx.fillRect(hxR, 14, W - hxR, coneBaseY - 14);
+
+          // Static horizon vertical lines
+          ctx.strokeStyle = "#e74c3c";
+          ctx.setLineDash([6, 4]);
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(hxL, 16); ctx.lineTo(hxL, H - 18);
+          ctx.moveTo(hxR, 16); ctx.lineTo(hxR, H - 18);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+
+        // Lightcone interior: d theta = +- c_nu d t => t = |theta| / c_nu
+        if (!extinct) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(midX - thetaH * scaleX, 14, 2 * thetaH * scaleX, coneBaseY - 14);
+          ctx.clip();
+
+          ctx.fillStyle = "rgba(52, 152, 219, 0.18)";
+          ctx.beginPath();
+          ctx.moveTo(midX, coneBaseY);
+          const maxTheta = 1.8 * cNu;
+          ctx.lineTo(midX - maxTheta * scaleX, coneBaseY - 1.8 * scaleT);
+          ctx.lineTo(midX + maxTheta * scaleX, coneBaseY - 1.8 * scaleT);
+          ctx.closePath();
+          ctx.fill();
+
+          // Milne hyperbolas
+          ctx.strokeStyle = "rgba(93, 173, 226, 0.48)";
+          ctx.setLineDash([4, 4]);
+          ctx.lineWidth = 1.2;
+          [0.45, 0.85, 1.25].forEach(tau0 => {
+            ctx.beginPath();
+            for (let i = -80; i <= 80; i++) {
+              const chi = (i / 80) * 1.35;
+              const tVal = tau0 * Math.cosh(chi);
+              const xVal = tau0 * cNu * Math.sinh(chi);
+              const px = midX + xVal * scaleX;
+              const py = coneBaseY - tVal * scaleT;
+              if (i === -80) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            }
+            ctx.stroke();
+          });
+          ctx.setLineDash([]);
+
+          // Null rays
+          ctx.strokeStyle = "#5dade2";
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.moveTo(midX, coneBaseY);
+          ctx.lineTo(midX - maxTheta * scaleX, coneBaseY - 1.8 * scaleT);
+          ctx.moveTo(midX, coneBaseY);
+          ctx.lineTo(midX + maxTheta * scaleX, coneBaseY - 1.8 * scaleT);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Divider axis
+        ctx.strokeStyle = "rgba(255,255,255,0.35)";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(16, coneBaseY); ctx.lineTo(W - 16, coneBaseY);
+        ctx.stroke();
+
+        // Lower panel: Plausibility profile eta*(theta) (Droplet in gold vs 2003 Student-t tail in purple)
+        const profBaseY = H - 22;
+        const profH = H - coneBaseY - 40;
+
+        // 2003 Linear Student-t tail: (1 + miss + 0.5*theta^2)^(-1/nu)
+        ctx.strokeStyle = "#a569bd";
+        ctx.setLineDash([5, 3]);
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        for (let px = 16; px <= W - 16; px += 2) {
+          const th = (px - midX) / scaleX;
+          const val = Math.pow(1.0 + miss + 0.5 * th * th, -1.0 / nu);
+          const py = profBaseY - val * profH;
+          if (px === 16) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // 2026 Escort Droplet: max(1 - miss - 0.5*theta^2, 0)^(1/nu)
+        ctx.strokeStyle = "#f4d03f";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        for (let px = 16; px <= W - 16; px += 2) {
+          const th = (px - midX) / scaleX;
+          const br = Math.max(0.0, 1.0 - miss - 0.5 * th * th);
+          const val = br > 0.0 ? Math.pow(br, 1.0 / nu) : 0.0;
+          const py = profBaseY - val * profH;
+          if (px === 16) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        // Labels
+        ctx.fillStyle = "rgba(255,255,255,0.82)";
+        ctx.font = "12px ui-monospace, monospace";
+        ctx.fillText("Upper: Unnormalized Cone (t, θ) & Milne K=-1 Slices", 20, 28);
+        ctx.fillStyle = "#f4d03f";
+        ctx.fillText("― Escort Droplet η*(θ)", 20, coneBaseY + 20);
+        ctx.fillStyle = "#c39bd3";
+        ctx.fillText("--- 2003 Student-t Tail", 205, coneBaseY + 20);
+        ctx.fillStyle = "#ec7063";
+        ctx.fillText("-·- Static Horizon ∂Θ_H", 390, coneBaseY + 20);
+      }
+
+      [nuSlider, missSlider, curvSlider].forEach(el => el.addEventListener("input", draw));
+      draw();
+    })();
+
+    // Archive Search & Category Filter
+    (function () {
+      const search = document.getElementById("archiveSearch");
+      const btns = document.querySelectorAll(".filter-btn");
+      const items = document.querySelectorAll(".archive-item");
+      let activeCat = "all";
+
+      function applyFilter() {
+        const q = search.value.trim().toLowerCase();
+        items.forEach(it => {
+          const catMatch = activeCat === "all" || it.dataset.cat === activeCat;
+          const txtMatch = !q || it.textContent.toLowerCase().includes(q);
+          it.style.display = (catMatch && txtMatch) ? "flex" : "none";
+        });
+      }
+
+      search.addEventListener("input", applyFilter);
+      btns.forEach(b => {
+        b.addEventListener("click", () => {
+          btns.forEach(x => x.classList.remove("active"));
+          b.classList.add("active");
+          activeCat = b.dataset.cat;
+          applyFilter();
+        });
+      });
+    })();
+
+    // =========================================================================
+    // PART I: 1D 9-Coin Radius-2 Quarter-Circle Trivialization
+    // =========================================================================
+    (function () {
+      const canvas = document.getElementById("c1Canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const coinsDeg = [5, 15, 25, 35, 45, 55, 65, 75, 85];
+      const dOmega = Math.PI / 9.0; // 2 * (pi / 18) on radius-2 circle
+
+      const sPhi = document.getElementById("c1Phi");
+      const sN = document.getElementById("c1N");
+      const sEps = document.getElementById("c1Eps");
+
+      const vPhi = document.getElementById("c1PhiVal");
+      const vN = document.getElementById("c1NVal");
+      const vEps = document.getElementById("c1EpsVal");
+      const outVol = document.getElementById("c1VolOut");
+      const outWin = document.getElementById("c1WinnerOut");
+      const outSaddle = document.getElementById("c1SaddleOut");
+      const outBowl = document.getElementById("c1BowlOut");
+      const statusBox = document.getElementById("c1Status");
+      const tbody = document.getElementById("c1TableBody");
+
+      const preBase = document.getElementById("c1PresetBase");
+      const preFreeze = document.getElementById("c1PresetFreeze");
+      const preOccam = document.getElementById("c1PresetOccam");
+      const preDead = document.getElementById("c1PresetDead");
+      const allPre = [preBase, preFreeze, preOccam, preDead];
+
+      // Quadrature grids for continuous M1 vs M2 Evidence curves
+      const G1 = 120;
+      const phiG1 = new Float64Array(G1);
+      for (let i = 0; i < G1; i++) phiG1[i] = ((i + 0.5) / G1) * (Math.PI / 2);
+
+      const G2 = 30;
+      const cosA2 = new Float64Array(G2);
+      const sinA2 = new Float64Array(G2);
+      const phiG2 = new Float64Array(G2);
+      for (let i = 0; i < G2; i++) {
+        const a = ((i + 0.5) / G2) * (Math.PI / 2);
+        cosA2[i] = Math.cos(a);
+        sinA2[i] = Math.sin(a);
+        phiG2[i] = ((i + 0.5) / G2) * (Math.PI / 2);
+      }
+
+      function z1Norm(n, phiObs, eps) {
+        const sp = Math.sqrt(Math.max(0, 1 - eps));
+        let s = 0;
+        for (let i = 0; i < G1; i++) {
+          const D = 4 * (1 - sp * Math.cos(phiG1[i] - phiObs));
+          const N = 1 - 0.5 * n * D;
+          if (N > 0) s += N * N;
+        }
+        return s / G1;
+      }
+
+      function z2Norm(n, phiObs, eps) {
+        const sinO = Math.sqrt(Math.max(0, eps));
+        const cosO = Math.sqrt(Math.max(0, 1 - eps));
+        const dA = (Math.PI / 2) / G2;
+        const cosDP = new Float64Array(G2);
+        for (let j = 0; j < G2; j++) cosDP[j] = Math.cos(phiG2[j] - phiObs);
+        let s = 0;
+        for (let i = 0; i < G2; i++) {
+          const cA = cosA2[i] * cosO;
+          const sA = sinA2[i] * sinO;
+          let row = 0;
+          for (let j = 0; j < G2; j++) {
+            const D = 4 * (1 - (cA * cosDP[j] + sA));
+            const N = 1 - 0.5 * n * D;
+            if (N > 0) row += N * N;
+          }
+          s += row * cosA2[i];
+        }
+        return (s * 2 * dA * dA) / Math.PI;
+      }
+
+      let cacheKey = "";
+      const NMAX = 120;
+      const cZ1 = new Float64Array(NMAX + 1);
+      const cZ2 = new Float64Array(NMAX + 1);
+
+      function drawC1() {
+        const phiDeg = parseFloat(sPhi.value);
+        const n = parseInt(sN.value, 10);
+        const epsPct = parseFloat(sEps.value);
+        const eps = epsPct / 100.0;
+        const phiObs = (phiDeg * Math.PI) / 180.0;
+        const sp = Math.sqrt(Math.max(0, 1 - eps));
+
+        const thetaObs = Math.pow(Math.sin(phiObs), 2);
+        vPhi.textContent = phiDeg.toFixed(0) + "° (θ = " + thetaObs.toFixed(3) + ")";
+        vN.textContent = "n = " + n;
+        vEps.textContent = epsPct.toFixed(1) + "%";
+
+        const key = phiDeg.toFixed(1) + "|" + epsPct.toFixed(2);
+        if (key !== cacheKey) {
+          cacheKey = key;
+          for (let k = 1; k <= NMAX; k++) {
+            cZ1[k] = z1Norm(k, phiObs, eps);
+            cZ2[k] = z2Norm(k, phiObs, eps);
+          }
+        }
+
+        const rows = coinsDeg.map((deg, idx) => {
+          const rad = (deg * Math.PI) / 180.0;
+          const theta = Math.pow(Math.sin(rad), 2);
+          const D = 4.0 * (1.0 - sp * Math.cos(rad - phiObs));
+          const N = 1.0 - 0.5 * n * D;
+          const escort = N > 0 ? N * N : 0.0;
+          const naive = 1.0 / Math.pow(1.0 + 0.5 * n * D, 2);
+          return { m: idx + 1, deg, rad, theta, D, N, escort, naive };
+        });
+
+        // Closest interior coin for discrete 2nd-difference Hessian wrt ds = 2*dphi = pi/9
+        let bestIdx = 4;
+        let minD = Infinity;
+        rows.forEach((r, idx) => {
+          if (r.D < minD) { minD = r.D; bestIdx = idx; }
+        });
+        const cIdx = Math.max(1, Math.min(7, bestIdx));
+        const ds = Math.PI / 9.0;
+        const fL = 0.5 * rows[cIdx - 1].escort;
+        const fC = 0.5 * rows[cIdx].escort;
+        const fR = 0.5 * rows[cIdx + 1].escort;
+        const d2Drop = (fR - 2 * fC + fL) / (ds * ds);
+        const gL = n * rows[cIdx - 1].D;
+        const gC = n * rows[cIdx].D;
+        const gR = n * rows[cIdx + 1].D;
+        const d2Gibbs = (gR - 2 * gC + gL) / (ds * ds);
+
+        const vSurv9 = rows.reduce((acc, r) => acc + r.escort * dOmega, 0.0);
+        const nAlive = rows.filter(r => r.escort > 0).length;
+        const z1Cur = cZ1[n];
+        const z2Cur = cZ2[n];
+        const extinct = z1Cur <= 0 && nAlive === 0;
+
+        outVol.textContent = vSurv9.toFixed(3) + " (of π)";
+        if (z1Cur <= 0) {
+          outWin.textContent = "M₂ wins (M₁ = 0!)";
+          outWin.style.color = "#a93226";
+        } else if (z1Cur >= z2Cur) {
+          outWin.textContent = "M₁ wins (" + (z1Cur / Math.max(1e-9, z2Cur)).toFixed(1) + "× Occam)";
+          outWin.style.color = "#1d5b9b";
+        } else {
+          outWin.textContent = "M₂ wins (" + (z2Cur / Math.max(1e-9, z1Cur)).toFixed(1) + "×)";
+          outWin.style.color = "#196f52";
+        }
+
+        const peakFtt = rows[cIdx].escort.toFixed(2);
+        outSaddle.textContent = extinct ? "(0, 0) Extinct" : "(+" + peakFtt + ", " + d2Drop.toFixed(2) + " t²)";
+        outBowl.textContent = "(+1/t², +" + d2Gibbs.toFixed(2) + ")";
+
+        const critEpsPct = ((1.0 - Math.pow(Math.max(0.0, 1.0 - 0.5 / n), 2)) * 100.0).toFixed(1);
+        if (extinct) {
+          statusBox.className = "status-banner status-extinct";
+          statusBox.textContent = "HORIZON EXTINCTION (ε = " + epsPct.toFixed(1) + "% ≥ " + critEpsPct + "%): Escort Droplet = 0 on all 9 coins, while Naive Linear still sums to " + rows.reduce((a, r) => a + r.naive * dOmega, 0).toFixed(3) + "!";
+        } else {
+          statusBox.className = "status-banner status-alive";
+          statusBox.textContent = nAlive + "/9 discrete coins active inside horizon (extinction threshold at n=" + n + " is ε ≥ " + critEpsPct + "%).";
+        }
+
+        // Update compact table
+        tbody.innerHTML = rows.map((r, idx) => {
+          const cls = r.escort <= 0 ? "dead-coin" : (idx === bestIdx ? "peak-coin" : "");
+          return `<tr class="${cls} mono">` +
+            `<td>${r.m}</td>` +
+            `<td>${r.deg}°</td>` +
+            `<td>${r.theta.toFixed(3)}</td>` +
+            `<td>${r.D.toFixed(3)}</td>` +
+            `<td>${r.N >= 0 ? "+" + r.N.toFixed(3) : r.N.toFixed(3)}</td>` +
+            `<td>${r.escort <= 0 ? "0" : r.escort.toFixed(4)}</td>` +
+            `<td>${r.naive.toFixed(4)}</td>` +
+          `</tr>`;
+        }).join("");
+
+        // ---- Draw Canvas (Left: Radius-2 Quarter-Circle; Right-Top: Escort vs Naive; Right-Bottom: Evidence vs n) ----
+        const W = canvas.width, H = canvas.height;
+        ctx.clearRect(0, 0, W, H);
+
+        // Left Panel [0 .. 315]
+        const ox = 44, oy = H - 36;
+        const unit = 112; // radius 2 => 224 px
+        const toX = x => ox + x * unit;
+        const toY = y => oy - y * unit;
+
+        ctx.fillStyle = "rgba(255,255,255,0.86)";
+        ctx.font = "bold 12px ui-monospace, monospace";
+        ctx.textAlign = "left";
+        ctx.fillText("Radius-2 Hellinger Circle Ψ(φ)", 16, 22);
+
+        // Axes
+        ctx.strokeStyle = "rgba(255,255,255,0.18)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(ox, toY(2.22)); ctx.lineTo(ox, oy); ctx.lineTo(toX(2.25), oy);
+        ctx.stroke();
+
+        ctx.fillStyle = "rgba(255,255,255,0.55)";
+        ctx.font = "10px ui-monospace, monospace";
+        ctx.textAlign = "center";
+        ctx.fillText("2 (Tails)", toX(2), oy + 15);
+        ctx.textAlign = "left";
+        ctx.fillText("2 (Heads)", ox + 5, toY(2.12));
+
+        // 2D slice of 3D Horizon Ball ||Psi - Psi_obs||^2 < 4/n
+        const qx = 2.0 * sp * Math.cos(phiObs);
+        const qy = 2.0 * sp * Math.sin(phiObs);
+        const rSliceSq = (4.0 / n) - 4.0 * eps;
+        if (rSliceSq > 0) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(ox, toY(2.3), 2.35 * unit, 2.32 * unit);
+          ctx.clip();
+          ctx.fillStyle = extinct ? "rgba(231, 76, 60, 0.12)" : "rgba(244, 208, 63, 0.14)";
+          ctx.strokeStyle = extinct ? "#e74c3c" : "#f4d03f";
+          ctx.setLineDash([5, 3]);
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.arc(toX(qx), toY(qy), Math.sqrt(rSliceSq) * unit, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Quarter-circle arc of radius 2
+        ctx.strokeStyle = "rgba(255,255,255,0.32)";
+        ctx.lineWidth = 1.8;
+        ctx.setLineDash([]);
+        ctx.beginPath();
+        ctx.arc(ox, oy, 2 * unit, -Math.PI / 2, 0, false);
+        ctx.stroke();
+
+        // Active golden arc segment
+        const cosTh = (1.0 - 2.0 / n) / Math.max(1e-9, sp);
+        if (cosTh < 1.0) {
+          const dMax = cosTh <= -1.0 ? Math.PI : Math.acos(cosTh);
+          const a1 = Math.max(0, phiObs - dMax);
+          const a2 = Math.min(Math.PI / 2, phiObs + dMax);
+          if (a2 > a1) {
+            ctx.fillStyle = "rgba(244, 208, 63, 0.08)";
+            ctx.beginPath();
+            ctx.moveTo(ox, oy);
+            ctx.arc(ox, oy, 2 * unit, -a2, -a1, false);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.strokeStyle = "#f4d03f";
+            ctx.lineWidth = 4.5;
+            ctx.beginPath();
+            ctx.arc(ox, oy, 2 * unit, -a2, -a1, false);
+            ctx.stroke();
+          }
+        }
+
+        // 9 discrete coins
+        rows.forEach(r => {
+          const cx = toX(2 * Math.cos(r.rad));
+          const cy = toY(2 * Math.sin(r.rad));
+          const alive = r.escort > 0;
+          ctx.beginPath();
+          ctx.arc(cx, cy, alive ? 4 + 5.5 * r.escort : 3, 0, Math.PI * 2);
+          ctx.fillStyle = alive ? "#f4d03f" : "#18243c";
+          ctx.strokeStyle = alive ? "#ffffff" : "rgba(255,255,255,0.38)";
+          ctx.lineWidth = 1.3;
+          ctx.fill();
+          ctx.stroke();
+
+          const lx = toX(2.17 * Math.cos(r.rad));
+          const ly = toY(2.17 * Math.sin(r.rad));
+          ctx.fillStyle = alive ? "#f8e3b4" : "rgba(255,255,255,0.42)";
+          ctx.font = alive ? "bold 10px ui-monospace, monospace" : "10px ui-monospace, monospace";
+          ctx.textAlign = "center";
+          ctx.fillText(String(r.m), lx, ly + 3);
+        });
+
+        // Psi_obs marker
+        ctx.beginPath();
+        ctx.arc(toX(qx), toY(qy), 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = extinct ? "#e74c3c" : "#2ecc71";
+        ctx.fill();
+        ctx.font = "10px ui-monospace, monospace";
+        ctx.textAlign = "left";
+        ctx.fillText(eps > 0 ? `Ψ_obs (z=${(2 * Math.sqrt(eps)).toFixed(2)})` : "Ψ_obs", toX(qx) + 6, toY(qy) + 4);
+
+        // Vertical separator
+        ctx.strokeStyle = "rgba(255,255,255,0.12)";
+        ctx.beginPath(); ctx.moveTo(322, 12); ctx.lineTo(322, H - 12); ctx.stroke();
+
+        // ---- Right-Top: Escort Bars vs Naive Curve [x: 356..664, y: 32..182] ----
+        const bx0 = 358, bwPlot = W - bx0 - 16, by0 = 34, bhPlot = 138;
+        const boy = by0 + bhPlot;
+
+        ctx.fillStyle = "rgba(255,255,255,0.86)";
+        ctx.font = "bold 11px ui-monospace, monospace";
+        ctx.textAlign = "left";
+        ctx.fillText("Escort [1−½nD]₊² (gold) vs Naive (purple)", bx0 - 16, 22);
+
+        ctx.strokeStyle = "rgba(255,255,255,0.1)";
+        [0, 0.5, 1.0].forEach(v => {
+          const yy = boy - v * bhPlot;
+          ctx.beginPath(); ctx.moveTo(bx0, yy); ctx.lineTo(bx0 + bwPlot, yy); ctx.stroke();
+          ctx.fillStyle = "rgba(255,255,255,0.45)";
+          ctx.font = "9px ui-monospace, monospace";
+          ctx.textAlign = "right";
+          ctx.fillText(v.toFixed(1), bx0 - 4, yy + 3);
+        });
+
+        const slot = bwPlot / 9.0;
+        rows.forEach((r, i) => {
+          const xc = bx0 + (i + 0.5) * slot;
+          if (r.escort > 0) {
+            ctx.fillStyle = "rgba(244, 208, 63, 0.85)";
+            const barW = slot * 0.56;
+            ctx.fillRect(xc - barW / 2, boy - r.escort * bhPlot, barW, r.escort * bhPlot);
+          } else {
+            ctx.fillStyle = "rgba(255,255,255,0.35)";
+            ctx.font = "9px ui-monospace, monospace";
+            ctx.textAlign = "center";
+            ctx.fillText("0", xc, boy - 2);
+          }
+          ctx.fillStyle = r.escort > 0 ? "#ffffff" : "rgba(255,255,255,0.42)";
+          ctx.font = "9px ui-monospace, monospace";
+          ctx.textAlign = "center";
+          ctx.fillText(String(r.m), xc, boy + 12);
+        });
+
+        // Naive curve
+        ctx.strokeStyle = "#bb8fce";
+        ctx.lineWidth = 1.9;
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        rows.forEach((r, i) => {
+          const xc = bx0 + (i + 0.5) * slot;
+          const yc = boy - r.naive * bhPlot;
+          if (i === 0) ctx.moveTo(xc, yc); else ctx.lineTo(xc, yc);
+        });
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // ---- Right-Bottom: TOI Evidence Z_n/Vol vs n (M1 d=1 vs M2 d=2) [y: 222..374] ----
+        const ey0 = 224, ehPlot = 144, eoy = ey0 + ehPlot;
+        ctx.fillStyle = "rgba(255,255,255,0.86)";
+        ctx.font = "bold 11px ui-monospace, monospace";
+        ctx.textAlign = "left";
+        ctx.fillText("Evidence Z_n/Vol: 1D Coin (gold) vs 2D +Edge (green)", bx0 - 16, 210);
+
+        const lgMin = -3.0, lgMax = 0.0;
+        const eToX = k => bx0 + ((k - 1) / (NMAX - 1)) * bwPlot;
+        const eToY = z => {
+          if (z <= 1e-4) return eoy;
+          const lg = Math.max(lgMin, Math.min(lgMax, Math.log10(z)));
+          return eoy - ((lg - lgMin) / (lgMax - lgMin)) * ehPlot;
+        };
+
+        ctx.strokeStyle = "rgba(255,255,255,0.1)";
+        [0, -1, -2, -3].forEach(lg => {
+          const yy = eoy - ((lg - lgMin) / (lgMax - lgMin)) * ehPlot;
+          ctx.beginPath(); ctx.moveTo(bx0, yy); ctx.lineTo(bx0 + bwPlot, yy); ctx.stroke();
+          ctx.fillStyle = "rgba(255,255,255,0.45)";
+          ctx.font = "9px ui-monospace, monospace";
+          ctx.textAlign = "right";
+          ctx.fillText(lg === 0 ? "1" : "10^" + lg, bx0 - 4, yy + 3);
+        });
+
+        [1, 40, 80, 120].forEach(k => {
+          ctx.fillStyle = "rgba(255,255,255,0.45)";
+          ctx.font = "9px ui-monospace, monospace";
+          ctx.textAlign = "center";
+          ctx.fillText("n=" + k, eToX(k), eoy + 13);
+        });
+
+        // M2 curve
+        ctx.strokeStyle = "#2ecc71";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let k = 1; k <= NMAX; k++) {
+          const xx = eToX(k), yy = eToY(cZ2[k]);
+          if (k === 1) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+        }
+        ctx.stroke();
+
+        // M1 curve
+        ctx.strokeStyle = "#f4d03f";
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        let st = false;
+        for (let k = 1; k <= NMAX; k++) {
+          if (cZ1[k] > 0) {
+            const xx = eToX(k), yy = eToY(cZ1[k]);
+            if (!st) { ctx.moveTo(xx, yy); st = true; } else ctx.lineTo(xx, yy);
+          } else if (st) {
+            ctx.lineTo(eToX(k), eoy);
+            break;
+          }
+        }
+        ctx.stroke();
+
+        // Current n cursor
+        const curX = eToX(n);
+        ctx.strokeStyle = "rgba(255,255,255,0.4)";
+        ctx.beginPath(); ctx.moveTo(curX, ey0); ctx.lineTo(curX, eoy); ctx.stroke();
+        ctx.beginPath(); ctx.arc(curX, eToY(z2Cur), 3.6, 0, Math.PI * 2); ctx.fillStyle = "#2ecc71"; ctx.fill();
+        ctx.beginPath(); ctx.arc(curX, z1Cur > 0 ? eToY(z1Cur) : eoy, 3.6, 0, Math.PI * 2); ctx.fillStyle = z1Cur > 0 ? "#f4d03f" : "#e74c3c"; ctx.fill();
+      }
+
+      function markActive(btn) {
+        allPre.forEach(b => b.classList.remove("active"));
+        if (btn) btn.classList.add("active");
+      }
+
+      [sPhi, sN, sEps].forEach(el => el.addEventListener("input", () => { markActive(null); drawC1(); }));
+      preBase.addEventListener("click", () => { sPhi.value = 45; sN.value = 8; sEps.value = 0; markActive(preBase); drawC1(); });
+      preFreeze.addEventListener("click", () => { sPhi.value = 45; sN.value = 110; sEps.value = 0; markActive(preFreeze); drawC1(); });
+      preOccam.addEventListener("click", () => { sPhi.value = 45; sN.value = 40; sEps.value = 3; markActive(preOccam); drawC1(); });
+      preDead.addEventListener("click", () => { sPhi.value = 45; sN.value = 8; sEps.value = 20; markActive(preDead); drawC1(); });
+
+      drawC1();
+    })();
+
+    // =========================================================================
+    // PART II: 2D Curved Surfaces (Hyperbolic Poincare Half-Plane & Spherical Octant)
+    // =========================================================================
+    (function () {
+      const canvas = document.getElementById("g2Canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+
+      const tabHyp = document.getElementById("g2TabHyp");
+      const tabSph = document.getElementById("g2TabSph");
+      const preRowHyp = document.getElementById("g2PresetsHyp");
+      const preRowSph = document.getElementById("g2PresetsSph");
+
+      const s1 = document.getElementById("g2Slider1");
+      const s2 = document.getElementById("g2Slider2");
+      const s3 = document.getElementById("g2Slider3");
+      const l1 = document.getElementById("g2Lbl1"), v1 = document.getElementById("g2Val1");
+      const l2 = document.getElementById("g2Lbl2"), v2 = document.getElementById("g2Val2");
+      const l3 = document.getElementById("g2Lbl3"), v3 = document.getElementById("g2Val3");
+
+      const c1T = document.getElementById("g2Card1Title"), c1V = document.getElementById("g2Card1Val");
+      const c2T = document.getElementById("g2Card2Title"), c2V = document.getElementById("g2Card2Val");
+      const c3T = document.getElementById("g2Card3Title"), c3V = document.getElementById("g2Card3Val");
+      const c4T = document.getElementById("g2Card4Title"), c4V = document.getElementById("g2Card4Val");
+      const statusBox = document.getElementById("g2Status");
+      const explainBox = document.getElementById("g2ExplainBox");
+
+      let mode = "hyp"; // "hyp" or "sph"
+      // Hyperbolic state: start (mu0, sig0), target (muT = 1.4, sigT)
+      let startMu = -1.80, startSig = 0.07;
+      const targetMu = 1.40;
+      let hypBeta = 3.0, hypEta = 0.65, hypSigT = 0.65;
+
+      // Spherical state: (phiObsDeg, epsPct, sampleN)
+      let sphPhiDeg = 45.0, sphEpsPct = 14.0, sphN = 10;
+
+      // Coordinate bounds for hyperbolic plot
+      const MU_MIN = -3.0, MU_MAX = 3.0;
+      const SIG_MIN = 0.0, SIG_MAX = 2.75;
+      const PAD_L = 48, PAD_R = 18, PAD_T = 30, PAD_B = 36;
+
+      function configureMode(newMode) {
+        mode = newMode;
+        if (mode === "hyp") {
+          tabHyp.classList.add("active");
+          tabSph.classList.remove("active");
+          preRowHyp.style.display = "flex";
+          preRowSph.style.display = "none";
+
+          l1.textContent = "Precision β (2D Droplet Horizon)";
+          s1.min = "0.8"; s1.max = "12.0"; s1.step = "0.2"; s1.value = String(hypBeta);
+          l2.textContent = "Optimizer Step Size η (c₁/₂ = 1)";
+          s2.min = "0.15"; s2.max = "1.20"; s2.step = "0.05"; s2.value = String(hypEta);
+          l3.textContent = "Target Scale σ̂ (at μ̂ = +1.40)";
+          s3.min = "0.25"; s3.max = "1.35"; s3.step = "0.05"; s3.value = String(hypSigT);
+
+          c1T.textContent = "Initial Shock |r₀| = |Δμ|/σ₀";
+          c2T.textContent = "Amari (c₀ = ∞) Step-1 σ₁";
+          c3T.textContent = "Lightcone (c = 1) Path";
+          c4T.textContent = "Intrinsic Curvature (K, R)";
+          explainBox.innerHTML = "<h4>Why 2D Hyperbolic Geometry Matters (K = −1/2)</h4><p>On the Poincaré half-plane <code>ds² = (dμ² + 2dσ²)/σ²</code>, Information volume <code>√2 σ⁻² dμ dσ</code> crowds near <code>σ → 0</code>. Notice two geometric rescues: (1) the golden 2D Hellinger Droplet balloons upward and <strong>amputates a protective strip above σ = 0</strong> (curing ML overfitting); (2) via <code>2∇LᵀG⁻¹∇L = r⁴ + 1</code>, the <code>(1,2)</code> Lightcone Natural Gradient climbs the hyperbolic semicircle instead of blowing <code>σ₁</code> to <code>NaN</code>.</p>";
+        } else {
+          tabSph.classList.add("active");
+          tabHyp.classList.remove("active");
+          preRowHyp.style.display = "none";
+          preRowSph.style.display = "flex";
+
+          l1.textContent = "Sample Size Flips n (β = n)";
+          s1.min = "2"; s1.max = "80"; s1.step = "1"; s1.value = String(sphN);
+          l2.textContent = "Longitude φ_obs (Heads vs Tails)";
+          s2.min = "5"; s2.max = "85"; s2.step = "1"; s2.value = String(sphPhiDeg);
+          l3.textContent = "Off-Equator Edge Rate ε";
+          s3.min = "0"; s3.max = "65"; s3.step = "0.5"; s3.value = String(sphEpsPct);
+
+          c1T.textContent = "1D Coin Equator Z(M₁)/π";
+          c2T.textContent = "2D Sphere Octant Z(M₂)/(2π)";
+          c3T.textContent = "2005 CIC vs Exact Bayes 1/n";
+          c4T.textContent = "Intrinsic Curvature (K, R)";
+          explainBox.innerHTML = "<h4>Why 2D Positive Curvature Matters (K = +1/4, R = +1/2)</h4><p>Embed 3-outcome probabilities <code>(Tails, Heads, Edge)</code> on the radius-2 sphere octant <code>S²₊(2)</code>—our <strong>9 coins sit right along the bottom equator rim (ε = 0)</strong>! Click anywhere on the 3D spherical sail: when <code>Ψ_obs</code> stays near the equator, 1D <code>M₁</code> wins by Occam's Razor (<code>n⁻¹/²</code> vs <code>n⁻¹</code>); when <code>Ψ_obs</code> climbs onto the sphere, the 2D Droplet cap detaches from the rim (<code>M₁ = 0</code>) and positive Ricci curvature <code>R = +1/2</code> enters CIC!</p>";
+        }
+        drawG2();
+      }
+
+      function drawHyperbolic() {
+        hypBeta = parseFloat(s1.value);
+        hypEta = parseFloat(s2.value);
+        hypSigT = parseFloat(s3.value);
+
+        v1.textContent = hypBeta.toFixed(1);
+        v2.textContent = hypEta.toFixed(2);
+        v3.textContent = hypSigT.toFixed(2);
+
+        const W = canvas.width, H = canvas.height;
+        const pw = W - PAD_L - PAD_R, ph = H - PAD_T - PAD_B;
+        const toX = mu => PAD_L + ((mu - MU_MIN) / (MU_MAX - MU_MIN)) * pw;
+        const toY = sig => PAD_T + ph - ((sig - SIG_MIN) / (SIG_MAX - SIG_MIN)) * ph;
+
+        ctx.clearRect(0, 0, W, H);
+
+        // Render 2D Hellinger Droplet heatmap on (mu, sigma)
+        const NX = 136, NY = 88;
+        const cellW = pw / NX + 0.8, cellH = ph / NY + 0.8;
+        let minActiveSig = SIG_MAX;
+        for (let ix = 0; ix < NX; ix++) {
+          const mu = MU_MIN + ((ix + 0.5) / NX) * (MU_MAX - MU_MIN);
+          const dMu2 = (mu - targetMu) * (mu - targetMu);
+          for (let iy = 0; iy < NY; iy++) {
+            const sig = SIG_MIN + ((iy + 0.5) / NY) * (SIG_MAX - SIG_MIN);
+            const denom = sig * sig + hypSigT * hypSigT;
+            const overlap = Math.sqrt((2.0 * sig * hypSigT) / denom) * Math.exp(-dMu2 / (4.0 * denom));
+            const D = 4.0 * (1.0 - overlap);
+            const N = 1.0 - 0.5 * hypBeta * D;
+            if (N > 0) {
+              const etaW = N * N;
+              if (sig < minActiveSig) minActiveSig = sig;
+              ctx.fillStyle = `rgba(244, 208, 63, ${(0.08 + 0.42 * etaW).toFixed(3)})`;
+              ctx.fillRect(PAD_L + (ix / NX) * pw, PAD_T + ph - ((iy + 1) / NY) * ph, cellW, cellH);
+            }
+          }
+        }
+
+        // Draw hyperbolic equal-Information-volume horizontal bands (sigma levels spaced as 1/sigma)
+        ctx.strokeStyle = "rgba(93, 173, 226, 0.14)";
+        ctx.lineWidth = 1;
+        [0.08, 0.12, 0.18, 0.28, 0.45, 0.75, 1.30, 2.20].forEach(sg => {
+          const yy = toY(sg);
+          ctx.beginPath(); ctx.moveTo(PAD_L, yy); ctx.lineTo(PAD_L + pw, yy); ctx.stroke();
+        });
+        for (let m = -2.5; m <= 2.51; m += 0.5) {
+          const xx = toX(m);
+          ctx.beginPath(); ctx.moveTo(xx, PAD_T); ctx.lineTo(xx, PAD_T + ph); ctx.stroke();
+        }
+
+        // Exact analytic Poincare geodesic half-ellipse (mu - c)^2 + 2*sigma^2 = R0^2 connecting start and target
+        const denomC = 2.0 * (targetMu - startMu);
+        if (Math.abs(denomC) > 1e-4) {
+          const cGeo = (targetMu * targetMu - startMu * startMu + 2.0 * (hypSigT * hypSigT - startSig * startSig)) / denomC;
+          const R0Sq = (startMu - cGeo) * (startMu - cGeo) + 2.0 * startSig * startSig;
+          if (R0Sq > 0) {
+            const R0 = Math.sqrt(R0Sq);
+            ctx.save();
+            ctx.beginPath(); ctx.rect(PAD_L, PAD_T, pw, ph); ctx.clip();
+            ctx.strokeStyle = "rgba(93, 173, 226, 0.55)";
+            ctx.setLineDash([5, 4]);
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            for (let k = 0; k <= 100; k++) {
+              const ang = (k / 100) * Math.PI;
+              const gm = cGeo - R0 * Math.cos(ang);
+              const gs = (R0 / Math.SQRT2) * Math.sin(ang);
+              if (k === 0) ctx.moveTo(toX(gm), toY(gs)); else ctx.lineTo(toX(gm), toY(gs));
+            }
+            ctx.stroke();
+            ctx.restore();
+            ctx.setLineDash([]);
+          }
+        }
+
+        // Shoreline singularity wall sigma = 0
+        ctx.strokeStyle = "#e74c3c";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(PAD_L, toY(0)); ctx.lineTo(PAD_L + pw, toY(0));
+        ctx.stroke();
+
+        // Simulate Clipped Euclidean GD (muted cyan) vs Amari (red X) vs Droplet Lightcone (gold)
+        // 1. Amari step 1
+        const r0m = (targetMu - startMu) / startSig;
+        const r0s2 = (hypSigT / startSig) * (hypSigT / startSig);
+        const R0tot2 = r0m * r0m + r0s2;
+        const dLogSigAmari = 0.5 * hypEta * (R0tot2 - 1.0);
+        const amariBlowup = dLogSigAmari > 8.0 || startSig * Math.exp(dLogSigAmari) > 50.0;
+        const amariSig1 = amariBlowup ? Infinity : startSig * Math.exp(dLogSigAmari);
+
+        // If Amari survives, draw its path
+        if (!amariBlowup) {
+          ctx.save();
+          ctx.beginPath(); ctx.rect(PAD_L, PAD_T, pw, ph); ctx.clip();
+          ctx.strokeStyle = "#e74c3c";
+          ctx.setLineDash([3, 3]);
+          ctx.lineWidth = 1.6;
+          let am = startMu, as = Math.log(startSig);
+          ctx.beginPath(); ctx.moveTo(toX(am), toY(Math.exp(as)));
+          for (let k = 0; k < 24; k++) {
+            const sg = Math.exp(as);
+            const rm = (targetMu - am) / sg;
+            const R2 = rm * rm + (hypSigT / sg) * (hypSigT / sg);
+            am += hypEta * sg * rm;
+            as += 0.5 * hypEta * (R2 - 1.0);
+            if (!isFinite(am) || !isFinite(as) || as > 6) break;
+            ctx.lineTo(toX(am), toY(Math.exp(as)));
+          }
+          ctx.stroke();
+          ctx.restore();
+          ctx.setLineDash([]);
+        }
+
+        // 2. Clipped Euclidean GD in (mu, ln sigma)
+        {
+          ctx.save();
+          ctx.beginPath(); ctx.rect(PAD_L, PAD_T, pw, ph); ctx.clip();
+          ctx.strokeStyle = "rgba(133, 193, 233, 0.72)";
+          ctx.lineWidth = 1.6;
+          let em = startMu, es = Math.log(startSig);
+          ctx.beginPath(); ctx.moveTo(toX(em), toY(Math.exp(es)));
+          for (let k = 0; k < 25; k++) {
+            const sg = Math.exp(es);
+            const gm = -(targetMu - em) / (sg * sg);
+            const gs = 1.0 - ((targetMu - em) * (targetMu - em) + hypSigT * hypSigT) / (sg * sg);
+            const nrm = Math.hypot(gm, gs);
+            const scale = nrm > 1.0 ? (0.18 / nrm) : 0.18;
+            em -= scale * gm;
+            es -= scale * gs;
+            ctx.lineTo(toX(em), toY(Math.exp(es)));
+          }
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // 3. Droplet Lightcone Natural Gradient (c = 1)
+        const lcPts = [{ mu: startMu, sig: startSig }];
+        let lm = startMu, ls = Math.log(startSig);
+        let convSteps = ">35";
+        for (let k = 1; k <= 35; k++) {
+          const sg = Math.exp(ls);
+          const rm = (targetMu - lm) / sg;
+          const R2 = rm * rm + (hypSigT / sg) * (hypSigT / sg);
+          const gnorm2 = rm * rm + 0.5 * (1.0 - R2) * (1.0 - R2);
+          const gamma = Math.sqrt(1.0 + hypEta * hypEta * gnorm2);
+          lm += (hypEta * sg * rm) / gamma;
+          ls += (0.5 * hypEta * (R2 - 1.0)) / gamma;
+          const newSg = Math.exp(ls);
+          lcPts.push({ mu: lm, sig: newSg });
+          if (convSteps === ">35" && Math.hypot(lm - targetMu, newSg - hypSigT) < 0.04) {
+            convSteps = k + " steps";
+          }
+        }
+
+        ctx.save();
+        ctx.beginPath(); ctx.rect(PAD_L, PAD_T, pw, ph); ctx.clip();
+        ctx.strokeStyle = "#f4d03f";
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        lcPts.forEach((p, i) => {
+          if (i === 0) ctx.moveTo(toX(p.mu), toY(p.sig)); else ctx.lineTo(toX(p.mu), toY(p.sig));
+        });
+        ctx.stroke();
+
+        lcPts.slice(0, 16).forEach((p, i) => {
+          ctx.beginPath();
+          ctx.arc(toX(p.mu), toY(p.sig), i === 0 ? 5.5 : 3.2, 0, Math.PI * 2);
+          ctx.fillStyle = i === 0 ? "#e74c3c" : "#f4d03f";
+          ctx.strokeStyle = "#0d1526";
+          ctx.lineWidth = 1;
+          ctx.fill();
+          ctx.stroke();
+        });
+        ctx.restore();
+
+        // Target marker
+        ctx.beginPath();
+        ctx.arc(toX(targetMu), toY(hypSigT), 5.5, 0, Math.PI * 2);
+        ctx.fillStyle = "#2ecc71";
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 1.6;
+        ctx.fill();
+        ctx.stroke();
+
+        // Axes ticks & title
+        ctx.fillStyle = "rgba(255,255,255,0.88)";
+        ctx.font = "bold 12px ui-monospace, monospace";
+        ctx.textAlign = "left";
+        ctx.fillText("Poincaré Half-Plane (μ, σ) · Click Anywhere to Set Start (μ₀, σ₀)", PAD_L, 19);
+
+        ctx.fillStyle = "rgba(255,255,255,0.55)";
+        ctx.font = "10px ui-monospace, monospace";
+        ctx.textAlign = "center";
+        [-2, -1, 0, 1, 2].forEach(m => ctx.fillText("μ=" + m, toX(m), PAD_T + ph + 16));
+        ctx.fillStyle = "#ec7063";
+        ctx.fillText("σ = 0 Overfitting Singularity Wall (Amputated by Droplet Horizon!)", PAD_L + pw * 0.5, PAD_T + ph + 30);
+
+        ctx.fillStyle = "rgba(255,255,255,0.55)";
+        ctx.textAlign = "right";
+        [0.5, 1.0, 1.5, 2.0, 2.5].forEach(sg => ctx.fillText(sg.toFixed(1), PAD_L - 6, toY(sg) + 3));
+
+        // Legend overlay
+        ctx.textAlign = "right";
+        ctx.font = "10px ui-monospace, monospace";
+        ctx.fillStyle = "#f4d03f";
+        ctx.fillText("●― Lightcone NatGrad (c=1) + 2D Droplet", PAD_L + pw - 6, PAD_T + 15);
+        ctx.fillStyle = "rgba(93, 173, 226, 0.85)";
+        ctx.fillText("--- Exact Poincaré Geodesic  ― Clipped GD", PAD_L + pw - 6, PAD_T + 29);
+
+        // Readout cards
+        c1V.textContent = Math.abs(r0m).toFixed(1) + " σ";
+        c2V.textContent = amariBlowup ? "∞ (NaN Step 1!)" : amariSig1.toFixed(2);
+        c2V.style.color = amariBlowup ? "#a93226" : "var(--bg-ink)";
+        c3V.textContent = convSteps + " (c = 1)";
+        c3V.style.color = "#196f52";
+        c4V.textContent = "K = −1/2, R = −1";
+
+        statusBox.className = "status-banner status-alive";
+        const shieldFloor = minActiveSig < SIG_MAX ? minActiveSig.toFixed(2) : "—";
+        statusBox.textContent = `Start (${startMu.toFixed(2)}, ${startSig.toFixed(2)}) → Target (${targetMu.toFixed(2)}, ${hypSigT.toFixed(2)}): Droplet horizon shields all σ < ${shieldFloor} to exact 0.`;
+      }
+
+      function drawSpherical() {
+        sphN = Math.round(parseFloat(s1.value));
+        sphPhiDeg = parseFloat(s2.value);
+        sphEpsPct = parseFloat(s3.value);
+        const eps = sphEpsPct / 100.0;
+
+        v1.textContent = "n = " + sphN;
+        v2.textContent = sphPhiDeg.toFixed(0) + "°";
+        v3.textContent = sphEpsPct.toFixed(1) + "%";
+
+        const W = canvas.width, H = canvas.height;
+        ctx.clearRect(0, 0, W, H);
+
+        // Isometric projection of S^2_+(2) looking down (1,1,1)/sqrt(3)
+        const cx = W * 0.5, cy = H * 0.56;
+        const sc = 116.0;
+        const proj = (X, Y, Z) => ({
+          px: cx + ((Y - X) / Math.SQRT2) * sc,
+          py: cy - ((2.0 * Z - X - Y) / Math.sqrt(6.0)) * sc
+        });
+
+        const phiObs = (sphPhiDeg * Math.PI) / 180.0;
+        const sinA0 = Math.sqrt(Math.max(0, eps));
+        const cosA0 = Math.sqrt(Math.max(0, 1.0 - eps));
+        const Xo = 2.0 * cosA0 * Math.cos(phiObs);
+        const Yo = 2.0 * cosA0 * Math.sin(phiObs);
+        const Zo = 2.0 * sinA0;
+
+        // Shade spherical surface & 2D Hellinger Droplet patches
+        const NA = 44, NP = 44;
+        let z2Sum = 0.0;
+        const dA = (Math.PI / 2) / NA, dP = (Math.PI / 2) / NP;
+        for (let ia = 0; ia < NA; ia++) {
+          const a1 = (ia / NA) * (Math.PI / 2), a2 = ((ia + 1) / NA) * (Math.PI / 2);
+          const am = 0.5 * (a1 + a2);
+          const cam = Math.cos(am), sam = Math.sin(am);
+          for (let ip = 0; ip < NP; ip++) {
+            const p1 = (ip / NP) * (Math.PI / 2), p2 = ((ip + 1) / NP) * (Math.PI / 2);
+            const pm = 0.5 * (p1 + p2);
+            const Xm = 2 * cam * Math.cos(pm), Ym = 2 * cam * Math.sin(pm), Zm = 2 * sam;
+            const dot = 0.25 * (Xm * Xo + Ym * Yo + Zm * Zo);
+            const D = 4.0 * (1.0 - dot);
+            const N = 1.0 - 0.5 * sphN * D;
+            const wgt = N > 0 ? N * N : 0.0;
+            z2Sum += wgt * cam;
+
+            const q00 = proj(2 * Math.cos(a1) * Math.cos(p1), 2 * Math.cos(a1) * Math.sin(p1), 2 * Math.sin(a1));
+            const q10 = proj(2 * Math.cos(a2) * Math.cos(p1), 2 * Math.cos(a2) * Math.sin(p1), 2 * Math.sin(a2));
+            const q11 = proj(2 * Math.cos(a2) * Math.cos(p2), 2 * Math.cos(a2) * Math.sin(p2), 2 * Math.sin(a2));
+            const q01 = proj(2 * Math.cos(a1) * Math.cos(p2), 2 * Math.cos(a1) * Math.sin(p2), 2 * Math.sin(a1));
+
+            ctx.beginPath();
+            ctx.moveTo(q00.px, q00.py);
+            ctx.lineTo(q10.px, q10.py);
+            ctx.lineTo(q11.px, q11.py);
+            ctx.lineTo(q01.px, q01.py);
+            ctx.closePath();
+            if (wgt > 0) {
+              ctx.fillStyle = `rgba(244, 208, 63, ${(0.16 + 0.62 * wgt).toFixed(3)})`;
+            } else {
+              const shade = 0.04 + 0.05 * ((Xm + Ym + Zm) / 3.46);
+              ctx.fillStyle = `rgba(93, 173, 226, ${shade.toFixed(3)})`;
+            }
+            ctx.fill();
+          }
+        }
+        const z2NormVal = (z2Sum * 2.0 * dA * dP) / Math.PI;
+
+        // 1D equator evidence Z(M1)/pi
+        let z1Sum = 0.0;
+        for (let ip = 0; ip < 120; ip++) {
+          const pm = ((ip + 0.5) / 120) * (Math.PI / 2);
+          const D1 = 4.0 * (1.0 - cosA0 * Math.cos(pm - phiObs));
+          const N1 = 1.0 - 0.5 * sphN * D1;
+          if (N1 > 0) z1Sum += N1 * N1;
+        }
+        const z1NormVal = z1Sum / 120.0;
+
+        // Spherical latitude/longitude wireframe
+        ctx.strokeStyle = "rgba(255,255,255,0.16)";
+        ctx.lineWidth = 1;
+        [15, 30, 45, 60, 75].forEach(deg => {
+          const a = (deg * Math.PI) / 180.0;
+          ctx.beginPath();
+          for (let k = 0; k <= 40; k++) {
+            const p = (k / 40) * (Math.PI / 2);
+            const pt = proj(2 * Math.cos(a) * Math.cos(p), 2 * Math.cos(a) * Math.sin(p), 2 * Math.sin(a));
+            if (k === 0) ctx.moveTo(pt.px, pt.py); else ctx.lineTo(pt.px, pt.py);
+          }
+          ctx.stroke();
+
+          ctx.beginPath();
+          for (let k = 0; k <= 40; k++) {
+            const al = (k / 40) * (Math.PI / 2);
+            const pt = proj(2 * Math.cos(al) * Math.cos(a), 2 * Math.cos(al) * Math.sin(a), 2 * Math.sin(al));
+            if (k === 0) ctx.moveTo(pt.px, pt.py); else ctx.lineTo(pt.px, pt.py);
+          }
+          ctx.stroke();
+        });
+
+        // Three boundary great-circle edges of S^2_+(2)
+        ctx.strokeStyle = "rgba(255,255,255,0.65)";
+        ctx.lineWidth = 2;
+        // Left meridian (Tails -> Edge) and Right meridian (Heads -> Edge)
+        [0, Math.PI / 2].forEach(pFix => {
+          ctx.beginPath();
+          for (let k = 0; k <= 50; k++) {
+            const al = (k / 50) * (Math.PI / 2);
+            const pt = proj(2 * Math.cos(al) * Math.cos(pFix), 2 * Math.cos(al) * Math.sin(pFix), 2 * Math.sin(al));
+            if (k === 0) ctx.moveTo(pt.px, pt.py); else ctx.lineTo(pt.px, pt.py);
+          }
+          ctx.stroke();
+        });
+
+        // Bottom 9-coin equator rim (alpha = 0)
+        ctx.strokeStyle = z1NormVal > 0 ? "#5dade2" : "#e74c3c";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        for (let k = 0; k <= 60; k++) {
+          const p = (k / 60) * (Math.PI / 2);
+          const pt = proj(2 * Math.cos(p), 2 * Math.sin(p), 0);
+          if (k === 0) ctx.moveTo(pt.px, pt.py); else ctx.lineTo(pt.px, pt.py);
+        }
+        ctx.stroke();
+
+        // Plot our 9 discrete coins along the bottom equator rim!
+        [5, 15, 25, 35, 45, 55, 65, 75, 85].forEach((deg, idx) => {
+          const p = (deg * Math.PI) / 180.0;
+          const pt = proj(2 * Math.cos(p), 2 * Math.sin(p), 0);
+          const D1 = 4.0 * (1.0 - cosA0 * Math.cos(p - phiObs));
+          const N1 = 1.0 - 0.5 * sphN * D1;
+          const alive = N1 > 0;
+          ctx.beginPath();
+          ctx.arc(pt.px, pt.py, alive ? 5 : 3.3, 0, Math.PI * 2);
+          ctx.fillStyle = alive ? "#f4d03f" : "#131d33";
+          ctx.strokeStyle = alive ? "#ffffff" : "rgba(255,255,255,0.45)";
+          ctx.lineWidth = 1.3;
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = alive ? "#f8e3b4" : "rgba(255,255,255,0.45)";
+          ctx.font = "9px ui-monospace, monospace";
+          ctx.textAlign = "center";
+          ctx.fillText("m=" + (idx + 1), pt.px, pt.py + 15);
+        });
+
+        // Psi_obs marker on the sphere
+        const pObsPt = proj(Xo, Yo, Zo);
+        ctx.beginPath();
+        ctx.arc(pObsPt.px, pObsPt.py, 5.5, 0, Math.PI * 2);
+        ctx.fillStyle = "#2ecc71";
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 1.6;
+        ctx.fill();
+        ctx.stroke();
+
+        // Corner labels
+        const pTails = proj(2, 0, 0), pHeads = proj(0, 2, 0), pEdge = proj(0, 0, 2);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 11px ui-monospace, monospace";
+        ctx.textAlign = "right";
+        ctx.fillText("Tails (2,0,0)", pTails.px - 8, pTails.py + 4);
+        ctx.textAlign = "left";
+        ctx.fillText("Heads (0,2,0)", pHeads.px + 8, pHeads.py + 4);
+        ctx.textAlign = "center";
+        ctx.fillText("Pure Edge (0,0,2)", pEdge.px, pEdge.py - 10);
+        ctx.fillStyle = "rgba(255,255,255,0.88)";
+        ctx.textAlign = "left";
+        ctx.fillText("Radius-2 Sphere Octant S²₊(2) · Click Sail to Move Ψ_obs", 18, 20);
+        ctx.fillStyle = "#5dade2";
+        ctx.font = "10px ui-monospace, monospace";
+        ctx.textAlign = "center";
+        ctx.fillText("Bottom Rim = 1D 9-Coin Model M₁ (ε = 0)", cx, H - 10);
+
+        // Readout cards
+        c1V.textContent = z1NormVal <= 0 ? "0 (EXTINCT!)" : z1NormVal.toFixed(4);
+        c1V.style.color = z1NormVal <= 0 ? "#a93226" : "var(--bg-ink)";
+        c2V.textContent = z2NormVal.toFixed(4);
+        c2V.style.color = "#196f52";
+        c3V.textContent = `+${(1.577 / sphN).toFixed(3)} vs +${(0.833 / sphN).toFixed(3)}`;
+        c3V.style.color = "var(--bg-ink)";
+        c4V.textContent = "K = +1/4, R = +1/2";
+
+        if (z1NormVal <= 0) {
+          statusBox.className = "status-banner status-extinct";
+          statusBox.textContent = `2D Droplet cap detached from the 9-coin equator rim: M₁ Evidence = 0 (falsified), M₂ Evidence = ${z2NormVal.toFixed(4)} > 0!`;
+        } else if (z1NormVal >= z2NormVal) {
+          statusBox.className = "status-banner status-alive";
+          statusBox.textContent = `Cap touches equator rim: 1D Coin Model M₁ beats 2D Sphere M₂ by ${(z1NormVal / Math.max(1e-9, z2NormVal)).toFixed(2)}× (Occam's Razor).`;
+        } else {
+          statusBox.className = "status-banner status-alive";
+          statusBox.textContent = `Off-equator evidence dominates Occam penalty: 2D Sphere M₂ beats 1D M₁ by ${(z2NormVal / z1NormVal).toFixed(2)}×.`;
+        }
+      }
+
+      function drawG2() {
+        if (mode === "hyp") drawHyperbolic();
+        else drawSpherical();
+      }
+
+      // Click interaction on g2Canvas
+      canvas.addEventListener("pointerdown", e => {
+        const rect = canvas.getBoundingClientRect();
+        const px = ((e.clientX - rect.left) / rect.width) * canvas.width;
+        const py = ((e.clientY - rect.top) / rect.height) * canvas.height;
+
+        if (mode === "hyp") {
+          const pw = canvas.width - PAD_L - PAD_R;
+          const ph = canvas.height - PAD_T - PAD_B;
+          const muClick = MU_MIN + ((px - PAD_L) / pw) * (MU_MAX - MU_MIN);
+          const sigClick = SIG_MIN + ((PAD_T + ph - py) / ph) * (SIG_MAX - SIG_MIN);
+          if (muClick >= MU_MIN && muClick <= MU_MAX && sigClick >= 0.03 && sigClick <= SIG_MAX) {
+            startMu = muClick;
+            startSig = sigClick;
+            document.querySelectorAll("#g2PresetsHyp .preset-btn").forEach(b => b.classList.remove("active"));
+            drawG2();
+          }
+        } else {
+          const cx = canvas.width * 0.5, cy = canvas.height * 0.56, sc = 116.0;
+          const u = (px - cx) / sc;
+          const v = (cy - py) / sc;
+          if (u * u + v * v <= 4.0) {
+            const w = Math.sqrt(Math.max(0.0, 4.0 - u * u - v * v));
+            let X = -u / Math.SQRT2 - v / Math.sqrt(6.0) + w / Math.sqrt(3.0);
+            let Y = u / Math.SQRT2 - v / Math.sqrt(6.0) + w / Math.sqrt(3.0);
+            let Z = (2.0 * v) / Math.sqrt(6.0) + w / Math.sqrt(3.0);
+            if (X >= -0.15 && Y >= -0.15 && Z >= -0.15) {
+              X = Math.max(0.02, X);
+              Y = Math.max(0.02, Y);
+              Z = Math.max(0.0, Z);
+              const nrm = Math.hypot(X, Y, Z);
+              X = (2.0 * X) / nrm; Y = (2.0 * Y) / nrm; Z = (2.0 * Z) / nrm;
+              sphPhiDeg = Math.min(85, Math.max(5, (Math.atan2(Y, X) * 180.0) / Math.PI));
+              sphEpsPct = Math.min(65, Math.max(0, (Z / 2.0) * (Z / 2.0) * 100.0));
+              s2.value = sphPhiDeg.toFixed(0);
+              s3.value = sphEpsPct.toFixed(1);
+              document.querySelectorAll("#g2PresetsSph .preset-btn").forEach(b => b.classList.remove("active"));
+              drawG2();
+            }
+          }
+        }
+      });
+
+      tabHyp.addEventListener("click", () => configureMode("hyp"));
+      tabSph.addEventListener("click", () => configureMode("sph"));
+      [s1, s2, s3].forEach(el => el.addEventListener("input", drawG2));
+
+      // Presets for Surface A (Hyperbolic)
+      const pLaser = document.getElementById("g2PreLaser");
+      const pShore = document.getElementById("g2PreShore");
+      const pHigh = document.getElementById("g2PreHigh");
+      function actHyp(btn) { [pLaser, pShore, pHigh].forEach(b => b.classList.remove("active")); btn.classList.add("active"); }
+      pLaser.addEventListener("click", () => { startMu = -1.80; startSig = 0.07; s1.value = "3.0"; s2.value = "0.65"; s3.value = "0.65"; actHyp(pLaser); drawG2(); });
+      pShore.addEventListener("click", () => { startMu = -2.40; startSig = 0.04; s1.value = "4.0"; s2.value = "0.75"; s3.value = "0.55"; actHyp(pShore); drawG2(); });
+      pHigh.addEventListener("click", () => { startMu = -2.10; startSig = 2.10; s1.value = "3.5"; s2.value = "0.70"; s3.value = "0.50"; actHyp(pHigh); drawG2(); });
+
+      // Presets for Surface B (Spherical)
+      const pEq = document.getElementById("g2PreEquator");
+      const pDet = document.getElementById("g2PreDetach");
+      const pCen = document.getElementById("g2PreCenter");
+      function actSph(btn) { [pEq, pDet, pCen].forEach(b => b.classList.remove("active")); btn.classList.add("active"); }
+      pEq.addEventListener("click", () => { s1.value = "10"; s2.value = "45"; s3.value = "0"; actSph(pEq); drawG2(); });
+      pDet.addEventListener("click", () => { s1.value = "12"; s2.value = "45"; s3.value = "14"; actSph(pDet); drawG2(); });
+      pCen.addEventListener("click", () => { s1.value = "16"; s2.value = "45"; s3.value = "33.5"; actSph(pCen); drawG2(); });
+
+      configureMode("hyp");
+    })();
+  </script>
+</body>
+</html>

@@ -4,6 +4,8 @@
 
 **Authors:** Carlos C. Rodríguez (University at Albany, SUNY — `carlos@math.albany.edu`, [https://omega0.xyz](https://omega0.xyz)) and Antigravity (Google DeepMind)
 
+> **Main Entrance Portal ($\Omega_0$):** Visit the live interactive portal at **[https://omega0.xyz](https://omega0.xyz)** (also mirrored in [`docs/index.html`](docs/index.html) / **[https://zeugirdoR.github.io/droplet-lightcone/](https://zeugirdoR.github.io/droplet-lightcone/)**) — featuring interactive laboratories for the **1D 9-Coin Radius-2 Trivialization**, **2D Curved Hypothesis Surfaces** (Hyperbolic Poincaré Half-Plane & Spherical Simplex), the **$(1, d)$ Spacetime Lightcone & Hilbert Deficit**, and the full `1989–2026` `omega8008` Heritage Archive.
+
 Companion repository to [`zeugirdoR/TOI-droplet`](https://github.com/zeugirdoR/TOI-droplet) and [`zeugirdoR/epistemic-short-sequence`](https://github.com/zeugirdoR/epistemic-short-sequence). Contains:
 1. **Five Standalone Lean 4.36.0 Kernel Formalizations** ([`lean/EmergentLightcone.lean`](lean/EmergentLightcone.lean), [`lean/QFTWavefunctionalCleanup.lean`](lean/QFTWavefunctionalCleanup.lean), [`lean/SimmyCPUSuperoptProofs.lean`](lean/SimmyCPUSuperoptProofs.lean), [`lean/TernaryBitnetGeometry.lean`](lean/TernaryBitnetGeometry.lean), and [`lean/InfoGeoNumberTheory.lean`](lean/InfoGeoNumberTheory.lean) — `0` external imports beyond `Init`, `0` `sorry`).
 2. **Five Manuscripts & Executive Briefs** in [`paper/`](paper/):
